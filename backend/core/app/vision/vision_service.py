@@ -187,9 +187,19 @@ class VisionService:
 
 
     def find_feret_diameter(self, polygon: np.ndarray):
+        if polygon.size == 0:
+            raise ValueError(
+                "Coral polygon has an invalid convex hull."
+            )
+
         hull = cv2.convexHull(
             polygon
         )
+
+        if hull is None or len(hull) == 0:
+            raise ValueError(
+                "Coral polygon has an invalid convex hull."
+            )
 
         hull_points = (
             hull[:, 0, :]

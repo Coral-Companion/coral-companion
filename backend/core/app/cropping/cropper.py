@@ -50,6 +50,8 @@ class BoundingBoxCropper:
 
     def _compute_content_box(self, segments: list[Segment]) -> BoundingBox:
         first = segments[0].bbox
+        if first is None:
+            raise ValueError("Segment has no bounding box.")
         min_x = first.x
         min_y = first.y
         max_x = first.x + first.width

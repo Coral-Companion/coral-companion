@@ -1,0 +1,26 @@
+name: "👀 Run Tests"
+
+on:
+  push:
+    branches: [ '**' ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        working-directory: backend
+        run: pip install -r core/requirements.txt
+
+      - name: Run backend test suite
+        working-directory: backend/core
+        run: |
+          pytest
