@@ -26,4 +26,11 @@ jobs:
 
       - name: Run backend test suite
         working-directory: backend/core
-        run: conda run -n coral-companion pytest
+        run: conda run -n coral-companion pytest --junit-xml=pytest-results.xml
+
+      - name: Publish test results
+        if: always()
+        working-directory: backend/core
+        uses: pmeier/pytest-results-action@v0.9.0
+        with:
+          path: pytest-results.xml
