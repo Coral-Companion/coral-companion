@@ -29,8 +29,7 @@ jobs:
         run: conda run -n coral-companion pytest --junit-xml=pytest-results.xml
 
       - name: Publish test results
-        if: always()
-        working-directory: backend/core
         uses: pmeier/pytest-results-action@v0.9.0
+        if: always()
         with:
-          path: pytest-results.xml
+          path: backend/core/pytest-results.xml
