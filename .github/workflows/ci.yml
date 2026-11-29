@@ -20,6 +20,10 @@ jobs:
         working-directory: backend
         run: conda env create -f environment.yaml
 
+      - name: Install dependencies
+        working-directory: backend/core
+        run: pip install -r requirements.txt
+
       - name: Run backend test suite
         working-directory: backend/core
         run: conda run -n coral-companion pytest
