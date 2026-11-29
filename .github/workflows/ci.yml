@@ -22,7 +22,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: backend/core
-        run: pip install -r requirements.txt
+        run:  conda run -n coral-companion pip install -r requirements.txt
 
       - name: Run backend test suite
         working-directory: backend/core
