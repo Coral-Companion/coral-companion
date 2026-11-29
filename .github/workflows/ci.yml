@@ -11,16 +11,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
         with:
-          python-version: '3.12'
+          miniconda-version: "latest"
 
-      - name: Install dependencies
+      - name: Create conda environment
         working-directory: backend
-        run: pip install -r core/requirements.txt
+        run: conda env create -f environment.yaml
 
       - name: Run backend test suite
         working-directory: backend/core
-        run: |
-          pytest
+        run: conda run -n coral-companion pytest
