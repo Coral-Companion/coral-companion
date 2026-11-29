@@ -33,3 +33,4 @@ jobs:
         if: always()
         with:
           path: backend/core/pytest-results.xml
+          display-options: A
