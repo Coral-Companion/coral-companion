@@ -8,10 +8,6 @@ channels:
 dependencies:
   - python=3.12
   - pip
-  - pytorch>=2.5.0
-  - torchvision>=0.20.0
   - pytest==8.2.2
   - modal
   
-  - pip:
-      - -r requirements.txt
