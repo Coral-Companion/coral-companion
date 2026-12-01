@@ -1,0 +1,30 @@
+{
+    "recommendations": [
+        // Python (backend/core, backend/segmentation-worker)
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "ms-python.vscode-python-envs",
+        "charliermarsh.ruff",
+
+        // Frontend (Vue 3 + TypeScript + Tailwind)
+        "vue.volar",
+        "bradlc.vscode-tailwindcss",
+
+        // Config files (wrangler.jsonc, workflows, environment.yaml)
+        "redhat.vscode-yaml",
+        "github.vscode-github-actions",
+
+        // Collaboration & AI agents
+        "github.vscode-pull-request-github",
+        "anthropic.claude-code",
+        "atlassian.atlascode"
+    ],
+    "unwantedRecommendations": [
+        // superseded by Vue - Official (vue.volar)
+        "octref.vetur",
+        // ruff covers formatting/import sorting
+        "ms-python.black-formatter",
+        "ms-python.isort"
+    ]
+}
