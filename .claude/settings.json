@@ -1,0 +1,9 @@
+{
+  "enabledMcpjsonServers": ["atlassian"],
+  "permissions": {
+    "allow": ["Bash(uv sync:*)", "Bash(uv run pytest:*)", "Bash(npm run type-check)", "Bash(npm run build)",
+              "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(gh pr view:*)", "Bash(gh run list:*)",
+              "mcp__atlassian__getJiraIssue", "mcp__atlassian__searchJiraIssuesUsingJql"],
+    "deny": ["Read(**/.env)", "Read(**/.env.*)", "Bash(alembic upgrade:*)", "Bash(uv run alembic upgrade:*)"]
+  }
+}
