@@ -1,13 +1,20 @@
-FROM python:3.11-slim
+FROM python:3.12-slim
+COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /bin/uv
 
-# explicitly install no-cuda torch and torchvision
-RUN pip install --no-cache-dir \
-    torch==2.5.0 \
-    torchvision==0.20.0 \
-    --index-url https://download.pytorch.org/whl/cpu
+ENV PYTHONUNBUFFERED=1 \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_NO_CACHE=1 \
+    UV_PYTHON_DOWNLOADS=never \
+    PATH="/srv/.venv/bin:$PATH"
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+WORKDIR /srv
+
+# Dependencies first so code changes don't invalidate this layer.
+# torch comes from the CPU-only index (see [tool.uv.sources] in pyproject.toml).
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev
+
 COPY app ./app
 
 EXPOSE 8000

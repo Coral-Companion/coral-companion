@@ -14,9 +14,10 @@ if not CHECKPOINT.is_file():
 app = modal.App("coral-companion-segmentation-worker")
 
 image = (
-    modal.Image.debian_slim(python_version="3.11")
+    modal.Image.debian_slim(python_version="3.12")
     .apt_install("libglib2.0-0", "libgl1", "libgomp1")
-    .pip_install_from_requirements(str(ROOT / "requirements.txt"))
+    # Installs exactly what uv.lock pins, with CUDA torch wheels; no dev tools.
+    .uv_sync(str(ROOT), extras=["cuda"], extra_options="--no-dev")
     .env({"PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1"})
     .add_local_dir(
         str(APP_DIR),

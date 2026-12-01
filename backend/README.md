@@ -22,54 +22,45 @@ The variables and secrest are injected via the api-router worker. See the wrangl
 
 ## Run Locally
 ### Python Environment Setup
-Create the conda environment
+Each service is its own [uv](https://docs.astral.sh/uv/) project (`pyproject.toml` + `uv.lock`); see [Local development](../README.md#local-development) for the full guide.
 ```
-$ cd backend
-$ conda env create -f environment.yaml
-$ conda activate coral-companion
+$ cd core && uv sync
+$ cd segmentation-worker && uv sync --extra cpu    # or --extra cuda on an NVIDIA GPU
 ```
+Run any command inside a service's environment with `uv run <cmd>` (e.g. `uv run alembic ...`, `uv run pytest`).
 
-Install requirements for core backend service
-```
-$ cd core
-$ pip install -r requirements.txt
-```
-
-Install requirements for segmentation service
-```
-$ cd segmentation-worker
-$ pip install -r requirements.txt
-```
+The worker's `cuda` extra uses PyTorch's CUDA 13.2 wheels, which bundle the CUDA runtime: you only need an NVIDIA driver >= 580, not a CUDA toolkit. Production builds install from the same lock files (`core/Dockerfile`, `segmentation-worker/modal_worker.py`).
 
 ### DB Setup
 ```
 # only for the very intitial setup
-$ alembic init migrations
+$ uv run alembic init migrations
 # then edit alembic.ini for connection to your supabase
 
 # to iterate on the schema git-commit-like
 $ cd core
-$ alembic revision --autogenerate -m "Initial schema"
+$ uv run alembic revision --autogenerate -m "Initial schema"
 
 # actually create the database and run the migration path
-$ alembic upgrade head
+$ uv run alembic upgrade head
 
 ```
 
 ### Example to run tests
 ```
-$ pytest -s test_vision.py
+$ cd core
+$ uv run pytest -s test/analysis/measurement/scale_estimation_test.py
 ```
 
 ### Run core api
 ```
 $ cd backend/core
-$ uvicorn app.api.main:app --reload --port 8000 --app-dir . --log-level debug
+$ uv run uvicorn app.api.main:app --reload --port 8000 --app-dir . --log-level debug
 ``` 
 
 ### Run segmentation-worker
 In order for third party coralscop to be found, app directory needs to be set using the ```app-dir``` parameter.
 ```
 $ cd backend/segmentation-worker
-$ uvicorn app.api.main:app --reload --port 8001 --app-dir . --log-level debug
+$ uv run uvicorn app.api.main:app --reload --port 8001 --app-dir . --log-level debug
 ``` 

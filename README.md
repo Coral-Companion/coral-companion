@@ -27,3 +27,50 @@ The long-term objective is to build a persistent history for individual coral co
 * bleaching
 * disease or other visible conditions
 * changes in colony structure
+
+
+# Local development
+
+Quick start for humans and AI agents. Details per component: [backend](backend/README.md), [frontend](frontend/README.md), and [AGENTS.md](AGENTS.md) for conventions.
+
+## 1. Prerequisites
+
+| Tool | Why | Install |
+|---|---|---|
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | Python + dependencies (installs Python 3.12 itself) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| Node.js 20+ | frontend, api-router | [nodejs.org](https://nodejs.org) or `nvm` |
+| [gh](https://cli.github.com) (recommended) | PRs, workflow runs | then `gh auth login` |
+| NVIDIA driver ≥ 580 (optional) | only for running segmentation on a local GPU; no CUDA toolkit needed | on WSL2: install the driver on Windows only |
+
+Windows: use WSL2 and keep the repo on the Linux filesystem (e.g. `~/repos`, not `/mnt/c`).
+
+## 2. Python backends
+
+Each backend service is its own uv project with its own `.venv` and `uv.lock`. Never `pip install` into them; change dependencies with `uv add` / `uv remove` and commit `pyproject.toml` + `uv.lock` together.
+
+```bash
+# Core API
+cd backend/core
+uv sync                 # creates .venv from uv.lock
+uv run pytest           # tests
+uv run uvicorn app.api.main:app --reload --port 8000 --app-dir .
+
+# Segmentation worker (only if you work on segmentation) - pick ONE extra
+cd backend/segmentation-worker
+uv sync --extra cpu     # no GPU (slow, but works)
+uv sync --extra cuda    # NVIDIA GPU (CUDA 13.2 wheels, ~6 GB)
+```
+
+`uv run <cmd>` runs inside the project's `.venv` without activating it. Without a GPU, set `SEGMENTATION_PROVIDER=fixture` for core (see [backend/README.md](backend/README.md) for all env vars; there is no local DB/bucket).
+
+## 3. Frontend
+
+```bash
+cd frontend && npm install && npm run dev   # http://localhost:5173
+```
+
+## 4. Editor & agent setup
+
+- **VS Code:** open the repo root and accept the *recommended extensions* prompt (`.vscode/extensions.json`). The Python interpreter defaults to `backend/core/.venv`; debug configs for both services are in *Run and Debug*.
+- **Jira (Atlassian MCP):** configured in `.mcp.json` (Claude Code) and `.vscode/mcp.json` (VS Code/Copilot). Authenticate once with your own Atlassian account: in Claude Code run `/mcp` → `atlassian` → *Authenticate*; in VS Code run *MCP: List Servers* → `atlassian` → *Start*. No tokens go in the repo.
+- **Claude Code:** reads `CLAUDE.md` (symlink to `AGENTS.md`) automatically. Personal overrides go in `.claude/settings.local.json` / `CLAUDE.local.md` (git-ignored).

@@ -7,6 +7,7 @@
             "request": "launch",
             "module": "uvicorn",
             "cwd": "${workspaceFolder}/backend/core",
+            "python": "${workspaceFolder}/backend/core/.venv/bin/python",
             "args": [
                 "app.api.main:app",
                 "--reload",
@@ -24,6 +25,7 @@
             "request": "launch",
             "module": "uvicorn",
             "cwd": "${workspaceFolder}/backend/segmentation-worker",
+            "python": "${workspaceFolder}/backend/segmentation-worker/.venv/bin/python",
             "args": [
                 "app.api.main:app",
                 "--reload",

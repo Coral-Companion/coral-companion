@@ -27,19 +27,22 @@ Domain vocabulary (use these terms consistently in code, UI and commits):
 
 ## Commands
 
-Python uses one conda env for both backend services (`backend/environment.yaml`, env name `coral-companion`).
+Python is managed with [uv](https://docs.astral.sh/uv/): each backend service is its own project (`pyproject.toml` + `uv.lock` + `.venv`), Python 3.12. Full setup guide: [README.md → Local development](README.md#local-development).
 
 ```bash
-# Backend setup
-cd backend && conda env create -f environment.yaml && conda activate coral-companion
-pip install -r core/requirements.txt
-pip install -r segmentation-worker/requirements.txt   # only if working on segmentation
-
-# Backend core: run & test
+# Backend core
 cd backend/core
-uvicorn app.api.main:app --reload --port 8000 --app-dir . --log-level debug
-pytest                                   # runs backend/core/test/
-pytest app/embedding                     # co-located embedding tests (not in default testpaths)
+uv sync                                  # install/refresh .venv from uv.lock
+uv run pytest                            # runs backend/core/test/
+uv run pytest app/embedding              # co-located embedding tests (not in default testpaths)
+uv run uvicorn app.api.main:app --reload --port 8000 --app-dir . --log-level debug
+
+# Segmentation worker: pick exactly one torch variant
+cd backend/segmentation-worker
+uv sync --extra cpu                      # or: uv sync --extra cuda (NVIDIA GPU)
+
+# Dependencies: never pip install; always commit pyproject.toml + uv.lock together
+uv add <pkg>                             # also: uv remove <pkg>, uv lock --upgrade-package <pkg>
 
 # Frontend
 cd frontend
@@ -54,11 +57,12 @@ cd api-router && npm ci && npx wrangler dev
 
 Recommended tool: the [GitHub CLI](https://cli.github.com) (`gh`) for PRs, issues and checking workflow runs (`gh pr create`, `gh run list`). Run `gh auth login` once.
 
-There is no linter/formatter config committed yet (planned: ruff). Until then, match the surrounding style; VS Code is set up to format Python with ruff and organize imports on save.
+There is no linter/formatter config committed yet (ruff is installed as a dev dependency, `uv run ruff`, but not configured or enforced). Until then, match the surrounding style; VS Code is set up to format Python with ruff and organize imports on save.
 
 ## Before you call a change done
 
-- Backend core change → `pytest` in `backend/core` passes.
+- Backend core change → `uv run pytest` in `backend/core` passes.
+- Python dependency change → made via `uv add`/`uv remove`/`uv lock`, with `uv.lock` committed; Dockerfiles and Modal install with `--frozen`, so an out-of-date lock breaks the build.
 - Frontend change → `npm run type-check` and `npm run build` in `frontend` pass.
 - DB model change → an Alembic migration is included (see `backend/core/AGENTS.md`).
 - Renamed a domain concept or endpoint → updated across backend, frontend types/services and docs.
@@ -82,7 +86,7 @@ Work is tracked in Jira Cloud, project **`COCO`**: https://coral-companion.atlas
 - Commit messages and PR titles include the key after the gitmoji: `✨ COCO-42 add colony growth chart`. This links them to the issue via Jira's GitHub integration.
 - When given an issue key, read the issue (description, acceptance criteria, comments) before starting.
 - Only change an issue's status, assignee or fields, or post comments, when explicitly asked.
-- Jira access for agents is via the Atlassian MCP server (`https://mcp.atlassian.com/v1/mcp`), configured in `.mcp.json` (Claude Code) and `.vscode/mcp.json` (VS Code). Each developer authenticates with their own Atlassian account (OAuth) on first use; no tokens go in the repo.
+- Jira access for agents is via the Atlassian MCP server (`https://mcp.atlassian.com/v2/mcp`), configured in `.mcp.json` (Claude Code) and `.vscode/mcp.json` (VS Code). Each developer authenticates with their own Atlassian account (OAuth) on first use (Claude Code: `/mcp`); no tokens go in the repo.
 
 ## Conventions
 
