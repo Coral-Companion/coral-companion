@@ -5,12 +5,15 @@ from app.domain.observation import Observation
 from app.domain.models import ObservationCandidate
 from app.api.models import ObservationSummary
 from app.domain.survey import Survey
-from .database import get_engine
+from .database import Database, get_engine
+
 
 class ObservationRepository:
+    def __init__(self, db: Database | None = None) -> None:
+        self._db = db or Database()
 
     def save(self, observation: Observation) -> Observation:
-        with Session(get_engine()) as session:
+        with Session(self._db.get_engine()) as session:
             session.add(observation)
             session.commit()
             session.refresh(observation)
@@ -27,7 +30,7 @@ class ObservationRepository:
             .order_by(distance)
             .limit(limit)
         )
-        with Session(get_engine()) as session:
+        with Session(self._db.get_engine()) as session:
             rows = session.exec(statement).all()        
             return [
                 ObservationCandidate(
@@ -39,7 +42,7 @@ class ObservationRepository:
             ]
 
     def find_by_id(self, id: UUID) -> Observation | None:
-        with Session(get_engine()) as session:
+        with Session(self._db.get_engine()) as session:
             return session.get(Observation, id)
     
     def find_amount_per_session(self) -> dict[str, int]:
@@ -49,7 +52,7 @@ class ObservationRepository:
                 func.count(Observation.id)
             ).group_by(Observation.survey_id)
         )
-        with Session(get_engine()) as session:
+        with Session(self._db.get_engine()) as session:
             observations_per_session = session.exec(statement).all()
         
         return {
@@ -71,7 +74,7 @@ class ObservationRepository:
             .join(Survey)
             .order_by(Observation.coral_name)
         )
-        with Session(get_engine()) as session:
+        with Session(self._db.get_engine()) as session:
             rows = session.exec(statement).mappings().all()
 
         return [
@@ -94,7 +97,7 @@ class ObservationRepository:
             .where(Observation.id.in_(ids))
             .order_by(Observation.coral_name)
         )
-        with Session(get_engine()) as session:
+        with Session(self._db.get_engine()) as session:
             rows = session.exec(statement).mappings().all()
         
         return [
