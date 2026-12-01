@@ -29,9 +29,9 @@ A few existing imports go the other way (`domain`/`persistence` importing `app.a
 ## Schema changes
 
 1. Change the SQLModel entity in `app/domain/`.
-2. Generate a migration: `alembic revision --autogenerate -m "<what changed>"`.
+2. Generate a migration: `uv run alembic revision --autogenerate -m "<what changed>"`.
 3. Review the generated file in `migrations/versions/` (autogenerate misses renames and some type changes).
-4. Do **not** run `alembic upgrade head` unless asked – it targets the configured (possibly shared) database.
+4. Do **not** run `uv run alembic upgrade head` unless asked – it targets the configured (possibly shared) database.
 
 ## Tests
 

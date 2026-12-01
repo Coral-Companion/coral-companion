@@ -1,7 +1,6 @@
 {
     "python.testing.pytestArgs": [
-        "backend/core",
-        "backend/segmentation-worker"
+        "backend/core"
     ],
     "python.analysis.extraPaths": [
         "backend/core",
@@ -9,8 +8,13 @@
     ],
     "python.testing.unittestEnabled": false,
     "python.testing.pytestEnabled": true,
-    "python-envs.defaultEnvManager": "ms-python.python:conda",
-    "python-envs.defaultPackageManager": "ms-python.python:conda",
+    // Each backend service is its own uv project with its own .venv (see README "Local development").
+    "python.defaultInterpreterPath": "${workspaceFolder}/backend/core/.venv/bin/python",
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
+    "python-envs.pythonProjects": [
+        { "path": "backend/core", "envManager": "ms-python.python:venv" },
+        { "path": "backend/segmentation-worker", "envManager": "ms-python.python:venv" }
+    ],
 
     "[python]": {
         "editor.defaultFormatter": "charliermarsh.ruff",
