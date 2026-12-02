@@ -73,6 +73,7 @@ jobs:
             SLUG=$(echo "$SLUG" | cut -c1-60 | sed 's/-[^-]*$//;s/-$//')
           fi
           PREVIEW_NAME="preview-${SLUG}"
+          echo "$PREVIEW_NAME"
           echo "preview_name=$PREVIEW_NAME" >> $GITHUB_OUTPUT
           echo "slug=$SLUG" >> $GITHUB_OUTPUT
 
@@ -254,10 +255,10 @@ jobs:
       - name: Output preview URL
         if: inputs.action == 'create'
         run: |
-          WORKER_NAME="coral-companion-router-preview-${{ steps.slug.outputs.slug }}"
+          PREVIEW_WORKER_URL="https://${{ steps.slug.outputs.preview_name }}.preview.coralcompanion.earth"
           echo "🎉 Preview environment ready!"
-          echo "Preview URL: https://${WORKER_NAME}.${R2_ACCOUNT_ID}.workers.dev"
-          echo "preview_url=https://${WORKER_NAME}.${R2_ACCOUNT_ID}.workers.dev" >> $GITHUB_OUTPUT
+          echo "Preview URL: ${PREVIEW_WORKER_URL}"
+          echo "preview_url=${PREVIEW_WORKER_URL}" >> $GITHUB_OUTPUT
 
       # ---- Teardown ----
       - name: Empty and delete R2 preview bucket
