@@ -84,7 +84,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-            PREVIEW_EXISTS=$(curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/workers/coral-companion-router/previews \
+            PREVIEW_EXISTS=$(curl -s https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/workers/coral-companion-router/previews \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             | jq '[.result[].name] | any(. == "${{ steps.slug.outputs.preview_name }}")')
             echo "Preview ${{ steps.slug.outputs.preview_name }} exists check: $PREVIEW_EXISTS"
