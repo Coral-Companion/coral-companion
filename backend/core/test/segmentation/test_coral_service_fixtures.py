@@ -14,7 +14,7 @@ from app.segmentation.fixture_provider import FixtureProvider
 from app.segmentation.models import SegmentationResult
 from app.segmentation.provider_factory import get_segmentation_provider
 
-FIXTURES_DIR = pathlib.Path(__file__).parents[3] / "dev_fixtures"
+FIXTURES_DIR = pathlib.Path(__file__).parents[2] / "dev_fixtures"
 
 
 def _fixture_image_bytes(coral_name: str, image_name: str) -> bytes:
@@ -38,7 +38,7 @@ class TestCoralServiceSegmentImageFixture:
         """Create CoralService without __init__ (avoids DB/embedding deps),
         wiring in a FixtureProvider directly."""
         service = CoralService.__new__(CoralService)
-        service.segmenter = FixtureProvider()
+        service._segmenter = FixtureProvider()
         return service
 
     def test_average_case_returns_segments(self):
@@ -91,7 +91,7 @@ class TestCoralServiceSegmentImageFixture:
         empty_dir = tmp_path / "empty_dir"
         empty_dir.mkdir()
         service = self._service_with_fixture_segmenter()
-        service.segmenter = FixtureProvider(fixtures_dir=str(empty_dir))
+        service._segmenter = FixtureProvider(fixtures_dir=str(empty_dir))
         image_bytes = b"fake image bytes"
 
         with pytest.raises(FileNotFoundError, match="Image fixture not found"):
@@ -116,7 +116,7 @@ class TestCoralServiceSegmentImageFixture:
         img_path.write_bytes(b"fake image")
 
         service = self._service_with_fixture_segmenter()
-        service.segmenter = FixtureProvider(fixtures_dir=tmp_path)
+        service._segmenter = FixtureProvider(fixtures_dir=tmp_path)
 
         with pytest.raises(FileNotFoundError, match="JSON fixture not found"):
             asyncio.run(
