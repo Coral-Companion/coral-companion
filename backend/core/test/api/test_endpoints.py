@@ -51,7 +51,14 @@ class FakeCoralService:
         )
         self.candidates = []
 
-    async def segment_image(self, image: bytes, filename: str) -> SegmentationResult:
+    async def segment_image(
+        self,
+        image: bytes,
+        filename: str,
+        layers: int = 0,
+        points_per_side: int = 10,
+        points_per_batch: int = 32,
+    ) -> SegmentationResult:
         self.segment_image_called = True
         return self.segmentation_result
 
@@ -421,7 +428,7 @@ class TestErrorHandlers:
         """ValueError in endpoint -> 400 with error message."""
         test_client, fake_coral, *_ = client
 
-        async def raising_segment(image, filename):
+        async def raising_segment(image, filename, layers=0, points_per_side=10, points_per_batch=32):
             raise ValueError("Something went wrong")
 
         fake_coral.segment_image = raising_segment
@@ -440,7 +447,7 @@ class TestErrorHandlers:
         """Unhandled exception -> 500 with generic message."""
         test_client, fake_coral, *_ = client
 
-        async def raising_segment(image, filename):
+        async def raising_segment(image, filename, layers=0, points_per_side=10, points_per_batch=32):
             raise RuntimeError("Unexpected")
 
         fake_coral.segment_image = raising_segment
