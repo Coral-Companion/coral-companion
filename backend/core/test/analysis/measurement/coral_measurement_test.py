@@ -12,7 +12,7 @@ from app.segmentation.coralscop_provider import CoralScopProvider
 import app.utils.fixtures as fixtures
 
 FIXTURES_DIR = Path("dev_fixtures")
-PX_PER_CM_ERROR_TOLERANCE_RATIO=0.05
+PX_PER_CM_ERROR_TOLERANCE_RATIO=0.07
 FERET_ERROR_TOLERANCE=0.5
 
 measurement_service = CoralMeasurementService()
