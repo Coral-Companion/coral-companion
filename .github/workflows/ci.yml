@@ -11,22 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Miniconda
-        uses: conda-incubator/setup-miniconda@v3
+      - name: astral-sh/setup-uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
-          miniconda-version: "latest"
-
-      - name: Create conda environment
-        working-directory: backend
-        run: conda env create -f environment.yaml
-
-      - name: Install dependencies
-        working-directory: backend/core
-        run:  conda run -n coral-companion pip install -r requirements.txt
+          working-directory: backend/core
 
       - name: Run backend test suite
         working-directory: backend/core
-        run: conda run -n coral-companion pytest --junit-xml=pytest-results.xml
+        run: uv run pytest --junit-xml=pytest-results.xml
 
       - name: Publish test results
         uses: pmeier/pytest-results-action@v0.9.0
