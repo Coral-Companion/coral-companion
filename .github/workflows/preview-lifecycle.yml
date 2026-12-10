@@ -73,8 +73,22 @@ jobs:
             SLUG=$(echo "$SLUG" | cut -c1-60 | sed 's/-[^-]*$//;s/-$//')
           fi
           PREVIEW_NAME="preview-${SLUG}"
+          echo "Preview: $PREVIEW_NAME"
           echo "preview_name=$PREVIEW_NAME" >> $GITHUB_OUTPUT
           echo "slug=$SLUG" >> $GITHUB_OUTPUT
+
+      - name: Check whether redeployment is required
+        if: inputs.action == 'redeploy'
+        id: redeployment_required_check
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+            PREVIEW_EXISTS=$(curl -s https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/workers/coral-companion-router/previews \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            | jq '[.result[].name] | any(. == "${{ steps.slug.outputs.preview_name }}")')
+            echo "Preview ${{ steps.slug.outputs.preview_name }} exists check: $PREVIEW_EXISTS"
+            echo "preview_exists=$PREVIEW_EXISTS" >> $GITHUB_OUTPUT
 
       - name: Install Modal
         run: pip install --upgrade modal
@@ -103,15 +117,16 @@ jobs:
 
       - name: Create Neon preview branch
         id: neon-branch
-        if: inputs.action == 'create' || inputs.action == 'redeploy'
+        if: inputs.action == 'create' || (inputs.action == 'redeploy' && steps.redeployment_required_check.outputs.preview_exists == 'true')
         uses: neondatabase/create-branch-action@v6
         with:
           project_id: ${{ secrets.NEON_PROJECT_ID }}
           api_key: ${{ secrets.NEON_API_KEY }}
           branch_name: ${{ steps.slug.outputs.preview_name }}
           parent_branch: production
+
       - name: Download CoralSCOP checkpoint from R2
-        if: inputs.action == 'create' || inputs.action == 'redeploy'
+        if: inputs.action == 'create'  || (inputs.action == 'redeploy' && steps.redeployment_required_check.outputs.preview_exists == 'true')
         working-directory: backend/segmentation-worker
         continue-on-error: true
         env:
@@ -137,7 +152,7 @@ jobs:
           ls -lh "$CHECKPOINT"
 
       - name: Deploy segmentation worker to Modal
-        if: inputs.action == 'create' || inputs.action == 'redeploy'
+        if: inputs.action == 'create'  || (inputs.action == 'redeploy' && steps.redeployment_required_check.outputs.preview_exists == 'true')
         id: modal-deploy
         working-directory: backend/segmentation-worker
         env:
@@ -150,7 +165,7 @@ jobs:
 
       - name: Get segmentation worker URL
         id: modal-url
-        if: inputs.action == 'create' || inputs.action == 'redeploy'
+        if: inputs.action == 'create'  || (inputs.action == 'redeploy' && steps.redeployment_required_check.outputs.preview_exists == 'true')
         working-directory: backend/segmentation-worker
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
@@ -206,14 +221,14 @@ jobs:
           done < <(find preview-data/r2-seed -type f -print0 | sort -z)
 
       - name: Build frontend
-        if: inputs.action == 'create' || inputs.action == 'redeploy'
+        if: inputs.action == 'create'  || (inputs.action == 'redeploy' && steps.redeployment_required_check.outputs.preview_exists == 'true')
         working-directory: frontend
         run: |
           npm ci
           npm run build-for-preview-environment
 
       - name: Deploy preview router to Cloudflare
-        if: inputs.action == 'create' || inputs.action == 'redeploy'
+        if: inputs.action == 'create'  || (inputs.action == 'redeploy' && steps.redeployment_required_check.outputs.preview_exists == 'true')
         working-directory: api-router
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -225,7 +240,7 @@ jobs:
           echo "✅ Preview deployed successfully"
 
       - name: Set preview secrets via wrangler
-        if: inputs.action == 'create' || inputs.action == 'redeploy'
+        if: inputs.action == 'create'  || (inputs.action == 'redeploy' && steps.redeployment_required_check.outputs.preview_exists == 'true')
         working-directory: api-router
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -254,10 +269,10 @@ jobs:
       - name: Output preview URL
         if: inputs.action == 'create'
         run: |
-          WORKER_NAME="coral-companion-router-preview-${{ steps.slug.outputs.slug }}"
+          PREVIEW_WORKER_URL="https://${{ steps.slug.outputs.preview_name }}.preview.coralcompanion.earth"
           echo "🎉 Preview environment ready!"
-          echo "Preview URL: https://${WORKER_NAME}.${R2_ACCOUNT_ID}.workers.dev"
-          echo "preview_url=https://${WORKER_NAME}.${R2_ACCOUNT_ID}.workers.dev" >> $GITHUB_OUTPUT
+          echo "Preview URL: ${PREVIEW_WORKER_URL}"
+          echo "preview_url=${PREVIEW_WORKER_URL}" >> $GITHUB_OUTPUT
 
       # ---- Teardown ----
       - name: Empty and delete R2 preview bucket

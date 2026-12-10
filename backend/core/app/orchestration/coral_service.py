@@ -30,12 +30,19 @@ class CoralService:
 
     
 
-    def __init__(self) -> None:
-        self.segmenter = get_segmentation_provider()
-        self.cropper = BoundingBoxCropper()
-        self.embedding_service = EmbeddingService()
-        self.vision_service = VisionService()
-        self.observation_repository = ObservationRepository()
+    def __init__(
+        self,
+        observation_repository: ObservationRepository | None = None,
+        segmenter=None,
+        cropper=None,
+        embedding_service=None,
+        vision_service=None,
+    ) -> None:
+        self._segmenter = segmenter or get_segmentation_provider()
+        self._cropper = cropper or BoundingBoxCropper()
+        self._embedding_service = embedding_service or EmbeddingService()
+        self._vision_service = vision_service or VisionService()
+        self._observation_repository = observation_repository or ObservationRepository()
         self.logger = logging.getLogger(__name__)
 
     async def segment_image(
@@ -53,7 +60,7 @@ class CoralService:
         """
 
         with performance_stage("Full Segmentation"):
-            result = await self.segmenter.segment(
+            result = await self._segmenter.segment(
                 image,
                 filename,
                 layers=layers,
@@ -71,7 +78,7 @@ class CoralService:
 
         identify_result = self.identify(image, segments)
 
-        candidates = self.observation_repository.find_similar(identify_result.embedding)
+        candidates = self._observation_repository.find_similar(identify_result.embedding)
 
         return self.apply_embedding_distance_filter(candidates)
 
@@ -91,9 +98,9 @@ class CoralService:
         if not segments:
             raise ValueError("No segments selected.")
 
-        mask_result = self.vision_service.mask(image=image, segments=segments)
-        crop_result = self.cropper.crop(image=mask_result.masked_image, segments=segments)
-        original_embedding = self.embedding_service.generate_vector_embedding(crop_result.crop)
+        mask_result = self._vision_service.mask(image=image, segments=segments)
+        crop_result = self._cropper.crop(image=mask_result.masked_image, segments=segments)
+        original_embedding = self._embedding_service.generate_vector_embedding(crop_result.crop)
 
         return IdentifyResult(
             crop=crop_result.crop,
@@ -140,7 +147,7 @@ class CoralService:
 
         observation.segments = self.prepare_segments_for_db(segments)
         
-        self.observation_repository.save(observation)
+        self._observation_repository.save(observation)
 
         result = ConfirmResult(observation)
         return result

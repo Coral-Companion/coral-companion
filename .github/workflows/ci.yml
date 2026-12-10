@@ -1,0 +1,28 @@
+name: "👀 Run Tests"
+
+on:
+  push:
+    branches: [ '**' ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: astral-sh/setup-uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          working-directory: backend/core
+
+      - name: Run backend test suite
+        working-directory: backend/core
+        run: uv run pytest --junit-xml=pytest-results.xml
+
+      - name: Publish test results
+        uses: pmeier/pytest-results-action@v0.9.0
+        if: always()
+        with:
+          path: backend/core/pytest-results.xml
+          display-options: A
