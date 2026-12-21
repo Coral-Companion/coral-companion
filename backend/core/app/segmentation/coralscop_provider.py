@@ -66,26 +66,26 @@ class CoralScopProvider(SegmentationProvider):
                 self.logger.exception("Validation error after segmentation", e)
                 raise
 
-            except httpx.ConnectError:
+            except httpx.ConnectError as e:
                 self.logger.error(f"Could not connect to segmentation worker at {self.base_url}")
                 raise HTTPException(
                     status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                     detail="Segmentation worker service is currently unreachable.",
-                )
+                ) from e
 
             except httpx.HTTPStatusError as e:
                 self.logger.error(f"Segmentation worker returned error: {e.response.text}")
                 raise HTTPException(
                     status_code=e.response.status_code,
                     detail=f"Segmentation worker failed: {e.response.text}",
-                )
+                ) from e
                 
             except httpx.RequestError as e:
                 self.logger.error(f"Request error calling ML worker: {e}")
                 raise HTTPException(
                     status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                     detail="Error communicating with segmentation service.",
-                )
+                ) from e
         
         if PRODUCE_FIXTURES:
             try:

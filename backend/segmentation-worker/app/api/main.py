@@ -163,12 +163,12 @@ async def segment_image(
             content={"result": jsonable_encoder(asdict(result))}
         )
 
-    except Exception:
+    except Exception as e:
         logger.exception("Segmentation inference failed")
         raise HTTPException(
             status_code=500,
             detail="Segmentation inference failed.",
-        )
+        ) from e
 
 async def prepare_image(file: UploadFile):
     file_bytes = await file.read(MAX_UPLOAD_BYTES + 1)
