@@ -1,0 +1,6 @@
+# Commits that `git blame` should skip (mechanical changes only). GitHub applies this file automatically.
+# Enable locally, once: git config blame.ignoreRevsFile .git-blame-ignore-revs
+# Use the SHA as it is on main: rebase and squash merges change it.
+
+# COCO-59 reformat backend with ruff format
+45c618299980a19833da958202c3d50af4302075
