@@ -61,7 +61,7 @@ uv sync --extra cpu     # no GPU (slow, but works)
 uv sync --extra cuda    # NVIDIA GPU (CUDA 13.2 wheels, ~6 GB)
 ```
 
-Lint with `uv run ruff check` (add `--fix` for auto-fixes). Type-check `backend/core` with `uvx ty@1.5.0 check`. Install the git pre-commit hook once from the repo root with `uvx pre-commit install` to get the same lint check on every commit; CI (`.github/workflows/ci.yml`) runs lint, type checks, tests and the frontend type-check/build on every push and PR.
+Lint with `uv run ruff check` (add `--fix` for auto-fixes) and format with `uv run ruff format`. Type-check `backend/core` with `uvx ty@1.5.0 check`. Install the git pre-commit hook once from the repo root with `uvx pre-commit install` to get the same lint and format checks on every commit; CI (`.github/workflows/ci.yml`) runs lint, type checks, tests and the frontend type-check/build on every push and PR.
 
 **Updating dependencies.** [Dependabot](.github/dependabot.yml) opens weekly PRs for both uv projects (and for the frontend's npm dependencies): one grouped PR for minor/patch bumps, one for `torch` + `torchvision` together, and one per major bump. To update by hand:
 

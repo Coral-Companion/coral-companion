@@ -39,6 +39,9 @@ jobs:
         # Only the dev group (ruff, pytest): no torch download needed.
         run: uv run --only-group dev ruff check --output-format=github .
 
+      - name: Ruff format
+        run: uv run --only-group dev ruff format --check --diff .
+
   backend-core-tests:
     name: Backend core types & tests
     runs-on: ubuntu-latest

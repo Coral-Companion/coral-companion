@@ -58,13 +58,13 @@ cd api-router && npm ci && npx wrangler dev
 
 Recommended tool: the [GitHub CLI](https://cli.github.com) (`gh`) for PRs, issues and checking workflow runs (`gh pr create`, `gh run list`). Run `gh auth login` once.
 
-Linting: [ruff](https://docs.astral.sh/ruff/), configured under `[tool.ruff]` in each backend `pyproject.toml` (`uv run ruff check`, `uv run ruff check --fix`). The rule set is a deliberately small baseline (pyflakes + basic pycodestyle errors); `ruff format` is not enforced yet, so match the surrounding style. CI enforces lint and tests; a pre-commit hook gives the same lint feedback locally (`uvx pre-commit install`, once). VS Code is set up to format Python with ruff and organize imports on save.
+Linting: [ruff](https://docs.astral.sh/ruff/), configured under `[tool.ruff]` in each backend `pyproject.toml` (`uv run ruff check`, `uv run ruff check --fix`). Rules: pyflakes, basic pycodestyle errors, import sorting (`I`), pyupgrade (`UP`) and bugbear (`B`). Formatting is `ruff format` (`uv run ruff format`). CI enforces both, plus tests; a pre-commit hook runs `ruff check --fix` and `ruff format` on every commit (`uvx pre-commit install`, once). VS Code is set up to format Python with ruff and organize imports on save.
 
 Type checking: [ty](https://docs.astral.sh/ty/) for `backend/core` (`uvx ty@1.5.0 check` from `backend/core`, after `uv sync`), configured under `[tool.ty]` in its `pyproject.toml` and enforced in CI. It started lean: rules that fire on existing code only warn. Don't add new warnings; when you fix the last warning of a rule, delete its line from `[tool.ty.rules]` so it becomes an error.
 
 ## Before you call a change done
 
-- Backend change → `uv run ruff check` passes in the changed service; for `backend/core` also `uvx ty@1.5.0 check` and `uv run pytest`.
+- Backend change → `uv run ruff check` and `uv run ruff format --check` pass in the changed service; for `backend/core` also `uvx ty@1.5.0 check` and `uv run pytest`.
 - Python dependency change → made via `uv add`/`uv remove`/`uv lock`, with `uv.lock` committed; Dockerfiles and Modal install with `--frozen`, so an out-of-date lock breaks the build.
 - Frontend change → `npm run type-check` and `npm run build` in `frontend` pass.
 - DB model change → an Alembic migration is included (see `backend/core/AGENTS.md`).
