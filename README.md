@@ -61,7 +61,7 @@ uv sync --extra cpu     # no GPU (slow, but works)
 uv sync --extra cuda    # NVIDIA GPU (CUDA 13.2 wheels, ~6 GB)
 ```
 
-**Updating dependencies.** [Dependabot](.github/dependabot.yml) opens weekly PRs for both uv projects: one grouped PR for minor/patch bumps, one for `torch` + `torchvision` together, and one per major bump. To update by hand:
+**Updating dependencies.** [Dependabot](.github/dependabot.yml) opens weekly PRs for both uv projects (and for the frontend's npm dependencies): one grouped PR for minor/patch bumps, one for `torch` + `torchvision` together, and one per major bump. To update by hand:
 
 ```bash
 uv lock --upgrade-package <pkg>   # one package, within pyproject.toml's constraints
