@@ -13,3 +13,6 @@ repos:
         args: [--fix]
         files: ^backend/
         exclude: ^backend/segmentation-worker/third_party/
+      - id: ruff-format
+        files: ^backend/
+        exclude: ^backend/segmentation-worker/third_party/
