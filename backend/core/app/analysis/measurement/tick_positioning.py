@@ -236,6 +236,7 @@ class TickPositioning:
         for position, strength in zip(
             positions,
             strengths,
+            strict=True,
         ):
             position = int(position)
             strength = float(strength)
@@ -381,6 +382,7 @@ class TickPositioning:
         for x, strength in zip(
             final_positions,
             strengths,
+            strict=True,
         ):
             image_ax.axvline(
                 x=float(x),
@@ -404,7 +406,7 @@ class TickPositioning:
         handles, labels = image_ax.get_legend_handles_labels()
 
         unique = dict(
-            zip(labels, handles)
+            zip(labels, handles, strict=True)
         )
 
         image_ax.legend(

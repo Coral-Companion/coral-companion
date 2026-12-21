@@ -414,7 +414,7 @@ class TickDetection:
         peaks = []
 
         # identfies the center in a region of strong signals (above threshold)
-        for start, end in zip(starts, ends):
+        for start, end in zip(starts, ends, strict=True):
             if end <= start:
                 continue
             
@@ -775,7 +775,7 @@ class TickDetection:
 
         candidate_centers = []
 
-        for start, end in zip(starts, ends):
+        for start, end in zip(starts, ends, strict=True):
             if end <= start:
                 continue
 

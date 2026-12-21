@@ -48,7 +48,7 @@ def parse_segments_form_data(segments_json_str: str) -> list[Segment]:
             for seg in segments_data
         ]
     except (json.JSONDecodeError, KeyError, TypeError) as e:
-        raise ValueError(f"Invalid segments payload provided: {str(e)}")
+        raise ValueError(f"Invalid segments payload provided: {str(e)}") from e
 
 
 class ImageDimensionsResponse(BaseModel):
