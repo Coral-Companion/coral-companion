@@ -80,6 +80,10 @@ select = ["E4", "E7", "E9", "F"]
 [tool.ty.environment]
 python-version = "3.12"
 
+[tool.ty.terminal]
+# ty 1.x exits non-zero on warnings by default; only errors should fail CI.
+error-on-warning = false
+
 [tool.ty.src]
 exclude = ["migrations/versions", "dev_fixtures"]
 
