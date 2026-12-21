@@ -32,7 +32,7 @@ const chartOption = computed<EChartsOption>(() => ({
 
     tooltip: {
         trigger: "axis",
-        valueFormatter: (value: number) => value && value.toFixed(3) + "%",
+        valueFormatter: (value) => (typeof value === "number" ? `${value.toFixed(3)}%` : String(value ?? "")),
         backgroundColor: "#0b181e",
         borderColor: "#334155",
         textStyle: {

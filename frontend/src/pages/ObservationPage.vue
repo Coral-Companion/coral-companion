@@ -59,7 +59,7 @@
             class="absolute bottom-0 right-0"
           >
             <RerunSegmentationButton
-                :image="image"
+                :image="image ?? null"
                 @done="onRerunDone"
                 v-model:loading="loading.segment"
               />
