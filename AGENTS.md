@@ -24,7 +24,7 @@ Domain vocabulary (use these terms consistently in code, UI and commits):
 | `backend/segmentation-worker/` | GPU segmentation service (CoralSCOP), deployed on Modal | Python, PyTorch | [README](backend/segmentation-worker/README.md) |
 | `frontend/` | Practitioner UI | Vue 3, TypeScript, Vite, Pinia, Tailwind, ECharts | [README](frontend/README.md) |
 | `api-router/` | Cloudflare Worker: serves the frontend, routes `/api/*` to the core container, injects env/secrets | TypeScript, Wrangler | `wrangler.jsonc` |
-| `.github/workflows/` | `ci.yml`: lint, tests, frontend type-check/build on every push & PR. `deploy.yml`: build & deploy on push to `main` | GitHub Actions | |
+| `.github/workflows/` | `ci.yml`: lint, type checks, tests, frontend type-check/build on every push & PR. `deploy.yml`: build & deploy on push to `main` | GitHub Actions | |
 
 ## Commands
 
@@ -60,9 +60,11 @@ Recommended tool: the [GitHub CLI](https://cli.github.com) (`gh`) for PRs, issue
 
 Linting: [ruff](https://docs.astral.sh/ruff/), configured under `[tool.ruff]` in each backend `pyproject.toml` (`uv run ruff check`, `uv run ruff check --fix`). The rule set is a deliberately small baseline (pyflakes + basic pycodestyle errors); `ruff format` is not enforced yet, so match the surrounding style. CI enforces lint and tests; a pre-commit hook gives the same lint feedback locally (`uvx pre-commit install`, once). VS Code is set up to format Python with ruff and organize imports on save.
 
+Type checking: [ty](https://docs.astral.sh/ty/) for `backend/core` (`uvx ty@1.5.0 check` from `backend/core`, after `uv sync`), configured under `[tool.ty]` in its `pyproject.toml` and enforced in CI. It started lean: rules that fire on existing code only warn. Don't add new warnings; when you fix the last warning of a rule, delete its line from `[tool.ty.rules]` so it becomes an error.
+
 ## Before you call a change done
 
-- Backend change → `uv run ruff check` passes in the changed service; for `backend/core` also `uv run pytest`.
+- Backend change → `uv run ruff check` passes in the changed service; for `backend/core` also `uvx ty@1.5.0 check` and `uv run pytest`.
 - Python dependency change → made via `uv add`/`uv remove`/`uv lock`, with `uv.lock` committed; Dockerfiles and Modal install with `--frozen`, so an out-of-date lock breaks the build.
 - Frontend change → `npm run type-check` and `npm run build` in `frontend` pass.
 - DB model change → an Alembic migration is included (see `backend/core/AGENTS.md`).

@@ -40,7 +40,7 @@ jobs:
         run: uv run --only-group dev ruff check --output-format=github .
 
   backend-core-tests:
-    name: Backend core tests
+    name: Backend core types & tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -48,6 +48,15 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           working-directory: backend/core
+
+      - name: Install dependencies
+        working-directory: backend/core
+        run: uv sync
+
+      - name: Type check (ty)
+        # Rules and their lean starting levels live in [tool.ty] in pyproject.toml.
+        working-directory: backend/core
+        run: uvx ty@1.5.0 check --python .venv --output-format github
 
       - name: Run backend test suite
         working-directory: backend/core
