@@ -1,0 +1,37 @@
+# Automated dependency update PRs for the Python backends (uv projects).
+# Dependabot edits pyproject.toml and regenerates uv.lock, so the --frozen
+# installs in the Dockerfiles and the Modal image keep working.
+# Docs: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+
+updates:
+  - package-ecosystem: "uv"
+    directory: "/backend/core"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "⬆️"
+    groups:
+      # torch and torchvision must move together (matching builds on the PyTorch index).
+      # Listed first: a dependency lands in the first group that matches it.
+      torch:
+        patterns: ["torch", "torchvision"]
+      # One PR per week for all other minor/patch bumps; majors get their own PR.
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "uv"
+    directory: "/backend/segmentation-worker"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "⬆️"
+    groups:
+      torch:
+        patterns: ["torch", "torchvision"]
+      minor-and-patch:
+        update-types: ["minor", "patch"]

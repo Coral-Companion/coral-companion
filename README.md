@@ -61,6 +61,16 @@ uv sync --extra cpu     # no GPU (slow, but works)
 uv sync --extra cuda    # NVIDIA GPU (CUDA 13.2 wheels, ~6 GB)
 ```
 
+**Updating dependencies.** [Dependabot](.github/dependabot.yml) opens weekly PRs for both uv projects: one grouped PR for minor/patch bumps, one for `torch` + `torchvision` together, and one per major bump. To update by hand:
+
+```bash
+uv lock --upgrade-package <pkg>   # one package, within pyproject.toml's constraints
+uv lock --upgrade                 # everything (review the uv.lock diff carefully)
+uv lock --check                   # verify uv.lock still matches pyproject.toml
+```
+
+Dockerfiles and the Modal image install with `--frozen` (exactly what `uv.lock` says, no re-resolving), and the deploy workflows install the Modal CLI at the version pinned in `backend/segmentation-worker/uv.lock`.
+
 `uv run <cmd>` runs inside the project's `.venv` without activating it. Without a GPU, set `SEGMENTATION_PROVIDER=fixture` for core (see [backend/README.md](backend/README.md) for all env vars; there is no local DB/bucket).
 
 ## 3. Frontend

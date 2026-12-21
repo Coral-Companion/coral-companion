@@ -90,8 +90,16 @@ jobs:
             echo "Preview ${{ steps.slug.outputs.preview_name }} exists check: $PREVIEW_EXISTS"
             echo "preview_exists=$PREVIEW_EXISTS" >> $GITHUB_OUTPUT
 
-      - name: Install Modal
-        run: pip install --upgrade modal
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install Modal CLI (version pinned in segmentation-worker uv.lock)
+        working-directory: backend/segmentation-worker
+        run: |
+          MODAL_REQ=$(uv export --frozen --only-dev --no-hashes --no-annotate --no-header | grep -E '^modal==' | cut -d' ' -f1)
+          test -n "$MODAL_REQ"
+          uv tool install "$MODAL_REQ"
+          echo "$(uv tool dir --bin)" >> "$GITHUB_PATH"
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
