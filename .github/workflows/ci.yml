@@ -1,18 +1,51 @@
-name: "👀 Run Tests"
+name: "👀 CI"
 
 on:
   push:
     branches: [ '**' ]
   pull_request:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Fail instead of silently re-locking when pyproject.toml and uv.lock drift
+  # (Docker and Modal install with --frozen, so a stale lock would break deploys).
+  UV_LOCKED: 1
+
 jobs:
-  test:
+  python-lint:
+    name: Python lint (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [ backend/core, backend/segmentation-worker ]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          working-directory: ${{ matrix.project }}
+
+      - name: Check uv.lock is up to date
+        run: uv lock --check
+
+      - name: Ruff
+        # Only the dev group (ruff, pytest): no torch download needed.
+        run: uv run --only-group dev ruff check --output-format=github .
+
+  backend-core-tests:
+    name: Backend core tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: astral-sh/setup-uv
-        uses: astral-sh/setup-uv@v10.4.2
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           working-directory: backend/core
 
@@ -26,3 +59,22 @@ jobs:
         with:
           path: backend/core/pytest-results.xml
           display-options: A
+
+  frontend:
+    name: Frontend type-check & build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm run type-check
+      - run: npm run build
