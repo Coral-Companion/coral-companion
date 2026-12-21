@@ -16,7 +16,7 @@ dependencies = [
     "transformers>=4.40.0",
     "numpy==2.4.6",
     "Pillow==12.3.0",
-    "opencv-python-headless>=4.11,<5",
+    "opencv-python-headless>=4.11,<6",
     # Persistence & storage
     "boto3==1.43.118",
     "supabase==2.5.1",
