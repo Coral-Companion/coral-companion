@@ -29,18 +29,14 @@ class FixtureProvider(SegmentationProvider):
         )
 
         if image_path is None:
-            raise FileNotFoundError(
-                f"Image fixture not found: {image_filename}"
-            )
+            raise FileNotFoundError(f"Image fixture not found: {image_filename}")
 
         fixture_dir = image_path.parent
 
         json_path = fixture_dir / f"{image_path.stem}.json"
 
         if not json_path.exists():
-            raise FileNotFoundError(
-                f"JSON fixture not found for image: {image_path}"
-            )
+            raise FileNotFoundError(f"JSON fixture not found for image: {image_path}")
 
         return json_path
 
@@ -83,17 +79,13 @@ class FixtureProvider(SegmentationProvider):
                     id=int(segment_payload.get("id", 0)),
                     polygon=polygon,
                     bbox=bbox,
-                    predictedIoU=float(
-                        segment_payload.get("predictedIoU", 0.0)
-                    ),
-                    stabilityScore=float(
-                        segment_payload.get("stabilityScore", 0.0)
-                    ),
+                    predictedIoU=float(segment_payload.get("predictedIoU", 0.0)),
+                    stabilityScore=float(segment_payload.get("stabilityScore", 0.0)),
                 )
             )
-            
+
         image_payload = payload.get("image", {})
-        
+
         return SegmentationResult(
             image_width=int(image_payload.get("width", 0)),
             image_height=int(image_payload.get("height", 0)),

@@ -9,10 +9,10 @@ class VisionService:
     """
     Provides vision-related functions
     """
-    
+
     def mask(self, image: np.ndarray, segments: list[Segment]) -> MaskResult:
         """
-        Masks the image with the given segments. The rest of the picture will be transparent. The 
+        Masks the image with the given segments. The rest of the picture will be transparent. The
         masked_image in the result is going to be rgba
         """
         alpha = np.zeros(image.shape[:2], dtype=np.uint8)
@@ -28,15 +28,14 @@ class VisionService:
         cv2.fillPoly(alpha, polygons, 255)
 
         rgba = cv2.cvtColor(image, cv2.COLOR_RGB2RGBA)
-        
+
         # set alpha channel to zero for area outside mask
         rgba[:, :, 3] = alpha
-        
+
         # still make area outside mask black just in case
         rgba[alpha == 0, :3] = 0
 
         return MaskResult(masked_image=rgba)
-
 
     def rotate_image(self, image, angle):
         """
@@ -56,7 +55,6 @@ class VisionService:
             return cv2.rotate(image, cv2.ROTATE_90_COUNTERCLOCKWISE)
 
         raise ValueError(f"Unsupported rotation angle: {angle}")
-
 
     def apply_underwater_corrections(self, image: np.ndarray) -> np.ndarray:
         """
@@ -157,19 +155,13 @@ class VisionService:
         elif image.ndim == 3 and image.shape[2] == 3:
             result = image.copy()
         else:
-            raise ValueError(
-                "Image must have shape (H, W) or (H, W, 3)."
-            )
+            raise ValueError("Image must have shape (H, W) or (H, W, 3).")
 
         if mask.shape != image.shape[:2]:
-            raise ValueError(
-                "Mask dimensions must match image dimensions."
-            )
+            raise ValueError("Mask dimensions must match image dimensions.")
 
         if not 0.0 <= alpha <= 1.0:
-            raise ValueError(
-                "Alpha must be between 0 and 1."
-            )
+            raise ValueError("Alpha must be between 0 and 1.")
 
         mask_bool = mask > 0
 
@@ -186,66 +178,39 @@ class VisionService:
 
         return result
 
-
     def find_feret_diameter(self, polygon: np.ndarray):
         if polygon.size == 0:
-            raise ValueError(
-                "Coral polygon has an invalid convex hull."
-            )
+            raise ValueError("Coral polygon has an invalid convex hull.")
 
-        hull = cv2.convexHull(
-            polygon
-        )
+        hull = cv2.convexHull(polygon)
 
         if hull is None or len(hull) == 0:
-            raise ValueError(
-                "Coral polygon has an invalid convex hull."
-            )
+            raise ValueError("Coral polygon has an invalid convex hull.")
 
-        hull_points = (
-            hull[:, 0, :]
-            .astype(np.float64)
-        )
+        hull_points = hull[:, 0, :].astype(np.float64)
 
         if len(hull_points) < 2:
-            raise ValueError(
-                "Coral polygon has an invalid convex hull."
-            )
+            raise ValueError("Coral polygon has an invalid convex hull.")
 
         # ---------------------------------------------------------
         # Find the two hull points with the greatest distance.
         # ---------------------------------------------------------
 
-        differences = (
-            hull_points[:, np.newaxis, :]
-            - hull_points[np.newaxis, :, :]
-        )
+        differences = hull_points[:, np.newaxis, :] - hull_points[np.newaxis, :, :]
 
         squared_distances = np.sum(
-            differences ** 2,
+            differences**2,
             axis=2,
         )
 
         point_indices = np.unravel_index(
-            np.argmax(
-                squared_distances
-            ),
+            np.argmax(squared_distances),
             squared_distances.shape,
         )
 
-        point_a = hull_points[
-            point_indices[0]
-        ]
+        point_a = hull_points[point_indices[0]]
 
-        point_b = hull_points[
-            point_indices[1]
-        ]
+        point_b = hull_points[point_indices[1]]
 
-        feret_diameter_pixels = float(
-            np.sqrt(
-                squared_distances[
-                    point_indices
-                ]
-            )
-        )
+        feret_diameter_pixels = float(np.sqrt(squared_distances[point_indices]))
         return hull_points, point_a, point_b, feret_diameter_pixels

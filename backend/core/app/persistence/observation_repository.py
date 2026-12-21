@@ -20,25 +20,18 @@ class ObservationRepository:
             session.commit()
             session.refresh(observation)
             return observation
-    
-    def find_similar(self, embedding: list[float], limit: int = 10) -> list[ObservationCandidate]:
+
+    def find_similar(
+        self, embedding: list[float], limit: int = 10
+    ) -> list[ObservationCandidate]:
         distance = Observation.embedding.cosine_distance(embedding)
-        
-        statement = (
-            select(
-                Observation,
-                distance
-            )
-            .order_by(distance)
-            .limit(limit)
-        )
+
+        statement = select(Observation, distance).order_by(distance).limit(limit)
         with Session(self._db.get_engine()) as session:
-            rows = session.exec(statement).all()        
+            rows = session.exec(statement).all()
             return [
                 ObservationCandidate(
-                    observation=observation,
-                    distance=distance,
-                    similarity=1-distance
+                    observation=observation, distance=distance, similarity=1 - distance
                 )
                 for observation, distance in rows
             ]
@@ -46,22 +39,18 @@ class ObservationRepository:
     def find_by_id(self, id: UUID) -> Observation | None:
         with Session(self._db.get_engine()) as session:
             return session.get(Observation, id)
-    
+
     def find_amount_per_session(self) -> dict[str, int]:
-        statement = (
-            select(
-                Observation.survey_id,
-                func.count(Observation.id)
-            ).group_by(Observation.survey_id)
+        statement = select(Observation.survey_id, func.count(Observation.id)).group_by(
+            Observation.survey_id
         )
         with Session(self._db.get_engine()) as session:
             observations_per_session = session.exec(statement).all()
-        
+
         return {
-            str(session_id): count
-            for session_id, count in observations_per_session
+            str(session_id): count for session_id, count in observations_per_session
         }
-    
+
     def find_all_summaries(self) -> list[ObservationSummary]:
         statement = (
             select(
@@ -71,7 +60,7 @@ class ObservationRepository:
                 Survey.timestamp.label("observed_at"),
                 Observation.cropped_image_key.label("image_key"),
                 func.concat(Survey.timestamp, " ", Survey.name).label("survey_name"),
-                Observation.survey_id
+                Observation.survey_id,
             )
             .join(Survey)
             .order_by(Observation.coral_name)
@@ -79,12 +68,9 @@ class ObservationRepository:
         with Session(self._db.get_engine()) as session:
             rows = session.exec(statement).mappings().all()
 
-        return [
-            ObservationSummary.model_validate(row)
-            for row in rows 
-        ]
-        
-    def find_summaries_by_ids(self, ids:list[UUID]) -> list[ObservationSummary]:
+        return [ObservationSummary.model_validate(row) for row in rows]
+
+    def find_summaries_by_ids(self, ids: list[UUID]) -> list[ObservationSummary]:
         statement = (
             select(
                 Observation.id,
@@ -93,7 +79,7 @@ class ObservationRepository:
                 Survey.timestamp.label("observed_at"),
                 Observation.cropped_image_key.label("image_key"),
                 func.concat(Survey.timestamp, " ", Survey.name).label("survey_name"),
-                Observation.survey_id
+                Observation.survey_id,
             )
             .join(Survey)
             .where(Observation.id.in_(ids))
@@ -101,8 +87,5 @@ class ObservationRepository:
         )
         with Session(self._db.get_engine()) as session:
             rows = session.exec(statement).mappings().all()
-        
-        return [
-            ObservationSummary.model_validate(row)
-            for row in rows 
-        ]
+
+        return [ObservationSummary.model_validate(row) for row in rows]

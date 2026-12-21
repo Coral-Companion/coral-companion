@@ -16,12 +16,15 @@ from .metrics import (
 
 def _save(fig: Figure, filename: Path):
     fig.tight_layout()
-    fig.savefig(filename,
-                dpi=200,
-                bbox_inches="tight",
-                facecolor=fig.get_facecolor(),
-                edgecolor=fig.get_facecolor(),)
+    fig.savefig(
+        filename,
+        dpi=200,
+        bbox_inches="tight",
+        facecolor=fig.get_facecolor(),
+        edgecolor=fig.get_facecolor(),
+    )
     plt.close(fig)
+
 
 def style_dark_figure(fig, axes):
     fig.patch.set_facecolor("#071116")
@@ -40,10 +43,7 @@ def style_dark_figure(fig, axes):
         ax.set_facecolor("#071116")
 
         # Axis text
-        ax.tick_params(
-            colors="#94a3b8",
-            which="both"
-        )
+        ax.tick_params(colors="#94a3b8", which="both")
 
         # Axis labels
         ax.xaxis.label.set_color("#cbd5e1")
@@ -57,18 +57,13 @@ def style_dark_figure(fig, axes):
             spine.set_color("#334155")
 
         # Grid
-        ax.grid(
-            True,
-            color="#334155",
-            alpha=0.3
-        )
+        ax.grid(True, color="#334155", alpha=0.3)
+
 
 def style_colorbar(cbar):
     cbar.ax.set_facecolor("#071116")
 
-    cbar.ax.tick_params(
-        colors="#cbd5e1"
-    )
+    cbar.ax.tick_params(colors="#cbd5e1")
 
     cbar.outline.set_edgecolor("#334155")
 
@@ -77,15 +72,17 @@ def style_colorbar(cbar):
     cbar.ax.xaxis.label.set_color("#cbd5e1")
     cbar.ax.yaxis.label.set_color("#cbd5e1")
 
+
 def save_original(image: np.ndarray, filename: Path):
     fig, ax = plt.subplots(figsize=(6, 6))
 
     style_dark_figure(fig, ax)
-    
+
     ax.imshow(image)
     ax.axis("off")
 
     _save(fig, filename)
+
 
 def save_histogram(
     image_a: np.ndarray,
@@ -98,9 +95,8 @@ def save_histogram(
 
     centres = (edges[:-1] + edges[1:]) / 2
 
-    fig, ax = plt.subplots(figsize=(8, 4), 
-    facecolor="#071116")
-    
+    fig, ax = plt.subplots(figsize=(8, 4), facecolor="#071116")
+
     style_dark_figure(fig, ax)
 
     ax.plot(centres, hist_a, label="First Coral")
@@ -145,9 +141,8 @@ def save_lab_scatter(
         a_b = a_b[idx]
         b_b = b_b[idx]
 
-    fig, ax = plt.subplots(figsize=(6, 6), 
-    facecolor="#071116")
-    
+    fig, ax = plt.subplots(figsize=(6, 6), facecolor="#071116")
+
     style_dark_figure(fig, ax)
 
     ax.scatter(
@@ -174,6 +169,7 @@ def save_lab_scatter(
 
     _save(fig, filename)
 
+
 def sobel(image: np.ndarray) -> Figure:
 
     sobel = sobel_image(image)
@@ -183,12 +179,11 @@ def sobel(image: np.ndarray) -> Figure:
     if len(pixels) == 0:
         vmax = 1
     else:
-# TODO: potentially control this as env var
-        vmax= 60
+        # TODO: potentially control this as env var
+        vmax = 60
 
-    fig, ax = plt.subplots(figsize=(6, 6), 
-    facecolor="#071116")
-    
+    fig, ax = plt.subplots(figsize=(6, 6), facecolor="#071116")
+
     style_dark_figure(fig, ax)
 
     im = ax.imshow(
@@ -206,7 +201,7 @@ def sobel(image: np.ndarray) -> Figure:
         shrink=0.8,
         label="Gradient magnitude",
     )
-    
+
     style_colorbar(cbar)
 
     return fig
@@ -224,9 +219,8 @@ def laplacian(image: np.ndarray) -> Figure:
         vmax = np.percentile(pixels, 99)
         vmax = 40
 
-    fig, ax = plt.subplots(figsize=(6, 6), 
-    facecolor="#071116")
-    
+    fig, ax = plt.subplots(figsize=(6, 6), facecolor="#071116")
+
     style_dark_figure(fig, ax)
 
     im = ax.imshow(
@@ -245,7 +239,7 @@ def laplacian(image: np.ndarray) -> Figure:
         shrink=0.8,
         label="Second derivative",
     )
-    
+
     style_colorbar(cbar)
 
     return fig
@@ -295,8 +289,7 @@ def save_brightness_difference(
 
     diff_display = np.ma.masked_where(~mask, diff)
 
-    fig, ax = plt.subplots(figsize=(6, 6), 
-    facecolor="#071116")
+    fig, ax = plt.subplots(figsize=(6, 6), facecolor="#071116")
 
     im = ax.imshow(
         diff_display,
@@ -304,15 +297,16 @@ def save_brightness_difference(
         vmin=-vmax,
         vmax=vmax,
     )
-    
+
     cbar = fig.colorbar(im, ax=ax, shrink=0.8, label="Brightness Difference")
-    
+
     style_colorbar(cbar)
     style_dark_figure(fig, ax)
 
     ax.axis("off")
-    
+
     _save(fig, filename)
+
 
 def save_texture_difference(
     image_a: np.ndarray,
@@ -329,63 +323,31 @@ def save_texture_difference(
 
     diff[mask] = sobel_b[mask] - sobel_a[mask]
 
-    fig, axes = plt.subplots(
-        1,
-        2,
-        figsize=(10,5)
-    )
-    
-    vmax = max(
-        np.percentile(sobel_a, 99),
-        np.percentile(sobel_b, 99)
-    )
+    fig, axes = plt.subplots(1, 2, figsize=(10, 5))
 
-    im = axes[0].imshow(
-        sobel_a,
-        cmap="inferno",
-        vmin=0,
-        vmax=vmax
-    )
+    vmax = max(np.percentile(sobel_a, 99), np.percentile(sobel_b, 99))
 
-    axes[1].imshow(
-        sobel_b,
-        cmap="inferno",
-        vmin=0,
-        vmax=vmax
-    )
+    im = axes[0].imshow(sobel_a, cmap="inferno", vmin=0, vmax=vmax)
+
+    axes[1].imshow(sobel_b, cmap="inferno", vmin=0, vmax=vmax)
 
     fig.colorbar(
-        im,
-        ax=axes,
-        fraction=0.046,
-        pad=0.04,
-        label="Sobel gradient magnitude"
+        im, ax=axes, fraction=0.046, pad=0.04, label="Sobel gradient magnitude"
     )
     style_dark_figure(fig, axes)
 
-    
     vmin = 0
-    
-    axes.imshow(
-        sobel_a,
-        cmap="RdBu_r",
-        vmin=vmin,
-        vmax=vmax
-    )
-    
-    axes.imshow(
-        sobel_b,
-        cmap="RdBu_r",
-        vmin=vmin,
-        vmax=vmax
-    )
-    
-    #axes.imshow(
+
+    axes.imshow(sobel_a, cmap="RdBu_r", vmin=vmin, vmax=vmax)
+
+    axes.imshow(sobel_b, cmap="RdBu_r", vmin=vmin, vmax=vmax)
+
+    # axes.imshow(
     #    diff,
     #    cmap="RdBu_r",
     #    vmin=-vmax,
     #    vmax=vmax,
-    #)
+    # )
 
     axes.axis("off")
 
@@ -398,9 +360,8 @@ def save_side_by_side(
     filename: Path,
 ):
 
-    fig, ax = plt.subplots(1, 2, figsize=(10, 5), 
-    facecolor="#071116")
-    
+    fig, ax = plt.subplots(1, 2, figsize=(10, 5), facecolor="#071116")
+
     style_dark_figure(fig, ax)
 
     ax[0].imshow(image_a)
@@ -462,8 +423,8 @@ def generate_all_figures(
         output_dir / "brightness_difference.png",
     )
 
-    #save_texture_difference(
+    # save_texture_difference(
     #    image_a,
     #    image_b,
     #    output_dir / "texture_difference.png",
-    #)
+    # )

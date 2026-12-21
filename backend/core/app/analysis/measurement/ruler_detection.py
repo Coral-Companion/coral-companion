@@ -22,17 +22,17 @@ class RulerDetection:
         <li>angle displayed</li>
         <li>bounding box</li>
     </ul>
-    """    
-    
+    """
+
     def __init__(self, *args, **kwargs):
         self.ruler_segmenter = ZeroShotRulerSegmentationService()
         self.logger = logging.getLogger(__name__)
-        
+
     def detect_ruler(
-            self,
-            image: np.ndarray,
-            name_for_debug: str | None = None,
-        ) -> RulerGeometry:
+        self,
+        image: np.ndarray,
+        name_for_debug: str | None = None,
+    ) -> RulerGeometry:
         """
         Detects the ruler and derives its rough geometry.
 
@@ -83,8 +83,8 @@ class RulerDetection:
         if len(ruler_contour) < 3:
             raise ValueError("Ruler contour contains too few points.")
 
-        (center_x, center_y), (rect_width, rect_height), rect_angle = (
-            cv2.minAreaRect(ruler_contour)
+        (center_x, center_y), (rect_width, rect_height), rect_angle = cv2.minAreaRect(
+            ruler_contour
         )
 
         # minAreaRect gives us one rectangle side's orientation.
@@ -110,7 +110,7 @@ class RulerDetection:
             height=float(height),
             mask=mask,
         )
-        
+
         self.logger.info(
             f"minAreaRect: "
             f"w={rect_width:.1f}, "
@@ -127,7 +127,6 @@ class RulerDetection:
             )
 
         return geometry
-
 
     def find_largest_connected_component(self, mask: np.ndarray) -> np.ndarray:
         """
@@ -177,13 +176,14 @@ class RulerDetection:
                 (0, 0, 255),
                 2,
             )
-            cv2.putText(debug,
+            cv2.putText(
+                debug,
                 f"angle: {geometry.angle_degrees}",
                 (100, 100),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 1.0,
                 (0, 0, 255),
-                2
+                2,
             )
 
         rect = (
@@ -212,9 +212,7 @@ class RulerDetection:
         )
 
         if not cv2.imwrite(str(output_path), debug):
-            raise OSError(
-                f"Failed to write ruler detection debug image: {output_path}"
-            )
+            raise OSError(f"Failed to write ruler detection debug image: {output_path}")
 
         self.logger.info(
             "[RULER DETECTION]"

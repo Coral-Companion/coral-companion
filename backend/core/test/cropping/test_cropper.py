@@ -27,7 +27,9 @@ def _make_segment(bbox: BoundingBox, polygon: list[Point] | None = None) -> Segm
     )
 
 
-def _make_rgb_image(width: int = 100, height: int = 100, color: int = 128) -> np.ndarray:
+def _make_rgb_image(
+    width: int = 100, height: int = 100, color: int = 128
+) -> np.ndarray:
     return np.full((height, width, 3), color, dtype=np.uint8)
 
 
@@ -86,13 +88,18 @@ class TestBoundingBoxCropperCrop:
         """Error: None image -> ValueError."""
         cropper = BoundingBoxCropper()
         with pytest.raises(ValueError, match="Image is empty"):
-            cropper.crop(None, [_make_segment(BoundingBox(x=0, y=0, width=10, height=10))])
+            cropper.crop(
+                None, [_make_segment(BoundingBox(x=0, y=0, width=10, height=10))]
+            )
 
     def test_error_case_empty_array_image_raises(self):
         """Error: empty np.ndarray image -> ValueError."""
         cropper = BoundingBoxCropper()
         with pytest.raises(ValueError, match="Image is empty"):
-            cropper.crop(np.array([]), [_make_segment(BoundingBox(x=0, y=0, width=10, height=10))])
+            cropper.crop(
+                np.array([]),
+                [_make_segment(BoundingBox(x=0, y=0, width=10, height=10))],
+            )
 
     def test_error_case_no_segments_raises(self):
         """Error: empty segments list -> ValueError."""

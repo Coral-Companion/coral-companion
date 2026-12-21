@@ -7,11 +7,12 @@ from app.analysis.measurement.scale_estimation import ScaleEstimation
 scale_estimation = ScaleEstimation()
 save_pickles = True
 
+
 def test_estimate_ruler_algalpavona():
     coral_name = "unknown_algalpavona"
     specific = "20260811_1636"
     estimate_ruler_scale_for(coral_name, specific)
-    
+
 
 def test_estimate_ruler_bigpocillopora():
     coral_name = "unknown_bigpocillopora"
@@ -103,22 +104,29 @@ def test_estimate_ruler_spongy_pocillopora():
     specific = "20260811_1645"
     estimate_ruler_scale_for(coral_name, specific)
 
+
 def test_estimate_ruler_snuggly_porites_hd():
     coral_name = "unknown_snugglyporites"
     instance_name = "20260819_1813"
     estimate_ruler_scale_for(coral_name, instance_name)
 
+
 def estimate_ruler_scale_for(coral_name: str, instance: str):
     tick_positions = fixtures.load_pickle(coral_name, f"tick_positioning_{instance}")
     rotated_ruler = fixtures.load_pickle(coral_name, f"ruler_rotation_{instance}")
     debug_name = f"{coral_name}_{instance}"
-    
-    ruler_scale = scale_estimation.estimate_ruler_scale(tick_positions=tick_positions, name_for_debug=debug_name, rotated_ruler=rotated_ruler)
-    
+
+    ruler_scale = scale_estimation.estimate_ruler_scale(
+        tick_positions=tick_positions,
+        name_for_debug=debug_name,
+        rotated_ruler=rotated_ruler,
+    )
+
     if save_pickles:
         fixtures.save_pickle(coral_name, f"scale_estimation_{instance}", ruler_scale)
-    
+
     debug_outputs(ruler_scale)
+
 
 def debug_outputs(results: RulerScale):
     print(f"Pixels per mm: {results.pixels_per_mm}")

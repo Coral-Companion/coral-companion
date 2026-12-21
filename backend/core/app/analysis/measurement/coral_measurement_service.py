@@ -44,7 +44,6 @@ class CoralMeasurementService:
     <ol>
     """
 
-
     def __init__(
         self,
     ) -> None:
@@ -55,36 +54,45 @@ class CoralMeasurementService:
         self.scale_estimation = ScaleEstimation()
         self.vision_service = VisionService()
         self.logger = logging.getLogger(__name__)
-        
-    def measure_coral(self,
-            image: np.ndarray,
-            coral_mask: Segment,
-            name_for_debug: str | None = None
-        ) -> CoralMeasurement:
+
+    def measure_coral(
+        self, image: np.ndarray, coral_mask: Segment, name_for_debug: str | None = None
+    ) -> CoralMeasurement:
         px_per_cm = self.estimate_px_per_cm(image, name_for_debug)
         self.logger.info(f"pixels per cm: {px_per_cm}")
-        
-        
+
         # determine geodesic skeleton segments
         # calculate feret diameter length
-        feret = self.determine_feret_diameter(image, coral_mask, px_per_cm, name_for_debug)
-        
-        # put together image and stats result
-        return CoralMeasurement(
-            px_per_cm=px_per_cm,
-            feret_cm=feret,
-            geodesic_cm=0
+        feret = self.determine_feret_diameter(
+            image, coral_mask, px_per_cm, name_for_debug
         )
 
+        # put together image and stats result
+        return CoralMeasurement(px_per_cm=px_per_cm, feret_cm=feret, geodesic_cm=0)
 
-    def estimate_px_per_cm(self, image: np.ndarray, name_for_debug: str | None = None) -> float:
-        ruler_geometry = self.ruler_detection.detect_ruler(image, name_for_debug=name_for_debug)
-        rotated_ruler = self.ruler_rotation.rotate_ruler(image, ruler_geometry.mask, ruler_geometry, name_for_debug=name_for_debug)
-        tick_signals = self.tick_detection.detect_ticks(rotated_ruler=rotated_ruler, name_for_debug=name_for_debug)
-        tick_positions = self.tick_positioning.find_tick_positions(detection=tick_signals, name_for_debug=name_for_debug, rotated_ruler_for_debug=rotated_ruler)
-        ruler_scale = self.scale_estimation.estimate_ruler_scale(tick_positions=tick_positions, name_for_debug=name_for_debug, rotated_ruler=rotated_ruler)
+    def estimate_px_per_cm(
+        self, image: np.ndarray, name_for_debug: str | None = None
+    ) -> float:
+        ruler_geometry = self.ruler_detection.detect_ruler(
+            image, name_for_debug=name_for_debug
+        )
+        rotated_ruler = self.ruler_rotation.rotate_ruler(
+            image, ruler_geometry.mask, ruler_geometry, name_for_debug=name_for_debug
+        )
+        tick_signals = self.tick_detection.detect_ticks(
+            rotated_ruler=rotated_ruler, name_for_debug=name_for_debug
+        )
+        tick_positions = self.tick_positioning.find_tick_positions(
+            detection=tick_signals,
+            name_for_debug=name_for_debug,
+            rotated_ruler_for_debug=rotated_ruler,
+        )
+        ruler_scale = self.scale_estimation.estimate_ruler_scale(
+            tick_positions=tick_positions,
+            name_for_debug=name_for_debug,
+            rotated_ruler=rotated_ruler,
+        )
         return ruler_scale.pixels_per_mm * 10
-
 
     def determine_feret_diameter(
         self,
@@ -118,25 +126,16 @@ class CoralMeasurementService:
         """
 
         if image.ndim != 3 or image.shape[2] != 3:
-            raise ValueError(
-                "Image must have shape (H, W, 3)."
-            )
+            raise ValueError("Image must have shape (H, W, 3).")
 
         if pixel_per_cm <= 0:
-            raise ValueError(
-                "pixel_per_cm must be greater than zero."
-            )
+            raise ValueError("pixel_per_cm must be greater than zero.")
 
         if len(coral_mask.polygon) < 2:
-            raise ValueError(
-                "Coral polygon must contain at least two points."
-            )
+            raise ValueError("Coral polygon must contain at least two points.")
 
         polygon = np.asarray(
-            [
-                (point.x, point.y)
-                for point in coral_mask.polygon
-            ],
+            [(point.x, point.y) for point in coral_mask.polygon],
             dtype=np.float32,
         )
 
@@ -148,7 +147,9 @@ class CoralMeasurementService:
         # must occur between two points on its convex hull.
         #
 
-        hull_points, point_a, point_b, feret_diameter_pixels = self.vision_service.find_feret_diameter(polygon)
+        hull_points, point_a, point_b, feret_diameter_pixels = (
+            self.vision_service.find_feret_diameter(polygon)
+        )
 
         feret_diameter_cm = feret_diameter_pixels / pixel_per_cm
 
@@ -163,17 +164,13 @@ class CoralMeasurementService:
                 hull=hull_points,
                 point_a=point_a,
                 point_b=point_b,
-                feret_diameter_pixels=(
-                    feret_diameter_pixels
-                ),
-                feret_diameter_cm=(
-                    feret_diameter_cm
-                ),
+                feret_diameter_pixels=(feret_diameter_pixels),
+                feret_diameter_cm=(feret_diameter_cm),
                 name=name_for_debug,
             )
 
         return feret_diameter_cm
-    
+
     def _save_feret_debug_image(
         self,
         image: np.ndarray,
@@ -200,9 +197,7 @@ class CoralMeasurementService:
         # Draw original segmentation polygon.
         # ---------------------------------------------------------
 
-        polygon_int = np.round(
-            polygon
-        ).astype(np.int32)
+        polygon_int = np.round(polygon).astype(np.int32)
 
         cv2.polylines(
             debug_image,
@@ -217,9 +212,7 @@ class CoralMeasurementService:
         # Draw convex hull.
         # ---------------------------------------------------------
 
-        hull_int = np.round(
-            hull
-        ).astype(np.int32)
+        hull_int = np.round(hull).astype(np.int32)
 
         cv2.polylines(
             debug_image,
@@ -302,8 +295,7 @@ class CoralMeasurementService:
         )
 
         output_path = (
-            Path("test/analysis/measurement/debug")
-            / f"{name}_stage_6_feret.png"
+            Path("test/analysis/measurement/debug") / f"{name}_stage_6_feret.png"
         )
         output_path.parent.mkdir(
             parents=True,
@@ -311,6 +303,4 @@ class CoralMeasurementService:
         )
 
         if not cv2.imwrite(str(output_path), debug_image):
-            raise OSError(
-                f"Failed to write ruler detection debug image: {output_path}"
-            )
+            raise OSError(f"Failed to write ruler detection debug image: {output_path}")

@@ -14,7 +14,9 @@ from app.domain.survey import Survey
 from app.orchestration.coral_service import CoralService
 
 
-def _make_candidate(distance: float, similarity: float | None = None) -> ObservationCandidate:
+def _make_candidate(
+    distance: float, similarity: float | None = None
+) -> ObservationCandidate:
     """Build an ObservationCandidate with a dummy Observation."""
     survey = Survey(name="test", timestamp=None, dive_site="site")
     observation = Observation(

@@ -29,6 +29,7 @@ class RotatedRuler:
         Crop rectangle in the rotated full-image coordinate system:
         (x, y, width, height).
     """
+
     image: np.ndarray
     mask: np.ndarray
     crop: tuple[int, int, int, int]
@@ -39,6 +40,7 @@ class TickSignals:
     signal: np.ndarray
     threshold: float
 
+
 # Only for internal use in tick_detection
 @dataclass(frozen=True)
 class TickSignalScore:
@@ -46,10 +48,12 @@ class TickSignalScore:
     peak_count: int
     coefficient_of_variation: float
 
+
 @dataclass(frozen=True)
 class TickPositions:
     positions: np.ndarray
     strengths: np.ndarray
+
 
 # Only for internal use in scale estimation
 @dataclass(frozen=True)
@@ -60,6 +64,7 @@ class ScaleFit:
     derived_ticks: np.ndarray
     residual: float
 
+
 @dataclass(frozen=True)
 class RulerScale:
     pixels_per_mm: float
@@ -67,10 +72,9 @@ class RulerScale:
     supporting_ticks: np.ndarray
     spacing_residual: float
 
-    
+
 @dataclass(frozen=True)
 class CoralMeasurement:
     feret_cm: float
     geodesic_cm: float
     px_per_cm: float
-    

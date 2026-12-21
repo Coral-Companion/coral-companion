@@ -1,4 +1,3 @@
-
 from enum import Enum
 
 import cv2
@@ -38,6 +37,7 @@ def coral_mask(image: np.ndarray) -> np.ndarray:
         return image[:, :, 3] > 0
 
     return np.any(image != 0, axis=2)
+
 
 def lab_image(image: np.ndarray) -> np.ndarray:
     return cv2.cvtColor(image[:, :, :3], cv2.COLOR_RGB2LAB)
@@ -79,7 +79,7 @@ def brightness_histogram(
 
     L = lab_image(image)[:, :, 0].astype(np.float32)
     L *= 100 / 255
-    
+
     pixels = valid_pixels(L, mask)
 
     hist, edges = np.histogram(
@@ -87,14 +87,13 @@ def brightness_histogram(
         bins=bins,
         range=(0, 100),
         density=True,
-        
     )
     return hist, edges
 
 
 def color_metrics(image: np.ndarray):
     lab = lab_image(image).astype(np.float32)
-    
+
     A = lab[:, :, 1].astype(np.float32) - 128
     B = lab[:, :, 2].astype(np.float32) - 128
 
@@ -108,10 +107,10 @@ def color_metrics(image: np.ndarray):
 
 def sobel_image(image: np.ndarray):
     mask = coral_mask(image)
-    
+
     L = lab_image(image)[:, :, 0].astype(np.float32)
     L *= 100 / 255
-    
+
     gx = cv2.Sobel(L, cv2.CV_32F, 1, 0, ksize=3)
     gy = cv2.Sobel(L, cv2.CV_32F, 0, 1, ksize=3)
     magnitude = cv2.magnitude(gx, gy)
@@ -138,7 +137,7 @@ def laplacian_image(image):
 
     L = lab_image(image)[:, :, 0].astype(np.float32)
     L *= 100 / 255
-    
+
     lap = cv2.Laplacian(L, cv2.CV_32F, ksize=3)
     lap *= mask.astype(np.float32)
 
@@ -150,47 +149,27 @@ def laplacian_metrics(image):
 
     pixels = lap[lap != 0]
 
-    return {
-        Metric.LAPLACIAN_VARIANCE.name: float(np.var(pixels))
-    }
+    return {Metric.LAPLACIAN_VARIANCE.name: float(np.var(pixels))}
 
 
 def shape_metrics(image):
     mask = coral_mask(image)
 
-    return {
-        Metric.AREA_PIXELS.name: int(np.count_nonzero(mask))
-    }
-
+    return {Metric.AREA_PIXELS.name: int(np.count_nonzero(mask))}
 
 
 def compute_metrics(image):
 
-    metrics = {
-        "Shape": {},
-        "Brightness": {},
-        "Color": {},
-        "Texture": {}
-    }
+    metrics = {"Shape": {}, "Brightness": {}, "Color": {}, "Texture": {}}
 
-    metrics["Brightness"].update(
-        brightness_metrics(image)
-    )
+    metrics["Brightness"].update(brightness_metrics(image))
 
-    metrics["Color"].update(
-        color_metrics(image)
-    )
+    metrics["Color"].update(color_metrics(image))
 
-    metrics["Texture"].update(
-        sobel_metrics(image)
-    )
+    metrics["Texture"].update(sobel_metrics(image))
 
-    metrics["Texture"].update(
-        laplacian_metrics(image)
-    )
+    metrics["Texture"].update(laplacian_metrics(image))
 
-    metrics["Shape"].update(
-        shape_metrics(image)
-    )
+    metrics["Shape"].update(shape_metrics(image))
 
     return metrics

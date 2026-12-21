@@ -44,7 +44,9 @@ def load_mask_generator_model(checkpoint_path: Path, device: str):
     return sam
 
 
-def create_mask_generator(model, layers: int, points_per_side: int, points_per_batch: int) -> SamAutomaticMaskGenerator:
+def create_mask_generator(
+    model, layers: int, points_per_side: int, points_per_batch: int
+) -> SamAutomaticMaskGenerator:
     """Create a SamAutomaticMaskGenerator for the given SAM model and crop layers."""
     return SamAutomaticMaskGenerator(
         model=model,
@@ -56,6 +58,7 @@ def create_mask_generator(model, layers: int, points_per_side: int, points_per_b
         min_mask_region_area=100,
         points_per_batch=points_per_batch,
     )
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -74,7 +77,9 @@ async def lifespan(app: FastAPI):
     app.state.device = device
 
     try:
-        app.state.mask_generator_model = load_mask_generator_model(checkpoint_path, device)
+        app.state.mask_generator_model = load_mask_generator_model(
+            checkpoint_path, device
+        )
         yield
     finally:
         logger.info("Cleaning up segmentation worker")
@@ -86,10 +91,12 @@ async def lifespan(app: FastAPI):
 
         logger.info("Segmentation worker cleanup completed")
 
+
 app = FastAPI(
     title="Coral Segmentation Worker",
     lifespan=lifespan,
 )
+
 
 @app.post("/api/segment")
 async def segment_image(
@@ -101,9 +108,9 @@ async def segment_image(
 ):
     if layers is None or layers < 0 or layers > 5:
         layers = DEFAULT_LAYERS
-    if (points_per_side < 0 or points_per_side > 100):
+    if points_per_side < 0 or points_per_side > 100:
         points_per_side = DEFAULT_POINTS_PER_SIDE
-    if (points_per_batch < 0 or points_per_batch > 1_000):
+    if points_per_batch < 0 or points_per_batch > 1_000:
         points_per_batch = DEFAULT_POINTS_PER_BATCH
 
     sam_model = getattr(request.app.state, "mask_generator_model", None)
@@ -120,9 +127,11 @@ async def segment_image(
             f"Starting inference: width={image.shape[1]} height={image.shape[0]} device={request.app.state.device} layers={layers} points_per_batch={points_per_batch} points_per_side={points_per_side}"
         )
 
-        mask_generator = create_mask_generator(sam_model, layers, points_per_side, points_per_batch)
+        mask_generator = create_mask_generator(
+            sam_model, layers, points_per_side, points_per_batch
+        )
 
-#        with performance_stage("Segmentation"):
+        #        with performance_stage("Segmentation"):
         masks = mask_generator.generate(rgb)
 
         segments: list[Segment] = []
@@ -143,13 +152,10 @@ async def segment_image(
                 if contours:
                     contour = max(contours, key=cv2.contourArea)
                     polygon_points = [
-                        Point(int(x), int(y))
-                        for x, y in contour.reshape(-1, 2)
+                        Point(int(x), int(y)) for x, y in contour.reshape(-1, 2)
                     ]
 
-            segments.append(
-                build_segment(index, mask_record, bbox, polygon_points)
-            )
+            segments.append(build_segment(index, mask_record, bbox, polygon_points))
 
         height, width = image.shape[:2]
         logger.info(f"Inference resulted in {len(segments)} segments")
@@ -159,9 +165,7 @@ async def segment_image(
             image_height=int(height),
             segments=segments,
         )
-        return JSONResponse(
-            content={"result": jsonable_encoder(asdict(result))}
-        )
+        return JSONResponse(content={"result": jsonable_encoder(asdict(result))})
 
     except Exception as e:
         logger.exception("Segmentation inference failed")
@@ -170,6 +174,7 @@ async def segment_image(
             detail="Segmentation inference failed.",
         ) from e
 
+
 async def prepare_image(file: UploadFile):
     file_bytes = await file.read(MAX_UPLOAD_BYTES + 1)
 
@@ -177,7 +182,10 @@ async def prepare_image(file: UploadFile):
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
 
     if len(file_bytes) > MAX_UPLOAD_BYTES:
-        raise HTTPException(status_code=413, detail=f"Image exceeds the {MAX_UPLOAD_MEGABYTES} MB limit.")
+        raise HTTPException(
+            status_code=413,
+            detail=f"Image exceeds the {MAX_UPLOAD_MEGABYTES} MB limit.",
+        )
 
     file_array = np.frombuffer(file_bytes, dtype=np.uint8)
     image = cv2.imdecode(file_array, cv2.IMREAD_COLOR)

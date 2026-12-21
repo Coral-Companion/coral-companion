@@ -34,12 +34,15 @@ def load_image(path: str | Path) -> tuple[np.ndarray, np.ndarray]:
         mask = np.any(image != 0, axis=2)
 
     else:
-        raise ValueError(f"Unsupported image format ({image.shape[2]} channels): {path}")
+        raise ValueError(
+            f"Unsupported image format ({image.shape[2]} channels): {path}"
+        )
 
     if not np.any(mask):
         raise ValueError(f"No foreground pixels found in {path}")
 
     return image, mask
+
 
 def main():
 

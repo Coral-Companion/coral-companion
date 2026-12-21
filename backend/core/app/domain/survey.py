@@ -13,8 +13,7 @@ class Survey(SQLModel, table=True):
         default_factory=uuid.uuid4,
         primary_key=True,
     )
-    
+
     name: str = Field(default="", sa_column_kwargs={"server_default": ""})
     timestamp: datetime
     dive_site: str = Field(default="", sa_column_kwargs={"server_default": ""})
-    

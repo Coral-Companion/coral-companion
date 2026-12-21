@@ -46,24 +46,22 @@ class TestCoralServiceSegmentImageFixture:
         service = self._service_with_fixture_segmenter()
         image_bytes = _fixture_image_bytes("islalarga_c001", "20260730_2223.jpg")
 
-        result = asyncio.run(
-            service.segment_image(image_bytes, "20260730_2223.jpg")
-        )
+        result = asyncio.run(service.segment_image(image_bytes, "20260730_2223.jpg"))
 
         assert isinstance(result, SegmentationResult)
         assert result.image_width > 0
         assert result.image_height > 0
         assert len(result.segments) > 0
-        assert all(hasattr(s, "bbox") and hasattr(s, "polygon") for s in result.segments)
+        assert all(
+            hasattr(s, "bbox") and hasattr(s, "polygon") for s in result.segments
+        )
 
     def test_average_case_segment_fields_populated(self):
         """Each segment has valid bbox, polygon, predictedIoU, stabilityScore."""
         service = self._service_with_fixture_segmenter()
         image_bytes = _fixture_image_bytes("islalarga_c001", "20260730_2223.jpg")
 
-        result = asyncio.run(
-            service.segment_image(image_bytes, "20260730_2223.jpg")
-        )
+        result = asyncio.run(service.segment_image(image_bytes, "20260730_2223.jpg"))
 
         seg = result.segments[0]
         assert seg.id >= 0
@@ -80,9 +78,7 @@ class TestCoralServiceSegmentImageFixture:
         service = self._service_with_fixture_segmenter()
         image_bytes = _fixture_image_bytes("islalarga_c001", "20260730_2223.jpg")
 
-        result = asyncio.run(
-            service.segment_image(image_bytes, "20260730_2223.jpg")
-        )
+        result = asyncio.run(service.segment_image(image_bytes, "20260730_2223.jpg"))
 
         assert len(result.segments) >= 1
 
@@ -95,9 +91,7 @@ class TestCoralServiceSegmentImageFixture:
         image_bytes = b"fake image bytes"
 
         with pytest.raises(FileNotFoundError, match="Image fixture not found"):
-            asyncio.run(
-                service.segment_image(image_bytes, "nonexistent.jpg")
-            )
+            asyncio.run(service.segment_image(image_bytes, "nonexistent.jpg"))
 
     def test_error_case_missing_fixture_file(self):
         """Error: unknown image filename -> FileNotFoundError."""
@@ -105,9 +99,7 @@ class TestCoralServiceSegmentImageFixture:
         image_bytes = b"fake image bytes"
 
         with pytest.raises(FileNotFoundError, match="Image fixture not found"):
-            asyncio.run(
-                service.segment_image(image_bytes, "does_not_exist.jpg")
-            )
+            asyncio.run(service.segment_image(image_bytes, "does_not_exist.jpg"))
 
     def test_error_case_missing_json_fixture(self, tmp_path):
         """Error: image exists but no sidecar JSON -> FileNotFoundError."""
@@ -119,9 +111,7 @@ class TestCoralServiceSegmentImageFixture:
         service._segmenter = FixtureProvider(fixtures_dir=tmp_path)
 
         with pytest.raises(FileNotFoundError, match="JSON fixture not found"):
-            asyncio.run(
-                service.segment_image(b"fake image bytes", "orphan.jpg")
-            )
+            asyncio.run(service.segment_image(b"fake image bytes", "orphan.jpg"))
 
 
 # ---------------------------------------------------------------------------

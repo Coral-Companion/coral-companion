@@ -10,17 +10,16 @@ from app.analysis.measurement.tick_detection import TickDetection
 FIXTURES_DIR = Path("dev_fixtures")
 
 tick_detection = TickDetection(
-    threshold_percentile=90,
-    signal_aggregation=np.median,
-    sobel_kernel_size=3
+    threshold_percentile=90, signal_aggregation=np.median, sobel_kernel_size=3
 )
 save_pickles = True
+
 
 def test_detect_ticks_algalpavona():
     coral_name = "unknown_algalpavona"
     specific = "20260811_1636"
     detect_ticks_for(coral_name, specific)
-    
+
 
 def test_detect_ticks_bigpocillopora():
     coral_name = "unknown_bigpocillopora"
@@ -118,17 +117,20 @@ def test_measure_snuggly_porites():
     coral_name = "unknown_snugglyporites"
     specific = "20260819_1813"
     detect_ticks_for(coral_name, specific)
-    
+
 
 def detect_ticks_for(coral_name: str, instance: str):
     rotation = fixtures.load_pickle(coral_name, f"ruler_rotation_{instance}")
     debug_name = f"{coral_name}_{instance}"
-    
-    results = tick_detection.detect_ticks(rotated_ruler=rotation, name_for_debug=debug_name)
-    
+
+    results = tick_detection.detect_ticks(
+        rotated_ruler=rotation, name_for_debug=debug_name
+    )
+
     debug_outputs(results)
     if save_pickles:
         fixtures.save_pickle(coral_name, f"tick_detection_{instance}", results)
+
 
 def load_image(coral_name: str, image_name: str | None = None):
     base_dir = Path(__file__).parents[3]
@@ -138,6 +140,7 @@ def load_image(coral_name: str, image_name: str | None = None):
         path = base_dir / FIXTURES_DIR / coral_name / image_name
     image = cv2.imread(str(path))
     return image
+
 
 def debug_outputs(results: TickSignals):
     print(f"Threshold: {results.threshold}")

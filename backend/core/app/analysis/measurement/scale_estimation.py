@@ -16,13 +16,14 @@ class ScaleEstimation:
     * ticks used to establish scale
     * inferred/derived repeating interval
     """
-    
-    def __init__(self,
+
+    def __init__(
+        self,
         spacing_tolerance: float = 1.0,
         gap_tolerance: float = 2.0,
         scale_tick_tolerance: float = 2.0,
     ) -> None:
-        self.spacing_tolerance = spacing_tolerance        
+        self.spacing_tolerance = spacing_tolerance
         self.gap_tolerance = gap_tolerance
         self.scale_tick_tolerance = scale_tick_tolerance
         self.spacing_tolerance = 2.0
@@ -51,26 +52,19 @@ class ScaleEstimation:
             dtype=np.float64,
         )
 
-        self._validate_scale_input(
-            positions
-        )
+        self._validate_scale_input(positions)
 
-        positions = np.sort(
-            positions
-        )
+        positions = np.sort(positions)
 
         # ---------------------------------------------------------
         # 1. Find locally consistent clusters of neighbouring ticks.
         # ---------------------------------------------------------
 
-        clusters = self._find_tick_clusters(
-            positions
-        )
+        clusters = self._find_tick_clusters(positions)
 
         if not clusters:
             raise ValueError(
-                "Could not find a sufficiently large cluster of "
-                "regularly spaced ticks."
+                "Could not find a sufficiently large cluster of regularly spaced ticks."
             )
 
         # ---------------------------------------------------------
@@ -92,15 +86,9 @@ class ScaleEstimation:
         # 3. Estimate pixels-per-mm from the winning cluster.
         # ---------------------------------------------------------
 
-        cluster_spacings = np.diff(
-            winning_cluster
-        )
+        cluster_spacings = np.diff(winning_cluster)
 
-        pixels_per_mm = float(
-            np.mean(
-                cluster_spacings
-            )
-        )
+        pixels_per_mm = float(np.mean(cluster_spacings))
 
         # ---------------------------------------------------------
         # 4. Measure how consistently the cluster follows its
@@ -108,14 +96,7 @@ class ScaleEstimation:
         # ---------------------------------------------------------
 
         spacing_residual = float(
-            np.sqrt(
-                np.mean(
-                    (
-                        cluster_spacings
-                        - pixels_per_mm
-                    ) ** 2
-                )
-            )
+            np.sqrt(np.mean((cluster_spacings - pixels_per_mm) ** 2))
         )
 
         confidence = self._calculate_scale_confidence(
@@ -146,8 +127,7 @@ class ScaleEstimation:
             )
 
         return result
-    
-    
+
     def _find_tick_clusters(
         self,
         positions: np.ndarray,
@@ -178,9 +158,7 @@ class ScaleEstimation:
         if positions.size < 2:
             return []
 
-        spacings = np.diff(
-            positions
-        )
+        spacings = np.diff(positions)
 
         clusters: list[np.ndarray] = []
 
@@ -190,93 +168,49 @@ class ScaleEstimation:
             1,
             len(spacings),
         ):
-            previous_spacing = (
-                spacings[
-                    spacing_index - 1
-                ]
-            )
+            previous_spacing = spacings[spacing_index - 1]
 
-            current_spacing = (
-                spacings[
-                    spacing_index
-                ]
-            )
+            current_spacing = spacings[spacing_index]
 
-            spacing_difference = abs(
-                current_spacing
-                - previous_spacing
-            )
+            spacing_difference = abs(current_spacing - previous_spacing)
 
-            if (
-                spacing_difference
-                > self.spacing_tolerance
-            ):
-                cluster_end = (
-                    spacing_index
-                )
+            if spacing_difference > self.spacing_tolerance:
+                cluster_end = spacing_index
 
-                cluster = positions[
-                    cluster_start : cluster_end + 1
-                ]
+                cluster = positions[cluster_start : cluster_end + 1]
 
-                if len(cluster) >= (
-                    self.minimum_cluster_ticks
-                ):
-                    clusters.append(
-                        cluster.copy()
-                    )
+                if len(cluster) >= (self.minimum_cluster_ticks):
+                    clusters.append(cluster.copy())
 
-                cluster_start = (
-                    spacing_index
-                )
+                cluster_start = spacing_index
 
         # ---------------------------------------------------------
         # Add the final cluster.
         # ---------------------------------------------------------
 
-        cluster = positions[
-            cluster_start:
-        ]
+        cluster = positions[cluster_start:]
 
-        if len(cluster) >= (
-            self.minimum_cluster_ticks
-        ):
-            clusters.append(
-                cluster.copy()
-            )
+        if len(cluster) >= (self.minimum_cluster_ticks):
+            clusters.append(cluster.copy())
 
         return clusters
-    
+
     def _validate_scale_input(
         self,
         positions: np.ndarray,
     ) -> None:
         if positions.ndim != 1:
-            raise ValueError(
-                "Tick positions must be a 1D array."
-            )
+            raise ValueError("Tick positions must be a 1D array.")
 
         if positions.size < 3:
-            raise ValueError(
-                "At least three tick positions are required."
-            )
+            raise ValueError("At least three tick positions are required.")
 
-        if not np.all(
-            np.isfinite(positions)
-        ):
-            raise ValueError(
-                "Tick positions contain non-finite values."
-            )
+        if not np.all(np.isfinite(positions)):
+            raise ValueError("Tick positions contain non-finite values.")
 
-        if np.any(
-            np.diff(
-                np.sort(positions)
-            ) <= 0
-        ):
-            raise ValueError(
-                "Tick positions must be unique."
-            )
-    
+        if np.any(np.diff(np.sort(positions)) <= 0):
+            raise ValueError("Tick positions must be unique.")
+
     def _calculate_scale_confidence(
         self,
         spacing_residual: float,
@@ -305,10 +239,8 @@ class ScaleEstimation:
             cluster_size / 10.0,
         )
 
-        return float(
-            residual_score * size_score
-        )
-        
+        return float(residual_score * size_score)
+
     def _save_scale_debug_image(
         self,
         rotated_ruler: RotatedRuler,
@@ -331,20 +263,14 @@ class ScaleEstimation:
 
         height = debug_image.shape[0]
 
-        supporting_positions = {
-            int(round(position))
-            for position in supporting_ticks
-        }
+        supporting_positions = {int(round(position)) for position in supporting_ticks}
 
         # ---------------------------------------------------------
         # All detected ticks.
         # ---------------------------------------------------------
 
         for position in detected_ticks:
-
-            x = int(
-                round(position)
-            )
+            x = int(round(position))
 
             if x in supporting_positions:
                 continue
@@ -362,10 +288,7 @@ class ScaleEstimation:
         # ---------------------------------------------------------
 
         for position in supporting_ticks:
-
-            x = int(
-                round(position)
-            )
+            x = int(round(position))
 
             cv2.line(
                 debug_image,
@@ -396,19 +319,14 @@ class ScaleEstimation:
             2,
             cv2.LINE_AA,
         )
-        debug_dir = Path(
-            "test/analysis/measurement/debug"
-        )
+        debug_dir = Path("test/analysis/measurement/debug")
 
         debug_dir.mkdir(
             parents=True,
             exist_ok=True,
         )
 
-        output_path = (
-            debug_dir
-            / f"{name}_stage_5_scale_estimation.png"
-        )
+        output_path = debug_dir / f"{name}_stage_5_scale_estimation.png"
 
         cv2.imwrite(
             str(output_path),

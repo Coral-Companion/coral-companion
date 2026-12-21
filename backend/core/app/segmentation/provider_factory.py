@@ -16,7 +16,10 @@ def get_segmentation_provider() -> SegmentationProvider:
         try:
             return CoralScopProvider()
         except Exception as exc:  # pragma: no cover - defensive fallback
-            logger.warning("[Segmentation] CoralSCOP provider failed to initialize, falling back to fixture provider: %s", exc)
+            logger.warning(
+                "[Segmentation] CoralSCOP provider failed to initialize, falling back to fixture provider: %s",
+                exc,
+            )
             return FixtureProvider()
     elif provider_name == "fixture":
         return FixtureProvider()

@@ -16,7 +16,7 @@ class RulerRotation:
     <br />
     Produces a debug image with a horizontal ruler axis
     """
-    
+
     def rotate_ruler(
         self,
         image: np.ndarray,
@@ -73,7 +73,7 @@ class RulerRotation:
             255,
             0,
         ).astype(np.uint8)
-        
+
         rotated_contours, _ = cv2.findContours(
             rotated_mask,
             cv2.RETR_EXTERNAL,
@@ -117,7 +117,7 @@ class RulerRotation:
             mask=cropped_mask,
             crop=crop,
         )
-        
+
         if name_for_debug:
             self._save_debug_image(
                 result=result,
@@ -133,19 +133,13 @@ class RulerRotation:
         geometry: RulerGeometry,
     ) -> None:
         if image is None or image.size == 0:
-            raise ValueError(
-                "Empty image passed to ruler rotation."
-            )
+            raise ValueError("Empty image passed to ruler rotation.")
 
         if image.ndim != 3 or image.shape[2] != 3:
-            raise ValueError(
-                "Ruler rotation expects a BGR image with shape (H, W, 3)."
-            )
+            raise ValueError("Ruler rotation expects a BGR image with shape (H, W, 3).")
 
         if ruler_mask is None or ruler_mask.size == 0:
-            raise ValueError(
-                "Empty ruler mask passed to ruler rotation."
-            )
+            raise ValueError("Empty ruler mask passed to ruler rotation.")
 
         if ruler_mask.shape != image.shape[:2]:
             raise ValueError(
@@ -153,15 +147,10 @@ class RulerRotation:
             )
 
         if not np.any(ruler_mask):
-            raise ValueError(
-                "Ruler mask contains no detected ruler pixels."
-            )
+            raise ValueError("Ruler mask contains no detected ruler pixels.")
 
         if geometry.width <= 0 or geometry.height <= 0:
-            raise ValueError(
-                "Ruler geometry must have positive dimensions."
-            )
-
+            raise ValueError("Ruler geometry must have positive dimensions.")
 
     def _calculate_crop(
         self,
@@ -173,19 +162,14 @@ class RulerRotation:
         points = cv2.findNonZero(rotated_mask)
 
         if points is None:
-            raise ValueError(
-                "Unable to determine crop: rotated ruler mask is empty."
-            )
+            raise ValueError("Unable to determine crop: rotated ruler mask is empty.")
 
         x, y, width, height = cv2.boundingRect(points)
 
         if width <= 0 or height <= 0:
-            raise ValueError(
-                "Unable to determine a valid ruler crop."
-            )
+            raise ValueError("Unable to determine a valid ruler crop.")
 
         return x, y, width, height
-
 
     def _save_debug_image(
         self,
@@ -226,6 +210,4 @@ class RulerRotation:
             str(output_path),
             debug,
         ):
-            raise OSError(
-                f"Failed to write ruler rotation debug image: {output_path}"
-            )
+            raise OSError(f"Failed to write ruler rotation debug image: {output_path}")

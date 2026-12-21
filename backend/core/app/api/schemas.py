@@ -16,14 +16,12 @@ class SurveyCreate(BaseModel):
     diveSite: str
 
     def to_domain(self) -> Survey:
-        return Survey(
-            name=self.name,
-            timestamp=self.timestamp,
-            dive_site=self.diveSite
-        )
+        return Survey(name=self.name, timestamp=self.timestamp, dive_site=self.diveSite)
+
 
 class ObservationComparisonRequest(BaseModel):
     observationIds: list[UUID]
+
 
 def parse_segments_form_data(segments_json_str: str) -> list[Segment]:
     """
@@ -55,11 +53,13 @@ class ImageDimensionsResponse(BaseModel):
     height: int
     width: int
 
+
 class BoundingBoxResponse(BaseModel):
     x: int
     y: int
     width: int
     height: int
+
 
 class SegmentResponse(BaseModel):
     id: str
@@ -67,6 +67,7 @@ class SegmentResponse(BaseModel):
     polygon: list[tuple[int, int]]
     predictedIoU: float
     stabilityScore: float
+
 
 class ObservationCandidateResponse(BaseModel):
     id: UUID
@@ -78,7 +79,9 @@ class ObservationCandidateResponse(BaseModel):
     imageUrl: str
 
     @classmethod
-    def from_domain(cls, candidate: ObservationCandidate) -> "ObservationCandidateResponse":
+    def from_domain(
+        cls, candidate: ObservationCandidate
+    ) -> "ObservationCandidateResponse":
         return cls(
             id=candidate.observation.id,
             coralId=candidate.observation.id,
@@ -86,8 +89,9 @@ class ObservationCandidateResponse(BaseModel):
             surveyDate=candidate.observation.survey.timestamp,
             visualSimilarity=candidate.similarity,
             diveSite=candidate.observation.dive_site,
-            imageUrl=get_url_from_key(candidate.observation.cropped_image_key)
+            imageUrl=get_url_from_key(candidate.observation.cropped_image_key),
         )
+
 
 class ImageUploadResponse(BaseModel):
     image: ImageDimensionsResponse
@@ -95,32 +99,41 @@ class ImageUploadResponse(BaseModel):
     observationCandidates: list[ObservationCandidateResponse]
 
     @classmethod
-    def from_domain(cls, result: SegmentationResult, candidates: list[ObservationCandidate]) -> "ImageUploadResponse":
+    def from_domain(
+        cls, result: SegmentationResult, candidates: list[ObservationCandidate]
+    ) -> "ImageUploadResponse":
         return cls(
-            image=ImageDimensionsResponse(height=result.image_height, width=result.image_width),
+            image=ImageDimensionsResponse(
+                height=result.image_height, width=result.image_width
+            ),
             segments=[
                 SegmentResponse(
                     id=str(segment.id),
                     bbox=BoundingBoxResponse(
-                        x=segment.bbox.x, y=segment.bbox.y,
-                        width=segment.bbox.width, height=segment.bbox.height
+                        x=segment.bbox.x,
+                        y=segment.bbox.y,
+                        width=segment.bbox.width,
+                        height=segment.bbox.height,
                     ),
                     polygon=[(point.x, point.y) for point in segment.polygon],
                     predictedIoU=segment.predictedIoU,
-                    stabilityScore=segment.stabilityScore
+                    stabilityScore=segment.stabilityScore,
                 )
                 for segment in result.segments
             ],
             observationCandidates=[
                 ObservationCandidateResponse.from_domain(c) for c in candidates
-            ]
+            ],
         )
+
 
 class IdentifyResponse(BaseModel):
     candidates: list[ObservationCandidateResponse]
 
+
 class ConfirmCoralResponse(BaseModel):
     observationId: UUID
+
 
 class CreateSurveyResponse(BaseModel):
     surveyId: UUID

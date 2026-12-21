@@ -18,7 +18,8 @@ class IdentifyResult:
 class IdentifyRequest:
     image: np.ndarray
     selected_segments: list[Segment]
-    
+
+
 @dataclass(slots=True)
 class ConfirmRequest:
     image: np.ndarray
@@ -26,7 +27,8 @@ class ConfirmRequest:
     dive_site: str
     coral_name: str
     survey_id: str
-    
+
+
 @dataclass(slots=True)
 class ConfirmResult:
     observation: Observation
