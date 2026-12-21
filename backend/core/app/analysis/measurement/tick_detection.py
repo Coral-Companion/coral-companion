@@ -1,10 +1,12 @@
-import cv2
-import numpy as np
-from pathlib import Path
-import matplotlib.pyplot as plt
 from collections.abc import Callable
+from pathlib import Path
+
+import cv2
+import matplotlib.pyplot as plt
+import numpy as np
 
 from .models import RotatedRuler, TickSignals, TickSignalScore
+
 
 class TickDetection:
     """

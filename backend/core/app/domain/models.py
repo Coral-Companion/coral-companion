@@ -1,6 +1,7 @@
 from dataclasses import dataclass
-from typing import List
+
 from app.domain.observation import Observation
+
 
 @dataclass(slots=True)
 class Point:
@@ -33,7 +34,7 @@ class BoundingBox:
 @dataclass(slots=True)
 class Segment:
     id: int
-    polygon: List[Point]
+    polygon: list[Point]
     bbox: BoundingBox
     predictedIoU: float
     stabilityScore: float

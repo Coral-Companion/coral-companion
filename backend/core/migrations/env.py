@@ -1,18 +1,12 @@
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
-
 from alembic import context
-
+from sqlalchemy import engine_from_config, pool
 from sqlmodel import SQLModel
 
-
-from app.persistence.database import DATABASE_URL
-
-
-from app.domain.survey import Survey  # noqa: F401 (registers model metadata)
 from app.domain.observation import Observation  # noqa: F401 (registers model metadata)
+from app.domain.survey import Survey  # noqa: F401 (registers model metadata)
+from app.persistence.database import DATABASE_URL
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

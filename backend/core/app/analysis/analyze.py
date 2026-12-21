@@ -1,10 +1,12 @@
-from pathlib import Path
 import argparse
+from pathlib import Path
+
 import cv2
 import numpy as np
 
-from .visualization import generate_all_figures
 from .report import create_report
+from .visualization import generate_all_figures
+
 
 def load_image(path: str | Path) -> tuple[np.ndarray, np.ndarray]:
     """

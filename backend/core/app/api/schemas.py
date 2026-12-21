@@ -1,15 +1,14 @@
 import json
 from datetime import datetime
-from typing import List, Tuple
 from uuid import UUID
 
 from pydantic import BaseModel
 
-from app.domain.models import Segment, BoundingBox, Point, ObservationCandidate
+from app.domain.models import BoundingBox, ObservationCandidate, Point, Segment
 from app.domain.survey import Survey
+from app.persistence.storage import get_url_from_key
 from app.segmentation.models import SegmentationResult
 
-from app.persistence.storage import get_url_from_key
 
 class SurveyCreate(BaseModel):
     name: str
@@ -24,9 +23,9 @@ class SurveyCreate(BaseModel):
         )
 
 class ObservationComparisonRequest(BaseModel):
-    observationIds: List[UUID]
+    observationIds: list[UUID]
 
-def parse_segments_form_data(segments_json_str: str) -> List[Segment]:
+def parse_segments_form_data(segments_json_str: str) -> list[Segment]:
     """
     Helper to parse stringified JSON from multipart/form-data into Domain models.
     """
@@ -65,7 +64,7 @@ class BoundingBoxResponse(BaseModel):
 class SegmentResponse(BaseModel):
     id: str
     bbox: BoundingBoxResponse
-    polygon: List[Tuple[int, int]]
+    polygon: list[tuple[int, int]]
     predictedIoU: float
     stabilityScore: float
 
@@ -92,11 +91,11 @@ class ObservationCandidateResponse(BaseModel):
 
 class ImageUploadResponse(BaseModel):
     image: ImageDimensionsResponse
-    segments: List[SegmentResponse]
-    observationCandidates: List[ObservationCandidateResponse]
+    segments: list[SegmentResponse]
+    observationCandidates: list[ObservationCandidateResponse]
 
     @classmethod
-    def from_domain(cls, result: SegmentationResult, candidates: List[ObservationCandidate]) -> "ImageUploadResponse":
+    def from_domain(cls, result: SegmentationResult, candidates: list[ObservationCandidate]) -> "ImageUploadResponse":
         return cls(
             image=ImageDimensionsResponse(height=result.image_height, width=result.image_width),
             segments=[
@@ -118,7 +117,7 @@ class ImageUploadResponse(BaseModel):
         )
 
 class IdentifyResponse(BaseModel):
-    candidates: List[ObservationCandidateResponse]
+    candidates: list[ObservationCandidateResponse]
 
 class ConfirmCoralResponse(BaseModel):
     observationId: UUID

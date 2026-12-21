@@ -1,16 +1,19 @@
-import cv2
-import numpy as np
 import logging
 from pathlib import Path
 
-from .ruler_detection import RulerDetection
-from .ruler_rotation import RulerRotation
-from .tick_detection import TickDetection
-from .tick_positioning import TickPositioning
-from .scale_estimation import ScaleEstimation
-from .models import CoralMeasurement
+import cv2
+import numpy as np
+
 from app.domain.models import Segment
 from app.vision.vision_service import VisionService
+
+from .models import CoralMeasurement
+from .ruler_detection import RulerDetection
+from .ruler_rotation import RulerRotation
+from .scale_estimation import ScaleEstimation
+from .tick_detection import TickDetection
+from .tick_positioning import TickPositioning
+
 
 class CoralMeasurementService:
     """
@@ -308,6 +311,6 @@ class CoralMeasurementService:
         )
 
         if not cv2.imwrite(str(output_path), debug_image):
-            raise IOError(
+            raise OSError(
                 f"Failed to write ruler detection debug image: {output_path}"
             )

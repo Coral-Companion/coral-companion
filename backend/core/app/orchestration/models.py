@@ -1,8 +1,9 @@
-from app.domain.models import Segment
-from app.domain.observation import Observation
+from dataclasses import dataclass
+
 import numpy as np
 
-from dataclasses import dataclass
+from app.domain.models import Segment
+from app.domain.observation import Observation
 
 
 @dataclass(slots=True)

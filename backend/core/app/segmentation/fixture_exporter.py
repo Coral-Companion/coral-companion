@@ -2,12 +2,16 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any
-from datetime import datetime
+
 import numpy as np
+
 from app.persistence.storage import save_debug_image
+
 from .models import Segment
+
 
 def export_segmentation_fixture(image: np.ndarray, image_filename: str, masks: list[Segment]) -> None:
     base_dir = Path(__file__).resolve().parents[2]

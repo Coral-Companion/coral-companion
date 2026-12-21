@@ -6,8 +6,8 @@ Covers average, edge, and error cases using synthetic NumPy images.
 import numpy as np
 import pytest
 
+from app.domain.models import BoundingBox, Point, Segment
 from app.vision.vision_service import VisionService
-from app.domain.models import Segment, BoundingBox, Point
 
 
 def _make_segment(bbox: BoundingBox, polygon: list[Point] | None = None) -> Segment:

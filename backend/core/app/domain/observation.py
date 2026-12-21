@@ -5,13 +5,11 @@ from datetime import datetime
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import Column
-
 from sqlalchemy.dialects.postgresql import JSONB
+from sqlmodel import Field, Relationship, SQLModel
 
-from sqlmodel import Field, SQLModel, Relationship
-
-from app.embedding.embedding import EMBEDDING_DIMENSION
 from app.domain.survey import Survey
+from app.embedding.embedding import EMBEDDING_DIMENSION
 
 
 class Observation(SQLModel, table=True):

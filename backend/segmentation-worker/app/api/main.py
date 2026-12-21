@@ -7,7 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
-from fastapi import FastAPI, File, HTTPException, Request, UploadFile, Form
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
@@ -15,8 +15,8 @@ from third_party.coralscop.segment_anything import (
     SamAutomaticMaskGenerator,
     sam_model_registry,
 )
-from .models import BoundingBox, Point, Segment, SegmentationResult
 
+from .models import BoundingBox, Point, Segment, SegmentationResult
 
 logger = logging.getLogger("uvicorn.error")
 

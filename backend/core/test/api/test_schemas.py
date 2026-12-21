@@ -3,7 +3,7 @@ import json
 import pytest
 
 from app.api.schemas import parse_segments_form_data
-from app.domain.models import Segment, BoundingBox, Point
+from app.domain.models import BoundingBox, Point, Segment
 
 
 class TestParseSegmentsFormData:

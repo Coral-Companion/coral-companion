@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from app.cropping.cropper import BoundingBoxCropper
-from app.domain.models import Segment, BoundingBox, Point
+from app.domain.models import BoundingBox, Point, Segment
 
 
 def _make_segment(bbox: BoundingBox, polygon: list[Point] | None = None) -> Segment:

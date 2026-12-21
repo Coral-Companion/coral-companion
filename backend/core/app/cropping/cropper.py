@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import os
-import numpy as np
-import cv2
 
-from app.domain.models import Segment, BoundingBox
+import cv2
+import numpy as np
+
+from app.domain.models import BoundingBox, Segment
+
 from .models import CropResult
 
 CROPPING_PADDING_RATIO = float(os.environ.get("CROPPING_PADDING_RATIO", "0.15"))

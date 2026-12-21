@@ -1,24 +1,24 @@
 from __future__ import annotations
 
-import uuid
-from app.orchestration.models import IdentifyResult
-import numpy as np
-import os
-from sqlalchemy.dialects.postgresql import JSONB
-from dataclasses import asdict
 import logging
+import os
+import uuid
+from dataclasses import asdict
+
+import numpy as np
+from sqlalchemy.dialects.postgresql import JSONB
 
 from app.cropping.cropper import BoundingBoxCropper
+from app.domain.models import ObservationCandidate, Segment
+from app.domain.observation import Observation
 from app.embedding.embedding import EmbeddingService
+from app.orchestration.models import ConfirmResult, IdentifyResult
+from app.persistence.observation_repository import ObservationRepository
+from app.persistence.storage import upload_image_to_bucket
 from app.segmentation.models import SegmentationResult
 from app.segmentation.provider_factory import get_segmentation_provider
-from app.domain.observation import Observation
-from app.orchestration.models import ConfirmResult
-from app.persistence.observation_repository import ObservationRepository
-from app.domain.models import Segment, ObservationCandidate
-from app.persistence.storage import upload_image_to_bucket
-from app.vision.vision_service import VisionService
 from app.utils.performance_profiler import performance_stage
+from app.vision.vision_service import VisionService
 
 
 class CoralService:

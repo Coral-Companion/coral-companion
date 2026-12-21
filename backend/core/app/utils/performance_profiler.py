@@ -1,9 +1,10 @@
-from contextlib import contextmanager
-import time
-import os
-import psutil
 import logging
+import os
 import resource
+import time
+from contextlib import contextmanager
+
+import psutil
 
 logger = logging.getLogger(__name__)
 

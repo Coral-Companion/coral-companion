@@ -2,20 +2,19 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import Optional
 
-from dotenv import load_dotenv
-from sqlalchemy.engine import make_url, Engine
-from sqlmodel import create_engine, Session
 import psycopg
+from dotenv import load_dotenv
+from sqlalchemy.engine import Engine, make_url
+from sqlmodel import Session, create_engine
 
 load_dotenv()
 
 logger = logging.getLogger(__name__)
 
 # Imports necessary for sqlmodel model registration.
-from app.domain.survey import Survey  # noqa: F401
 from app.domain.observation import Observation  # noqa: F401
+from app.domain.survey import Survey  # noqa: F401
 
 
 class Database:
@@ -34,9 +33,9 @@ class Database:
         db = Database("postgresql+psycopg://user:pass@host:5432/db")
     """
 
-    def __init__(self, database_url: Optional[str] = None) -> None:
+    def __init__(self, database_url: str | None = None) -> None:
         self._database_url = database_url
-        self._engine: Optional[Engine] = None
+        self._engine: Engine | None = None
 
     @property
     def database_url(self) -> str:
@@ -45,7 +44,7 @@ class Database:
         return self._database_url
 
     @database_url.setter
-    def database_url(self, value: Optional[str]) -> None:
+    def database_url(self, value: str | None) -> None:
         self._database_url = value
         self._engine = None  # force re-creation on next get_engine()
 

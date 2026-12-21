@@ -3,6 +3,7 @@ from pathlib import Path
 
 from app.segmentation.coralscop_provider import CoralScopProvider
 
+
 async def process_directory(input_dir: Path):
     """
     Creates a dev fixture for all jpg images in the input_dir. 

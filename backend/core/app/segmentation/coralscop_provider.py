@@ -1,15 +1,16 @@
 from __future__ import annotations
 
-from app.segmentation.models import SegmentationResult
-from app.segmentation.segmentation_provider import SegmentationProvider
-from app.segmentation.fixture_exporter import export_segmentation_fixture
-
-import os
 import logging
+import os
+
 import httpx
 from fastapi import HTTPException, status
 from pydantic import ValidationError
+
 from app.persistence.storage import decode_image_bytes
+from app.segmentation.fixture_exporter import export_segmentation_fixture
+from app.segmentation.models import SegmentationResult
+from app.segmentation.segmentation_provider import SegmentationProvider
 from app.utils.env import env_bool
 
 SEGMENTATION_WORKER_URL = os.getenv("SEGMENTATION_WORKER_URL", "http://localhost:8001")

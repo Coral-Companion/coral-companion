@@ -1,35 +1,33 @@
 import logging
 import sys
 from functools import reduce
-from typing import List
 from uuid import UUID
 
-from fastapi import FastAPI, UploadFile, File, Form, Request, status
-from fastapi.responses import JSONResponse
-from fastapi.middleware.cors import CORSMiddleware
 import numpy as np
-
 from dotenv import load_dotenv
+from fastapi import FastAPI, File, Form, Request, UploadFile, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
 load_dotenv()
 
-from app.orchestration.coral_service import CoralService
-from app.orchestration.comparison_service import ComparisonService
-from app.persistence.storage import decode_image_bytes
-from app.persistence.survey_repository import SurveyRepository
-from app.persistence.observation_repository import ObservationRepository
-from app.orchestration.analysis_service import AnalysisService
-
+from app.api.models import ObservationSummary, SurveyResponse
 from app.api.schemas import (
-    ImageUploadResponse,
-    IdentifyResponse,
     ConfirmCoralResponse,
     CreateSurveyResponse,
-    SurveyCreate,
-    ObservationComparisonRequest,
+    IdentifyResponse,
+    ImageUploadResponse,
     ObservationCandidateResponse,
-    parse_segments_form_data
+    ObservationComparisonRequest,
+    SurveyCreate,
+    parse_segments_form_data,
 )
-from app.api.models import SurveyResponse, ObservationSummary
+from app.orchestration.analysis_service import AnalysisService
+from app.orchestration.comparison_service import ComparisonService
+from app.orchestration.coral_service import CoralService
+from app.persistence.observation_repository import ObservationRepository
+from app.persistence.storage import decode_image_bytes
+from app.persistence.survey_repository import SurveyRepository
 
 logging.basicConfig(
     level=logging.INFO,
@@ -147,7 +145,7 @@ async def create_survey(payload: SurveyCreate):
     return CreateSurveyResponse(surveyId=session.id)
 
 
-@app.get("/api/surveys", response_model=List[SurveyResponse])
+@app.get("/api/surveys", response_model=list[SurveyResponse])
 async def get_surveys():
     sessions = survey_repository.find_all()
     observation_counts = observation_repository.find_amount_per_session()
@@ -164,7 +162,7 @@ async def get_surveys():
     ]
 
 
-@app.get("/api/observation-summaries", response_model=List[ObservationSummary])
+@app.get("/api/observation-summaries", response_model=list[ObservationSummary])
 async def get_observation_summaries():
     return observation_repository.find_all_summaries()
 

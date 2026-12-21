@@ -1,5 +1,7 @@
 import os
+
 import torchvision.models as models
+
 
 def pre_stage_weights():
     print("Pre-downloading ResNet-18 weight parameters for serverless bundling...")

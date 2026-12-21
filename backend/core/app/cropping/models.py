@@ -1,7 +1,9 @@
 from dataclasses import dataclass
-from app.domain.models import BoundingBox
 
 import numpy as np
+
+from app.domain.models import BoundingBox
+
 
 @dataclass
 class CropResult:

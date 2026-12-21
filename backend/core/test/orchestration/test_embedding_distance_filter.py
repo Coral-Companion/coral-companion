@@ -9,8 +9,7 @@ Covers average, edge, and error cases.
 
 import os
 
-
-from app.domain.models import ObservationCandidate, Observation
+from app.domain.models import Observation, ObservationCandidate
 from app.domain.survey import Survey
 from app.orchestration.coral_service import CoralService
 
