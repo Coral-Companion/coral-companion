@@ -12,7 +12,7 @@ from app.api.main import app
 from app.domain.models import Segment, BoundingBox, Point, ObservationCandidate
 from app.domain.survey import Survey
 from app.segmentation.models import SegmentationResult
-from app.orchestration.models import IdentifyResult, ConfirmResult
+from app.orchestration.models import ConfirmResult
 
 
 def _encode_jpeg(image_array: np.ndarray) -> bytes:

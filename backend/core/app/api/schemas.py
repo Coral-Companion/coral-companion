@@ -3,7 +3,7 @@ from datetime import datetime
 from typing import List, Tuple
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from app.domain.models import Segment, BoundingBox, Point, ObservationCandidate
 from app.domain.survey import Survey

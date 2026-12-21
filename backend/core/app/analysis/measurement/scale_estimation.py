@@ -1,4 +1,4 @@
-from .models import TickPositions, RulerScale, ScaleFit, RotatedRuler
+from .models import TickPositions, RulerScale, RotatedRuler
 
 from pathlib import Path
 import numpy as np

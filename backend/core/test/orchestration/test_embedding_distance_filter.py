@@ -9,7 +9,6 @@ Covers average, edge, and error cases.
 
 import os
 
-import pytest
 
 from app.domain.models import ObservationCandidate, Observation
 from app.domain.survey import Survey

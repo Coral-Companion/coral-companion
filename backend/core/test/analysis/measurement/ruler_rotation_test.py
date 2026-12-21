@@ -118,7 +118,8 @@ def rotate_for(coral_name: str, instance: str):
     results = ruler_rotation.rotate_ruler(image, geometry.mask, geometry, debug_name)
     
     debug_outputs(results)
-    if save_pickles: fixtures.save_pickle(coral_name, f"ruler_rotation_{instance}", results)
+    if save_pickles:
+        fixtures.save_pickle(coral_name, f"ruler_rotation_{instance}", results)
 
 def load_image(coral_name: str, image_name: str | None = None):
     base_dir = Path(__file__).parents[3]
@@ -130,4 +131,4 @@ def load_image(coral_name: str, image_name: str | None = None):
     return image
 
 def debug_outputs(results: RotatedRuler):
-    print(f"tbd")
+    print("tbd")

@@ -1,5 +1,4 @@
 import os
-import torch
 import torchvision.models as models
 
 def pre_stage_weights():

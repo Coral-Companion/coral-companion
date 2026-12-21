@@ -1,6 +1,4 @@
-import pytest
 import numpy as np
-import cv2
 from app.embedding.embedding import EmbeddingService
 
 def test_resnet_feature_vector_dimensions():

@@ -30,7 +30,7 @@ class ObservationSummary(SQLModel):
         populate_by_name=True,
     )
     
-    id: UUID;
+    id: UUID
     
     coral_name: str = Field(
         serialization_alias="coralName")

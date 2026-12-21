@@ -4,10 +4,9 @@ import json
 import logging
 import os
 from pathlib import Path
-from typing import List, BinaryIO
+from typing import List
 
 from app.domain.models import BoundingBox, Point, Segment
-import numpy as np
 
 from app.segmentation.models import SegmentationResult
 from app.segmentation.segmentation_provider import SegmentationProvider

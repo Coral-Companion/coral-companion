@@ -53,3 +53,20 @@ torchvision = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
+
+# Linting & formatting. Enforced in CI (.github/workflows/ci.yml) and via pre-commit.
+# Baseline rule set for now; to be widened (I, UP, B, format) in a follow-up.
+[tool.ruff]
+target-version = "py312"
+extend-exclude = [
+    "migrations/versions", # never edit existing Alembic migrations
+    "dev_fixtures",        # generated, do not hand-edit
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# load_dotenv() must run before these modules import app code.
+"app/api/main.py" = ["E402"]
+"app/persistence/database.py" = ["E402"]

@@ -1,7 +1,6 @@
 from app.analysis.measurement.models import TickPositions
 from app.analysis.measurement.tick_positioning import TickPositioning
 import app.utils.fixtures as fixtures
-import numpy as np
 
 tick_positioning = TickPositioning()
 save_pickles = True
@@ -113,7 +112,8 @@ def position_ticks_for(coral_name: str, instance: str):
     
     positions = tick_positioning.find_tick_positions(detection=detection, name_for_debug=debug_name, rotated_ruler_for_debug=rotated_ruler)
     
-    if save_pickles: fixtures.save_pickle(coral_name, f"tick_positioning_{instance}", positions)
+    if save_pickles:
+        fixtures.save_pickle(coral_name, f"tick_positioning_{instance}", positions)
     
 def debug_outputs(results: TickPositions):
     print(f"Positions: {results.positions}")

@@ -1,6 +1,5 @@
 import argparse
 from pathlib import Path
-import cv2
 
 from app.segmentation.coralscop_provider import CoralScopProvider
 
