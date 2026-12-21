@@ -5,11 +5,12 @@ from app.analysis.measurement.tick_positioning import TickPositioning
 tick_positioning = TickPositioning()
 save_pickles = True
 
+
 def test_position_ticks_algalpavona():
     coral_name = "unknown_algalpavona"
     specific = "20260811_1636"
     position_ticks_for(coral_name, specific)
-    
+
 
 def test_position_ticks_bigpocillopora():
     coral_name = "unknown_bigpocillopora"
@@ -100,21 +101,28 @@ def test_position_ticks_spongy_pocillopora():
     specific = "20260811_1645"
     position_ticks_for(coral_name, specific)
 
+
 def test_measure_snuggly_porites():
     coral_name = "unknown_snugglyporites"
     instance_name = "20260819_1813"
     position_ticks_for(coral_name, instance_name)
 
+
 def position_ticks_for(coral_name: str, instance: str):
     detection = fixtures.load_pickle(coral_name, f"tick_detection_{instance}")
     rotated_ruler = fixtures.load_pickle(coral_name, f"ruler_rotation_{instance}")
     debug_name = f"{coral_name}_{instance}"
-    
-    positions = tick_positioning.find_tick_positions(detection=detection, name_for_debug=debug_name, rotated_ruler_for_debug=rotated_ruler)
-    
+
+    positions = tick_positioning.find_tick_positions(
+        detection=detection,
+        name_for_debug=debug_name,
+        rotated_ruler_for_debug=rotated_ruler,
+    )
+
     if save_pickles:
         fixtures.save_pickle(coral_name, f"tick_positioning_{instance}", positions)
-    
+
+
 def debug_outputs(results: TickPositions):
     print(f"Positions: {results.positions}")
     print()

@@ -10,21 +10,24 @@ from app.analysis.measurement.models import CoralMeasurement
 from app.segmentation.fixture_provider import FixtureProvider
 
 FIXTURES_DIR = Path("dev_fixtures")
-PX_PER_CM_ERROR_TOLERANCE_RATIO=0.07
-FERET_ERROR_TOLERANCE=0.5
+PX_PER_CM_ERROR_TOLERANCE_RATIO = 0.07
+FERET_ERROR_TOLERANCE = 0.5
 
 measurement_service = CoralMeasurementService()
 fixture_segmenter = FixtureProvider()
 
-def run_measurement_for(coral_name: str, instance_name: str, target_segment_index: int = 0):
+
+def run_measurement_for(
+    coral_name: str, instance_name: str, target_segment_index: int = 0
+):
     instance_image_filename = f"{instance_name}.jpg"
-    
+
     path = fixtures.get_fixture_image_path(coral_name, instance_image_filename)
     image = cv2.imread(str(path))
-    
+
     segments = fixtures.get_segments(coral_name, f"{instance_name}.json")
     segment = segments[target_segment_index]
-    
+
     measurement = measurement_service.measure_coral(image, segment, instance_name)
     return measurement
 
@@ -34,7 +37,7 @@ def test_measure_snuggly_porites():
     instance_name = "20260819_1813"
     target_segment_index = 0
     measurement = run_measurement_for(coral_name, instance_name, target_segment_index)
-    
+
     # 1-2: 190px, 2-3: 185, 3-4: 188, 4-5: 186, 5-6: 195, 6-7: 192, 7-8: 202, 8-9: 200
     assert_results(measurement, expected_px_per_cm=192, expected_feret=6.9)
 
@@ -42,9 +45,9 @@ def test_measure_snuggly_porites():
 def test_measure_algalpavona():
     coral_name = "unknown_algalpavona"
     instance_name = "20260821_1341"
-    
+
     measurement = run_measurement_for(coral_name, instance_name)
-    
+
     # 0-1cm: 240px, 1-2cm: 235px, 2-3cm: 230px, 5-6cm: 237px, 6-7cm: 239px, 7-8cm: 249
     assert_results(measurement, 238, 4.7)
 
@@ -52,9 +55,9 @@ def test_measure_algalpavona():
 def test_measure_bigpocillopora():
     coral_name = "unknown_bigpocillopora"
     instance_name = "20260809_2059"
-    
+
     measurement = run_measurement_for(coral_name, instance_name)
-    
+
     # 1-2cm: 194px, 2-3cm: 195px, 3-4cm: 190px, 4-5cm: 191px, 5-6cm: 189px, 6-7cm: 192px
     assert_results(measurement, 191, 9.6)
 
@@ -73,10 +76,13 @@ def test_measure_bright_pavona_ruler_hardly_visible_and_readable():
     coral_name = "unknown_brightpavona"
     instance_name = "20260821_1605_hd"
 
-    with pytest.raises(ValueError, match="Could not find a sufficiently large cluster of regularly spaced ticks"):
+    with pytest.raises(
+        ValueError,
+        match="Could not find a sufficiently large cluster of regularly spaced ticks",
+    ):
         run_measurement_for(coral_name, instance_name)
-        # 0-1cm: 273px, 1-2cm: , 2-3cm: , 3-4cm: , 4-5cm: , 5-6cm: , 6-7cm: 
-        #assert_results(measurement, 273, 8.8)
+        # 0-1cm: 273px, 1-2cm: , 2-3cm: , 3-4cm: , 4-5cm: , 5-6cm: , 6-7cm:
+        # assert_results(measurement, 273, 8.8)
 
 
 @pytest.mark.skip(reason="Current implementation is too weak for this one")
@@ -113,7 +119,7 @@ def test_green_porites_with_partial_ruler():
 def test_huge_pavona_ruler_under_rock():
     coral_name = "unknown_hugepavona"
     instance_name = "20260809_2101"
-    
+
     measurement = run_measurement_for(coral_name, instance_name)
 
     assert_results(measurement, 99, 23)
@@ -125,15 +131,19 @@ def segment(coral_name: str, image_name: str | None = None):
         path = sorted((base_dir / FIXTURES_DIR / coral_name).glob("*.jpg"))[0]
     else:
         path = base_dir / FIXTURES_DIR / coral_name / image_name
-    
+
     image = cv2.imread(str(path))
 
     segmentation = fixture_segmenter.segment(image, path.name)
-    return image,segmentation
+    return image, segmentation
+
 
 def debug_outputs(coral_name, results):
     print_metrics(coral_name, results)
-    cv2.imwrite(f"{datetime.now().strftime('%H%M%S')}_debug_output_{coral_name}.jpg", results["debug_image"])
+    cv2.imwrite(
+        f"{datetime.now().strftime('%H%M%S')}_debug_output_{coral_name}.jpg",
+        results["debug_image"],
+    )
 
 
 def print_metrics(coral_name, results):
@@ -147,9 +157,15 @@ def print_metrics(coral_name, results):
 
 def assert_results(results: CoralMeasurement, expected_px_per_cm, expected_feret):
     px_per_cm = results.px_per_cm
-    expected_px_per_cm_approx = pytest.approx(expected_px_per_cm, rel=PX_PER_CM_ERROR_TOLERANCE_RATIO)
-    assert px_per_cm == expected_px_per_cm_approx, f"px per cm assertion failed {px_per_cm} == {expected_px_per_cm_approx}, ratio={round(expected_px_per_cm/px_per_cm, 2)}"
+    expected_px_per_cm_approx = pytest.approx(
+        expected_px_per_cm, rel=PX_PER_CM_ERROR_TOLERANCE_RATIO
+    )
+    assert px_per_cm == expected_px_per_cm_approx, (
+        f"px per cm assertion failed {px_per_cm} == {expected_px_per_cm_approx}, ratio={round(expected_px_per_cm / px_per_cm, 2)}"
+    )
 
     feret_cm = results.feret_cm
     expected_feret_approx = pytest.approx(expected_feret, abs=FERET_ERROR_TOLERANCE)
-    assert feret_cm == expected_feret_approx, f"feret diameter assertion failed {feret_cm} == {expected_feret_approx}, ratio={round(expected_feret/feret_cm, 2)}"
+    assert feret_cm == expected_feret_approx, (
+        f"feret diameter assertion failed {feret_cm} == {expected_feret_approx}, ratio={round(expected_feret / feret_cm, 2)}"
+    )

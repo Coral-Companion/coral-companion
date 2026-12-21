@@ -53,15 +53,23 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 @app.exception_handler(ValueError)
 async def value_error_handler(request: Request, exc: ValueError):
     logger.exception(f"[API] Validation Error: {exc}")
-    return JSONResponse(status_code=status.HTTP_400_BAD_REQUEST, content={"error": str(exc)})
+    return JSONResponse(
+        status_code=status.HTTP_400_BAD_REQUEST, content={"error": str(exc)}
+    )
+
 
 @app.exception_handler(Exception)
 async def generic_exception_handler(request: Request, exc: Exception):
     logger.exception(f"[API] Unhandled server error: {exc}")
-    return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error": "Internal server error."})
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={"error": "Internal server error."},
+    )
+
 
 @app.post("/api/upload-coral-image", response_model=ImageUploadResponse)
 async def upload_coral_image(
@@ -86,33 +94,37 @@ async def upload_coral_image(
         points_per_side=points_per_side,
         points_per_batch=points_per_batch,
     )
-    
+
     candidates = []
     if len(segmentation.segments) > 0:
         best_segment = reduce(
             lambda s, other: s if s.score() > other.score() else other,
-            segmentation.segments
+            segmentation.segments,
         )
         candidates = coral_service.find_similar_observations(img_array, [best_segment])
     else:
         logger.warning(f"Segments are empty for {image.filename}")
-        
+
     return ImageUploadResponse.from_domain(segmentation, candidates)
 
 
 @app.post("/api/identify-by-segments", response_model=IdentifyResponse)
 async def identify_by_segments(
     image: UploadFile = File(...),
-    segments: str = Form(..., description="JSON stringified segments payload")
+    segments: str = Form(..., description="JSON stringified segments payload"),
 ):
     image_bytes = await image.read()
     img_array = decode_image_bytes(image_bytes)
     parsed_segments = parse_segments_form_data(segments)
-    
-    observation_candidates = coral_service.find_similar_observations(img_array, parsed_segments)
-    
+
+    observation_candidates = coral_service.find_similar_observations(
+        img_array, parsed_segments
+    )
+
     return IdentifyResponse(
-        candidates=[ObservationCandidateResponse.from_domain(c) for c in observation_candidates]
+        candidates=[
+            ObservationCandidateResponse.from_domain(c) for c in observation_candidates
+        ]
     )
 
 
@@ -122,20 +134,16 @@ async def confirm_coral(
     segments: str = Form(...),
     diveSite: str = Form(...),
     coralName: str = Form(...),
-    surveyId: UUID = Form(...)
+    surveyId: UUID = Form(...),
 ):
     image_bytes = await image.read()
     img_array = decode_image_bytes(image_bytes)
     parsed_segments = parse_segments_form_data(segments)
 
     observation = coral_service.confirm_observation(
-        img_array,
-        parsed_segments,
-        diveSite,
-        coralName,
-        str(surveyId)
+        img_array, parsed_segments, diveSite, coralName, str(surveyId)
     ).observation
-    
+
     return ConfirmCoralResponse(observationId=observation.id)
 
 
@@ -149,7 +157,7 @@ async def create_survey(payload: SurveyCreate):
 async def get_surveys():
     sessions = survey_repository.find_all()
     observation_counts = observation_repository.find_amount_per_session()
-    
+
     return [
         SurveyResponse(
             id=session.id,

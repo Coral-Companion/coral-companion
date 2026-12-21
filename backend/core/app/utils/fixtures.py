@@ -35,52 +35,50 @@ def get_fixture_json_path(coral_name: str, json_filename: str | None = None) -> 
 def get_fixture_file(coral_name, file_name, file_type):
     base_dir = Path(__file__).parents[2]
     if file_name is None:
-        path = sorted((base_dir / FIXTURES_DIRECTORY / coral_name).glob(f"*.{file_type}"))[0]
+        path = sorted(
+            (base_dir / FIXTURES_DIRECTORY / coral_name).glob(f"*.{file_type}")
+        )[0]
     else:
         path = base_dir / FIXTURES_DIRECTORY / coral_name / file_name
-    
+
     return path
 
 
 def get_segments(coral_name: str, image_filename: str) -> list[Segment]:
-        json_file = get_fixture_json_path(coral_name, image_filename)
+    json_file = get_fixture_json_path(coral_name, image_filename)
 
-        with json_file.open("r", encoding="utf-8") as handle:
-            payload = json.load(handle)
-        
-        segments_payload = payload.get("segments", [])
-        segments: list[Segment] = []
+    with json_file.open("r", encoding="utf-8") as handle:
+        payload = json.load(handle)
 
-        for segment_payload in segments_payload:
-            polygon = [
-                Point(
-                    x=int(point[0]),
-                    y=int(point[1]),
-                )
-                for point in segment_payload.get("polygon", [])
-            ]
+    segments_payload = payload.get("segments", [])
+    segments: list[Segment] = []
 
-            bbox_payload = segment_payload.get("bbox", {})
-
-            bbox = BoundingBox(
-                x=int(bbox_payload.get("x", 0)),
-                y=int(bbox_payload.get("y", 0)),
-                width=int(bbox_payload.get("width", 0)),
-                height=int(bbox_payload.get("height", 0)),
+    for segment_payload in segments_payload:
+        polygon = [
+            Point(
+                x=int(point[0]),
+                y=int(point[1]),
             )
+            for point in segment_payload.get("polygon", [])
+        ]
 
-            segments.append(
-                Segment(
-                    id=int(segment_payload.get("id", 0)),
-                    polygon=polygon,
-                    bbox=bbox,
-                    predictedIoU=float(
-                        segment_payload.get("predictedIoU", 0.0)
-                    ),
-                    stabilityScore=float(
-                        segment_payload.get("stabilityScore", 0.0)
-                    ),
-                )
+        bbox_payload = segment_payload.get("bbox", {})
+
+        bbox = BoundingBox(
+            x=int(bbox_payload.get("x", 0)),
+            y=int(bbox_payload.get("y", 0)),
+            width=int(bbox_payload.get("width", 0)),
+            height=int(bbox_payload.get("height", 0)),
+        )
+
+        segments.append(
+            Segment(
+                id=int(segment_payload.get("id", 0)),
+                polygon=polygon,
+                bbox=bbox,
+                predictedIoU=float(segment_payload.get("predictedIoU", 0.0)),
+                stabilityScore=float(segment_payload.get("stabilityScore", 0.0)),
             )
-            
-            return segments
+        )
+
+        return segments

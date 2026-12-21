@@ -17,13 +17,9 @@ class SurveyResponse(SQLModel):
     name: str | None
     timestamp: datetime
 
-    dive_site: str = Field(
-        serialization_alias="diveSite"
-    )
+    dive_site: str = Field(serialization_alias="diveSite")
 
-    observation_count: int = Field(
-        serialization_alias="observationCount"
-    )
+    observation_count: int = Field(serialization_alias="observationCount")
 
 
 class ObservationSummary(SQLModel):
@@ -31,33 +27,22 @@ class ObservationSummary(SQLModel):
         from_attributes=True,
         populate_by_name=True,
     )
-    
+
     id: UUID
-    
-    coral_name: str = Field(
-        serialization_alias="coralName")
-    
-    survey_name: str = Field(
-        serialization_alias="surveySummary")
-    
-    survey_id: UUID = Field(
-        serialization_alias="surveyId"
-    )
-    
-    dive_site: str = Field(
-        serialization_alias="diveSite"
-    )
-        
-    observed_at: datetime = Field(
-        serialization_alias="observedAt"
-    )
-    
-    image_key: str = Field(
-        serialization_alias="imageKey"
-    )
-    
+
+    coral_name: str = Field(serialization_alias="coralName")
+
+    survey_name: str = Field(serialization_alias="surveySummary")
+
+    survey_id: UUID = Field(serialization_alias="surveyId")
+
+    dive_site: str = Field(serialization_alias="diveSite")
+
+    observed_at: datetime = Field(serialization_alias="observedAt")
+
+    image_key: str = Field(serialization_alias="imageKey")
+
     @computed_field(alias="imagePath")
     @property
     def image_path(self) -> str:
         return get_url_from_key(self.image_key)
-    

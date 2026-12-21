@@ -97,7 +97,10 @@ class FakeAnalysisService:
     """Fake replacement for AnalysisService module-level instance."""
 
     def __init__(self):
-        self.visualizations = {"sobel": "data:image/png;base64,abc", "laplacian": "data:image/png;base64,def"}
+        self.visualizations = {
+            "sobel": "data:image/png;base64,abc",
+            "laplacian": "data:image/png;base64,def",
+        }
 
     def analyse_visually(self, observation_id: UUID):
         return self.visualizations
@@ -154,7 +157,14 @@ def client(monkeypatch):
     monkeypatch.setattr(api_main, "survey_repository", fake_survey_repo)
     monkeypatch.setattr(api_main, "observation_repository", fake_obs_repo)
 
-    return TestClient(app, raise_server_exceptions=False), fake_coral, fake_comparison, fake_analysis, fake_survey_repo, fake_obs_repo
+    return (
+        TestClient(app, raise_server_exceptions=False),
+        fake_coral,
+        fake_comparison,
+        fake_analysis,
+        fake_survey_repo,
+        fake_obs_repo,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -310,7 +320,11 @@ class TestSurveys:
 
         response = test_client.post(
             "/api/surveys",
-            json={"name": "Survey 1", "timestamp": "2026-01-01T00:00:00", "diveSite": "Isla Larga"},
+            json={
+                "name": "Survey 1",
+                "timestamp": "2026-01-01T00:00:00",
+                "diveSite": "Isla Larga",
+            },
         )
 
         assert response.status_code == 200
@@ -324,6 +338,7 @@ class TestSurveys:
         test_client, _, _, _, fake_survey_repo, fake_obs_repo = client
 
         from datetime import datetime
+
         survey = Survey(name="Test", timestamp=datetime(2026, 1, 1), dive_site="Site")
         survey.id = uuid4()
         fake_survey_repo.all_surveys = [survey]
@@ -337,8 +352,6 @@ class TestSurveys:
         assert data[0]["name"] == "Test"
         assert data[0]["diveSite"] == "Site"
         assert data[0]["observationCount"] == 3
-
-
 
 
 # ---------------------------------------------------------------------------
@@ -368,7 +381,6 @@ class TestObservationSummaries:
         assert response.status_code == 200
         data = response.json()
         assert len(data) == 1
-
 
 
 # ---------------------------------------------------------------------------
@@ -428,7 +440,9 @@ class TestErrorHandlers:
         """ValueError in endpoint -> 400 with error message."""
         test_client, fake_coral, *_ = client
 
-        async def raising_segment(image, filename, layers=0, points_per_side=10, points_per_batch=32):
+        async def raising_segment(
+            image, filename, layers=0, points_per_side=10, points_per_batch=32
+        ):
             raise ValueError("Something went wrong")
 
         fake_coral.segment_image = raising_segment
@@ -447,7 +461,9 @@ class TestErrorHandlers:
         """Unhandled exception -> 500 with generic message."""
         test_client, fake_coral, *_ = client
 
-        async def raising_segment(image, filename, layers=0, points_per_side=10, points_per_batch=32):
+        async def raising_segment(
+            image, filename, layers=0, points_per_side=10, points_per_batch=32
+        ):
             raise RuntimeError("Unexpected")
 
         fake_coral.segment_image = raising_segment

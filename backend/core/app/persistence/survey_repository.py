@@ -17,12 +17,9 @@ class SurveyRepository:
             session.commit()
             session.refresh(survey)
             return survey
-    
+
     def find_all(self) -> list[Survey]:
-        statement = (
-            select(Survey)
-            .order_by(Survey.timestamp.desc())
-        )
+        statement = select(Survey).order_by(Survey.timestamp.desc())
         with Session(self._db.get_engine()) as session:
             return list(session.exec(statement).all())
 

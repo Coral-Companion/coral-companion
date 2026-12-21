@@ -15,7 +15,7 @@ class BoundingBox:
     y: int
     width: int
     height: int
-    
+
     @property
     def x2(self) -> int:
         return self.x + self.width
@@ -31,6 +31,7 @@ class BoundingBox:
             self.y + self.height / 2,
         )
 
+
 @dataclass(slots=True)
 class Segment:
     id: int
@@ -38,16 +39,18 @@ class Segment:
     bbox: BoundingBox
     predictedIoU: float
     stabilityScore: float
-    
-    def score(self) -> float :
+
+    def score(self) -> float:
         area = self.bbox.width * self.bbox.height
         return area * self.predictedIoU
-    
+
+
 @dataclass(slots=True)
 class ObservationCandidate:
     observation: Observation
     distance: float
     similarity: float
+
 
 @dataclass(slots=True)
 class Metric:

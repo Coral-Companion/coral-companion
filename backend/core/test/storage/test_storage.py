@@ -15,7 +15,10 @@ class TestGetUrlFromKey:
         """Normal key -> base URL + key."""
         monkeypatch.setenv("R2_PUBLIC_BASE_URL", "https://media.coralcompanion.earth")
         url = get_url_from_key("sites/some-site/Acropora/original/abc123")
-        assert url == "https://media.coralcompanion.earth/sites/some-site/Acropora/original/abc123"
+        assert (
+            url
+            == "https://media.coralcompanion.earth/sites/some-site/Acropora/original/abc123"
+        )
 
     def test_edge_key_with_spaces_is_encoded(self, monkeypatch):
         """Edge: key with spaces -> percent-encoded."""
@@ -29,7 +32,10 @@ class TestGetUrlFromKey:
         """Edge: key with special characters -> encoded but slashes preserved."""
         monkeypatch.setenv("R2_PUBLIC_BASE_URL", "https://media.coralcompanion.earth")
         url = get_url_from_key("sites/site-1/Acropora/original/abc_def.jpg")
-        assert url == "https://media.coralcompanion.earth/sites/site-1/Acropora/original/abc_def.jpg"
+        assert (
+            url
+            == "https://media.coralcompanion.earth/sites/site-1/Acropora/original/abc_def.jpg"
+        )
 
     def test_edge_empty_key(self, monkeypatch):
         """Edge: empty key -> base URL with trailing slash."""

@@ -11,14 +11,15 @@ from .models import CropResult
 
 CROPPING_PADDING_RATIO = float(os.environ.get("CROPPING_PADDING_RATIO", "0.15"))
 
-class BoundingBoxCropper:
 
-   
-    def crop(self, image: np.ndarray, segments: list[Segment], padding_ratio: float = 0.15) -> CropResult:
+class BoundingBoxCropper:
+    def crop(
+        self, image: np.ndarray, segments: list[Segment], padding_ratio: float = 0.15
+    ) -> CropResult:
         """
         Creates a padded square crop around one or multiple selected segments.
         """
-        
+
         if image is None or image.size == 0:
             raise ValueError("Image is empty.")
 
@@ -28,19 +29,19 @@ class BoundingBoxCropper:
         content_box = self._compute_content_box(segments)
         padding = int(max(content_box.width, content_box.height) * padding_ratio)
         padded_box = self._expand_with_padding(content_box, padding)
-        
+
         square_box = self._make_square(padded_box)
 
         # required so that a square can be made out of a very large rectangular box
         padded_image, adjusted_box = self._pad_image_for_crop(image, square_box)
-                
+
         if not self._contains(square_box, content_box):
             raise ValueError(
                 f"Final crop box {square_box} does not contain "
                 f"content box {content_box} "
                 f"for image with {len(segments)} segments"
             )
-        
+
         crop = self._crop_image(padded_image, adjusted_box)
 
         return CropResult(
@@ -60,7 +61,6 @@ class BoundingBoxCropper:
         max_y = first.y + first.height
 
         for segment in segments[1:]:
-
             if segment.bbox is None:
                 raise ValueError("Segment has no bounding box.")
 
@@ -104,7 +104,7 @@ class BoundingBoxCropper:
             width=side,
             height=side,
         )
-        
+
     def _pad_image_for_crop(
         self,
         image: np.ndarray,
@@ -155,8 +155,9 @@ class BoundingBoxCropper:
         return padded_image, adjusted_box
 
     def _clip_to_image(
-        self, box: BoundingBox, image_shape: tuple[int, ...]) -> BoundingBox:
-        
+        self, box: BoundingBox, image_shape: tuple[int, ...]
+    ) -> BoundingBox:
+
         image_height, image_width = image_shape[:2]
         x = box.x
         y = box.y
@@ -204,4 +205,4 @@ class BoundingBoxCropper:
         )
 
     def _crop_image(self, image: np.ndarray, box: BoundingBox) -> np.ndarray:
-        return image[box.y:box.y2, box.x:box.x2].copy()
+        return image[box.y : box.y2, box.x : box.x2].copy()

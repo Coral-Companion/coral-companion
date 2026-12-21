@@ -18,13 +18,14 @@ MODAL_KEY = os.getenv("MODAL_KEY", "")
 MODAL_SECRET = os.getenv("MODAL_SECRET", "")
 PRODUCE_FIXTURES = env_bool("PRODUCE_FIXTURES")
 
+
 class CoralScopProvider(SegmentationProvider):
     """Calls segmentation service."""
-    
+
     def __init__(self, base_url: str = SEGMENTATION_WORKER_URL):
         self.base_url = base_url.rstrip("/")
         self.logger = logging.getLogger("uvicorn.error")
-    
+
     async def segment(
         self,
         image: bytes,
@@ -67,33 +68,38 @@ class CoralScopProvider(SegmentationProvider):
                 raise
 
             except httpx.ConnectError as e:
-                self.logger.error(f"Could not connect to segmentation worker at {self.base_url}")
+                self.logger.error(
+                    f"Could not connect to segmentation worker at {self.base_url}"
+                )
                 raise HTTPException(
                     status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                     detail="Segmentation worker service is currently unreachable.",
                 ) from e
 
             except httpx.HTTPStatusError as e:
-                self.logger.error(f"Segmentation worker returned error: {e.response.text}")
+                self.logger.error(
+                    f"Segmentation worker returned error: {e.response.text}"
+                )
                 raise HTTPException(
                     status_code=e.response.status_code,
                     detail=f"Segmentation worker failed: {e.response.text}",
                 ) from e
-                
+
             except httpx.RequestError as e:
                 self.logger.error(f"Request error calling ML worker: {e}")
                 raise HTTPException(
                     status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                     detail="Error communicating with segmentation service.",
                 ) from e
-        
+
         if PRODUCE_FIXTURES:
             try:
                 image_array = decode_image_bytes(image)
-                export_segmentation_fixture(image_array, image_filename, result.segments)
+                export_segmentation_fixture(
+                    image_array, image_filename, result.segments
+                )
             except Exception as e:
                 self.logger.exception(f"Segmentation failed writing fixture. {str(e)}")
                 # no need to raise, this is not critical
-        
-        return result
 
+        return result

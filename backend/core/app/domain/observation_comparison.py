@@ -5,7 +5,6 @@ from app.domain.models import Metric
 
 
 class ObservationComparison(SQLModel):
-    
     baseline: ObservationSummary | None
     observation: ObservationSummary
     metrics: list[Metric]

@@ -29,30 +29,27 @@ class Observation(SQLModel, table=True):
         foreign_key="surveys.id",
         nullable=False,
     )
-    
+
     survey: Survey = Relationship(
         sa_relationship_kwargs={
             "lazy": "joined",
-    })
-    
+        }
+    )
+
     coral_name: str
     dive_site: str
-    
+
     original_image_key: str
     cropped_image_key: str
-    
+
     # TODO: check and remove the following 3. it is unused
     image_filename: str
     image_width: int
     image_height: int
-    
-    
+
     created_at: datetime = Field(
         default_factory=datetime.now,
         nullable=False,
     )
-    
-    segments: dict | list | None = Field(
-        default=None,
-        sa_column=Column(JSONB)
-    )
+
+    segments: dict | list | None = Field(default=None, sa_column=Column(JSONB))

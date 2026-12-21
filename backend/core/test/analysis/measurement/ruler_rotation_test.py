@@ -11,10 +11,12 @@ FIXTURES_DIR = Path("dev_fixtures")
 ruler_rotation = RulerRotation()
 save_pickles = True
 
+
 def test_measure_algalpavona():
     coral_name = "unknown_algalpavona"
     specific = "20260811_1636"
     rotate_for(coral_name, specific)
+
 
 def test_measure_bigpocillopora():
     coral_name = "unknown_bigpocillopora"
@@ -116,12 +118,13 @@ def rotate_for(coral_name: str, instance: str):
     image = load_image(coral_name, f"{instance}.jpg")
     geometry = fixtures.load_pickle(coral_name, f"ruler_geometry_{instance}")
     debug_name = f"{coral_name}_{instance}"
-    
+
     results = ruler_rotation.rotate_ruler(image, geometry.mask, geometry, debug_name)
-    
+
     debug_outputs(results)
     if save_pickles:
         fixtures.save_pickle(coral_name, f"ruler_rotation_{instance}", results)
+
 
 def load_image(coral_name: str, image_name: str | None = None):
     base_dir = Path(__file__).parents[3]
@@ -131,6 +134,7 @@ def load_image(coral_name: str, image_name: str | None = None):
         path = base_dir / FIXTURES_DIR / coral_name / image_name
     image = cv2.imread(str(path))
     return image
+
 
 def debug_outputs(results: RotatedRuler):
     print("tbd")

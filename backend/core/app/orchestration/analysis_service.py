@@ -27,26 +27,26 @@ class AnalysisService:
         performs visual analysis and returns base64 encoded images
         """
         summary = self.observation_repository.find_by_id(id)
-        
+
         images = {}
         if summary:
             cropped_image_url = get_url_from_key(summary.cropped_image_key)
             image = load_image(cropped_image_url)
-            
+
             sobel_figure: Figure = sobel(image)
             sobel_base64 = self._convert_figure_base64(sobel_figure)
             images["sobel"] = f"data:image/png;base64,{sobel_base64}"
-            
+
             laplacian_figure: Figure = laplacian(image)
             laplacian_base64 = self._convert_figure_base64(laplacian_figure)
             images["laplacian"] = f"data:image/png;base64,{laplacian_base64}"
-            
+
         return images
 
     def _convert_figure_base64(self, figure):
         """
         Converts the argument into base64.
-        <br /><b>Warning sideeffect</b>: closes the figure using plt.close(figure) 
+        <br /><b>Warning sideeffect</b>: closes the figure using plt.close(figure)
         since this function assumes the figure was created using plt.
         """
         buf = io.BytesIO()

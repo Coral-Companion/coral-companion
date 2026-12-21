@@ -25,10 +25,10 @@ class CoralService:
     """
     Business logic for coral segmentation and identification.
     """
-    
-    EMBEDDING_VECTOR_DISTANCE_THRESHOLD = float(os.environ.get("EMBEDDING_VECTOR_DISTANCE_THRESHOLD", "0.2"))
 
-    
+    EMBEDDING_VECTOR_DISTANCE_THRESHOLD = float(
+        os.environ.get("EMBEDDING_VECTOR_DISTANCE_THRESHOLD", "0.2")
+    )
 
     def __init__(
         self,
@@ -70,7 +70,9 @@ class CoralService:
 
         return result
 
-    def find_similar_observations(self, image: np.ndarray, segments: list[Segment]) -> list[ObservationCandidate]:
+    def find_similar_observations(
+        self, image: np.ndarray, segments: list[Segment]
+    ) -> list[ObservationCandidate]:
         """
         Finds similar observations by first calculating the embedding and then comparing it against
         what is stored in the db.
@@ -78,17 +80,23 @@ class CoralService:
 
         identify_result = self.identify(image, segments)
 
-        candidates = self._observation_repository.find_similar(identify_result.embedding)
+        candidates = self._observation_repository.find_similar(
+            identify_result.embedding
+        )
 
         return self.apply_embedding_distance_filter(candidates)
 
     def apply_embedding_distance_filter(self, candidates):
         """
-        Filter the given candidates according to configured threshold. 
+        Filter the given candidates according to configured threshold.
         Can be controlled by environment variable EMBEDDING_VECTOR_DISTANCE_THRESHOLD with values [0..1]
         """
-        
-        return [candidate for candidate in candidates if candidate.distance < self.EMBEDDING_VECTOR_DISTANCE_THRESHOLD]
+
+        return [
+            candidate
+            for candidate in candidates
+            if candidate.distance < self.EMBEDDING_VECTOR_DISTANCE_THRESHOLD
+        ]
 
     def identify(self, image: np.ndarray, segments: list[Segment]) -> IdentifyResult:
         """
@@ -99,8 +107,12 @@ class CoralService:
             raise ValueError("No segments selected.")
 
         mask_result = self._vision_service.mask(image=image, segments=segments)
-        crop_result = self._cropper.crop(image=mask_result.masked_image, segments=segments)
-        original_embedding = self._embedding_service.generate_vector_embedding(crop_result.crop)
+        crop_result = self._cropper.crop(
+            image=mask_result.masked_image, segments=segments
+        )
+        original_embedding = self._embedding_service.generate_vector_embedding(
+            crop_result.crop
+        )
 
         return IdentifyResult(
             crop=crop_result.crop,
@@ -108,21 +120,19 @@ class CoralService:
             embedding=original_embedding,
             selected_segments=segments,
         )
-        
-    def prepare_segments_for_db(self, segments: list[Segment]) -> JSONB:
-        return [
-            asdict(segment)
-            for segment in segments
-        ]
 
-    def confirm_observation(self, 
-            image: np.ndarray,
-            segments: list[Segment],
-            dive_site: str,
-            coral_name: str,
-            survey_id: str
-        ) -> ConfirmResult:
-        
+    def prepare_segments_for_db(self, segments: list[Segment]) -> JSONB:
+        return [asdict(segment) for segment in segments]
+
+    def confirm_observation(
+        self,
+        image: np.ndarray,
+        segments: list[Segment],
+        dive_site: str,
+        coral_name: str,
+        survey_id: str,
+    ) -> ConfirmResult:
+
         identifyResult = self.identify(image, segments)
 
         observation = Observation()
@@ -132,24 +142,25 @@ class CoralService:
 
         path_to_coral_in_bucket = f"sites/{dive_site}/{coral_name}"
         creation_timestamp = observation.created_at
-        original_image_key = upload_image_to_bucket(image, f"{path_to_coral_in_bucket}/original/{creation_timestamp}")
+        original_image_key = upload_image_to_bucket(
+            image, f"{path_to_coral_in_bucket}/original/{creation_timestamp}"
+        )
         observation.image_filename = str(creation_timestamp)
         height, width = image.shape[:2]
         observation.image_height = height
         observation.image_width = width
         observation.original_image_key = original_image_key
-        
+
         observation.cropped_image_key = upload_image_to_bucket(
-            identifyResult.crop, f"{path_to_coral_in_bucket}/cropped/{creation_timestamp}"
+            identifyResult.crop,
+            f"{path_to_coral_in_bucket}/cropped/{creation_timestamp}",
         )
 
         observation.survey_id = uuid.UUID(survey_id)
 
         observation.segments = self.prepare_segments_for_db(segments)
-        
+
         self._observation_repository.save(observation)
 
         result = ConfirmResult(observation)
         return result
-
-    

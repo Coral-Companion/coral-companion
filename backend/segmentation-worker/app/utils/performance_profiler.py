@@ -10,6 +10,7 @@ logger = logging.getLogger(__name__)
 
 process = psutil.Process(os.getpid())
 
+
 def memory_mb():
     return process.memory_info().rss / 1024 / 1024
 
@@ -40,11 +41,17 @@ def performance_stage(name: str):
             memory_after,
             memory_after - memory_before,
         )
-   
+
+
 def log_memory(label: str):
     current_memory_mb = memory_mb()
-    
+
     # Linux reports ru_maxrss in KiB
     peak_memory_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
 
-    logger.info("[MEMORY] %s current_rss=%.0f MiB | peak_rss=%.0f MiB", label, current_memory_mb, peak_memory_mb)
+    logger.info(
+        "[MEMORY] %s current_rss=%.0f MiB | peak_rss=%.0f MiB",
+        label,
+        current_memory_mb,
+        peak_memory_mb,
+    )

@@ -30,11 +30,10 @@ image = (
     )
     .add_local_file(
         str(CHECKPOINT),
-        remote_path=(
-            "/root/third_party/coralscop/checkpoints/vit_b_coralscop.pth"
-        ),
+        remote_path=("/root/third_party/coralscop/checkpoints/vit_b_coralscop.pth"),
     )
 )
+
 
 @app.function(
     image=image,
@@ -43,11 +42,11 @@ image = (
     timeout=600,
     startup_timeout=900,
     scaledown_window=60,
-    
 )
 @modal.asgi_app(requires_proxy_auth=True)
 def serve():
     from app.api.main import app as fastapi_app
+
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s",

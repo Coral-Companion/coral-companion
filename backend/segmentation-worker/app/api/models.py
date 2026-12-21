@@ -6,12 +6,14 @@ class Point:
     x: int
     y: int
 
+
 @dataclass(slots=True)
 class BoundingBox:
     x: int
     y: int
     width: int
     height: int
+
 
 @dataclass(slots=True)
 class Segment:
@@ -20,6 +22,7 @@ class Segment:
     bbox: BoundingBox
     predictedIoU: float
     stabilityScore: float
+
 
 @dataclass(slots=True)
 class SegmentationResult:

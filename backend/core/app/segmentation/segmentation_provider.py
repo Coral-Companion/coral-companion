@@ -14,5 +14,4 @@ class SegmentationProvider(ABC):
         layers: int = 0,
         points_per_side: int = 10,
         points_per_batch: int = 32,
-    ) -> SegmentationResult:
-        ...
+    ) -> SegmentationResult: ...

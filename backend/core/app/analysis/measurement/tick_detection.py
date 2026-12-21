@@ -13,7 +13,7 @@ class TickDetection:
     Summary
         Detects the ticks on the given ruler. Does not qualify
         units, just identifies signals (in 1D) representing the strength of
-        tick-like structures along the horizontal ruler axis. 
+        tick-like structures along the horizontal ruler axis.
         Technically, the following question is asked: How much brightness change exists at each x-position along the ruler?
         And it is answered as follows:
         1. Calculate sobel of every x-column on an image containing the masked ruler
@@ -23,15 +23,16 @@ class TickDetection:
     Args:
         sobel_kernel_size (int, optional): Small numbers are more sensitive to small artifacts.
             Larger numbers allow for more smoothing (e.g in case of lot of noise). Must be odd. Defaults to 3.
-        threshold_percentile (float, optional): Threshold of when to count a signal to be strong 
+        threshold_percentile (float, optional): Threshold of when to count a signal to be strong
             enough to become a tick candidate. Range: (0, 100). Defaults to 85.0
         maximum_tick_width (int, optional): Threshold of how wide a tick can be in pixels. Defaults to 20
         signal_aggregation: The function to be used to aggregate vertical signals (must take one argument np.ndarray). E.g. to use percentile:
             functools.partial(np.percentile, q=75). Defaults to np.median
         name_for_debug (str | None, optional): _description_. Defaults to None.
     """
-    
-    def __init__(self,
+
+    def __init__(
+        self,
         sobel_kernel_size: int = 3,
         threshold_percentile: float = 85.0,
         maximum_tick_width: int = 20,
@@ -41,8 +42,7 @@ class TickDetection:
         self.threshold_percentile = threshold_percentile
         self.maximum_tick_width = maximum_tick_width
         self.signal_aggregation = signal_aggregation
-    
-    
+
     def detect_ticks(
         self,
         rotated_ruler: RotatedRuler,
@@ -58,9 +58,7 @@ class TickDetection:
         mask = rotated_ruler.mask
 
         if mask.shape != image.shape[:2]:
-            raise ValueError(
-                "Rotated ruler mask does not match image dimensions."
-            )
+            raise ValueError("Rotated ruler mask does not match image dimensions.")
 
         # ---------------------------------------------------------
         # 1. Convert image to grayscale
@@ -96,8 +94,8 @@ class TickDetection:
         top_gray = ruler_gray[:third]
         top_mask = ruler_mask[:third]
 
-        bottom_gray = ruler_gray[third*2:]
-        bottom_mask = ruler_mask[third*2:]
+        bottom_gray = ruler_gray[third * 2 :]
+        bottom_mask = ruler_mask[third * 2 :]
 
         # ---------------------------------------------------------
         # 4. Calculate vertical edge response
@@ -201,13 +199,9 @@ class TickDetection:
         #   2. regularity of the spacing between those peaks
         #
 
-        top_threshold = self._calculate_tick_threshold(
-            top_signal
-        )
+        top_threshold = self._calculate_tick_threshold(top_signal)
 
-        bottom_threshold = self._calculate_tick_threshold(
-            bottom_signal
-        )
+        bottom_threshold = self._calculate_tick_threshold(bottom_signal)
 
         top_peaks = self._find_tick_candidates(
             top_signal,
@@ -219,13 +213,9 @@ class TickDetection:
             bottom_threshold,
         )
 
-        top_score = self._score_tick_signal(
-            top_peaks
-        )
+        top_score = self._score_tick_signal(top_peaks)
 
-        bottom_score = self._score_tick_signal(
-            bottom_peaks
-        )
+        bottom_score = self._score_tick_signal(bottom_peaks)
 
         if top_score.score > bottom_score.score:
             selected_signal = top_signal
@@ -276,8 +266,7 @@ class TickDetection:
             )
 
         return signals
-    
-    
+
     def _collapse_vertical_gradient(
         self,
         gradient: np.ndarray,
@@ -296,8 +285,7 @@ class TickDetection:
                 signal[x] = self.signal_aggregation(values)
 
         return signal
-    
-    
+
     def _normalize_tick_signal(
         self,
         signal: np.ndarray,
@@ -327,7 +315,7 @@ class TickDetection:
             0.0,
             1.0,
         )
-        
+
     def _calculate_tick_threshold(
         self,
         signal: np.ndarray,
@@ -348,7 +336,7 @@ class TickDetection:
                 self.threshold_percentile,
             )
         )
-        
+
     def _find_tick_candidates(
         self,
         signal: np.ndarray,
@@ -380,23 +368,13 @@ class TickDetection:
             )
 
         # boolean[] -> int[], more precisely array of 1/0
-        transitions = np.diff(
-            above_threshold.astype(np.int8)
-        )
+        transitions = np.diff(above_threshold.astype(np.int8))
 
         # finds the starting border where the signal is above threshold
-        starts = (
-            np.flatnonzero(
-                transitions == 1
-            ) + 1
-        )
+        starts = np.flatnonzero(transitions == 1) + 1
 
         # finds the ending border where the signal is again below threshold
-        ends = (
-            np.flatnonzero(
-                transitions == -1
-            ) + 1
-        )
+        ends = np.flatnonzero(transitions == -1) + 1
 
         if above_threshold[0]:
             starts = np.insert(
@@ -417,21 +395,15 @@ class TickDetection:
         for start, end in zip(starts, ends, strict=True):
             if end <= start:
                 continue
-            
+
             if end - start > self.maximum_tick_width:
                 continue
 
-            peak_offset = int(
-                np.argmax(
-                    signal[start:end]
-                )
-            )
+            peak_offset = int(np.argmax(signal[start:end]))
 
             peak_position = start + peak_offset
 
-            peaks.append(
-                peak_position
-            )
+            peaks.append(peak_position)
 
         return np.asarray(
             peaks,
@@ -469,25 +441,19 @@ class TickDetection:
         if spacings.size == 0:
             return TickSignalScore(0.0, 0, 0.0)
 
-        mean_spacing = float(
-            np.mean(spacings)
-        )
+        mean_spacing = float(np.mean(spacings))
 
         if mean_spacing <= 0:
             return TickSignalScore(0.0, 0, 0.0)
 
-        std_spacing = float(
-            np.std(spacings)
-        )
+        std_spacing = float(np.std(spacings))
 
         # Coefficient of variation:
         #
         #     CV = standard deviation / mean
         #
         # This makes regularity independent of the absolute pixel scale.
-        coefficient_of_variation = (
-            std_spacing / mean_spacing
-        )
+        coefficient_of_variation = std_spacing / mean_spacing
 
         # Convert regularity into a score in [0, 1].
         #
@@ -497,9 +463,7 @@ class TickDetection:
         # The exact transformation isn't critical yet. We mainly want
         # a smooth score rather than a hard cutoff.
 
-        regularity_score = 1.0 / (
-            1.0 + coefficient_of_variation
-        )
+        regularity_score = 1.0 / (1.0 + coefficient_of_variation)
 
         # Peak count should matter, but we don't want a signal with a
         # huge number of noisy peaks to automatically win.
@@ -510,16 +474,14 @@ class TickDetection:
         # 10 -> better
         # 50 -> not 5x better
         #
-        peak_count_score = np.log1p(
-            peak_count
-        )
-        
-        score=float(peak_count_score * regularity_score)
-        
+        peak_count_score = np.log1p(peak_count)
+
+        score = float(peak_count_score * regularity_score)
+
         return TickSignalScore(
             score=score,
             peak_count=peak_count,
-            coefficient_of_variation=coefficient_of_variation
+            coefficient_of_variation=coefficient_of_variation,
         )
 
     def _save_debug_image(
@@ -553,27 +515,19 @@ class TickDetection:
         threshold = signals.threshold
 
         if image is None or image.size == 0:
-            raise ValueError(
-                "Cannot create tick debug image from empty ruler image."
-            )
+            raise ValueError("Cannot create tick debug image from empty ruler image.")
 
         if mask is None or mask.size == 0:
-            raise ValueError(
-                "Cannot create tick debug image from empty ruler mask."
-            )
+            raise ValueError("Cannot create tick debug image from empty ruler mask.")
 
         if signal.size == 0:
-            raise ValueError(
-                "Cannot create tick debug image from empty tick signal."
-            )
+            raise ValueError("Cannot create tick debug image from empty tick signal.")
 
         # ---------------------------------------------------------
         # Prepare output directory
         # ---------------------------------------------------------
 
-        debug_dir = Path(
-            "test/analysis/measurement/debug"
-        )
+        debug_dir = Path("test/analysis/measurement/debug")
 
         debug_dir.mkdir(
             parents=True,
@@ -603,16 +557,13 @@ class TickDetection:
         overlay = rgb.copy()
 
         # Brighten pixels belonging to the detected ruler slightly.
-        overlay[mask_binary] = (
-            0.7 * overlay[mask_binary]
-            + 0.3 * 255
-        ).astype(np.uint8)
+        overlay[mask_binary] = (0.7 * overlay[mask_binary] + 0.3 * 255).astype(np.uint8)
 
         # ---------------------------------------------------------
         # Create figure
         # ---------------------------------------------------------
 
-        plt.style.use('dark_background')
+        plt.style.use("dark_background")
 
         fig, axes = plt.subplots(
             3,
@@ -631,9 +582,7 @@ class TickDetection:
 
         ax_image.imshow(overlay)
 
-        ax_image.set_title(
-            f"Rotated ruler / selected region: {selected_region}"
-        )
+        ax_image.set_title(f"Rotated ruler / selected region: {selected_region}")
 
         ax_image.set_xlim(
             0,
@@ -662,13 +611,9 @@ class TickDetection:
             linewidth=1.0,
         )
 
-        ax_halves.set_title(
-            "Normalized tick signals"
-        )
+        ax_halves.set_title("Normalized tick signals")
 
-        ax_halves.set_ylabel(
-            "Signal strength"
-        )
+        ax_halves.set_ylabel("Signal strength")
 
         ax_halves.set_ylim(
             0.0,
@@ -748,17 +693,11 @@ class TickDetection:
         # threshold. These are deliberately called "candidate
         # regions", not ticks. Positioning will refine them later.
 
-        transitions = np.diff(
-            above_threshold.astype(np.int8)
-        )
+        transitions = np.diff(above_threshold.astype(np.int8))
 
-        starts = np.flatnonzero(
-            transitions == 1
-        ) + 1
+        starts = np.flatnonzero(transitions == 1) + 1
 
-        ends = np.flatnonzero(
-            transitions == -1
-        ) + 1
+        ends = np.flatnonzero(transitions == -1) + 1
 
         if above_threshold[0]:
             starts = np.insert(
@@ -781,16 +720,12 @@ class TickDetection:
 
             region = signal[start:end]
 
-            peak_offset = int(
-                np.argmax(region)
-            )
+            peak_offset = int(np.argmax(region))
 
             peak_x = start + peak_offset
             peak_y = signal[peak_x]
 
-            candidate_centers.append(
-                (peak_x, peak_y)
-            )
+            candidate_centers.append((peak_x, peak_y))
 
         # Mark candidate peaks.
         #
@@ -798,13 +733,9 @@ class TickDetection:
         # strongest locations inside above-threshold regions.
 
         if candidate_centers:
-            candidate_x = np.array(
-                [point[0] for point in candidate_centers]
-            )
+            candidate_x = np.array([point[0] for point in candidate_centers])
 
-            candidate_y = np.array(
-                [point[1] for point in candidate_centers]
-            )
+            candidate_y = np.array([point[1] for point in candidate_centers])
 
             ax_signal.scatter(
                 candidate_x,
@@ -828,13 +759,9 @@ class TickDetection:
             f"Selected {selected_region} third / candidate tick positions"
         )
 
-        ax_signal.set_xlabel(
-            "Horizontal position [px]"
-        )
+        ax_signal.set_xlabel("Horizontal position [px]")
 
-        ax_signal.set_ylabel(
-            "Signal strength"
-        )
+        ax_signal.set_ylabel("Signal strength")
 
         ax_signal.set_ylim(
             0.0,

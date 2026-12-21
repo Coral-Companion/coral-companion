@@ -7,7 +7,6 @@ from .models import RotatedRuler, TickPositions, TickSignals
 
 
 class TickPositioning:
-
     def find_tick_positions(
         self,
         detection: TickSignals,
@@ -28,19 +27,13 @@ class TickPositioning:
         signal = np.asarray(detection.signal, dtype=np.float32)
 
         if signal.ndim != 1:
-            raise ValueError(
-                "Tick signal must be a one-dimensional array."
-            )
+            raise ValueError("Tick signal must be a one-dimensional array.")
 
         if signal.size == 0:
-            raise ValueError(
-                "Tick signal must not be empty."
-            )
+            raise ValueError("Tick signal must not be empty.")
 
         if not np.isfinite(signal).all():
-            raise ValueError(
-                "Tick signal contains non-finite values."
-            )
+            raise ValueError("Tick signal contains non-finite values.")
 
         threshold = float(detection.threshold)
 
@@ -48,11 +41,9 @@ class TickPositioning:
         # 1. Find local peaks above the detection threshold
         # ------------------------------------------------------------
 
-        candidate_positions, candidate_strengths = (
-            self._find_candidate_peaks(
-                signal=signal,
-                threshold=threshold,
-            )
+        candidate_positions, candidate_strengths = self._find_candidate_peaks(
+            signal=signal,
+            threshold=threshold,
         )
 
         if candidate_positions.size == 0:
@@ -71,9 +62,7 @@ class TickPositioning:
         # 2. Estimate the dominant tick spacing
         # ------------------------------------------------------------
 
-        spacing = self._estimate_tick_spacing(
-            candidate_positions
-        )
+        spacing = self._estimate_tick_spacing(candidate_positions)
 
         if spacing <= 0:
             return TickPositions(
@@ -90,14 +79,16 @@ class TickPositioning:
             strengths=candidate_strengths,
             expected_spacing=spacing,
         )
-        
+
         positions = TickPositions(
             positions=positions.astype(np.float32),
             strengths=strengths.astype(np.float32),
         )
-        
+
         if name_for_debug and rotated_ruler_for_debug:
-            self.save_tick_positioning_debug_image(rotated_ruler_for_debug, detection, positions, name_for_debug)
+            self.save_tick_positioning_debug_image(
+                rotated_ruler_for_debug, detection, positions, name_for_debug
+            )
 
         return positions
 
@@ -188,10 +179,7 @@ class TickPositioning:
         lower = median_distance * 0.5
         upper = median_distance * 1.5
 
-        plausible = distances[
-            (distances >= lower)
-            & (distances <= upper)
-        ]
+        plausible = distances[(distances >= lower) & (distances <= upper)]
 
         if plausible.size == 0:
             return median_distance
@@ -252,38 +240,26 @@ class TickPositioning:
                 cluster_positions.append(position)
                 cluster_strengths.append(strength)
             else:
-                strongest_index = int(
-                    np.argmax(cluster_strengths)
-                )
+                strongest_index = int(np.argmax(cluster_strengths))
 
-                kept_positions.append(
-                    cluster_positions[strongest_index]
-                )
-                kept_strengths.append(
-                    cluster_strengths[strongest_index]
-                )
+                kept_positions.append(cluster_positions[strongest_index])
+                kept_strengths.append(cluster_strengths[strongest_index])
 
                 cluster_positions = [position]
                 cluster_strengths = [strength]
 
         # Flush final cluster.
         if cluster_positions:
-            strongest_index = int(
-                np.argmax(cluster_strengths)
-            )
+            strongest_index = int(np.argmax(cluster_strengths))
 
-            kept_positions.append(
-                cluster_positions[strongest_index]
-            )
-            kept_strengths.append(
-                cluster_strengths[strongest_index]
-            )
+            kept_positions.append(cluster_positions[strongest_index])
+            kept_strengths.append(cluster_strengths[strongest_index])
 
         return (
             np.asarray(kept_positions, dtype=np.int32),
             np.asarray(kept_strengths, dtype=np.float32),
         )
-        
+
     def save_tick_positioning_debug_image(
         self,
         rotated_ruler: RotatedRuler,
@@ -304,19 +280,14 @@ class TickPositioning:
         so that positioning decisions can be visually inspected.
         """
 
-        debug_dir = Path(
-            "test/analysis/measurement/debug"
-        )
+        debug_dir = Path("test/analysis/measurement/debug")
 
         debug_dir.mkdir(
             parents=True,
             exist_ok=True,
         )
 
-        output_path = (
-            debug_dir
-            / f"{name}_stage_4_tick_positioning.png"
-        )
+        output_path = debug_dir / f"{name}_stage_4_tick_positioning.png"
 
         image = rotated_ruler.image
 
@@ -364,9 +335,7 @@ class TickPositioning:
 
         image_ax.imshow(display_image)
 
-        image_ax.set_title(
-            "Tick positioning"
-        )
+        image_ax.set_title("Tick positioning")
 
         image_ax.set_xlim(
             0,
@@ -405,9 +374,7 @@ class TickPositioning:
         # Avoid duplicate legend entries from every line.
         handles, labels = image_ax.get_legend_handles_labels()
 
-        unique = dict(
-            zip(labels, handles, strict=True)
-        )
+        unique = dict(zip(labels, handles, strict=True))
 
         image_ax.legend(
             unique.values(),
@@ -415,21 +382,15 @@ class TickPositioning:
             loc="upper right",
         )
 
-        image_ax.set_xlabel(
-            "x position [px]"
-        )
+        image_ax.set_xlabel("x position [px]")
 
-        image_ax.set_ylabel(
-            "y position [px]"
-        )
+        image_ax.set_ylabel("y position [px]")
 
         # ============================================================
         # BOTTOM: signal
         # ============================================================
 
-        x = np.arange(
-            signal.size
-        )
+        x = np.arange(signal.size)
 
         signal_ax.plot(
             x,
@@ -450,10 +411,7 @@ class TickPositioning:
             # Positions are currently integer-like, but keeping this robust
             # also makes the visualization work if we later infer subpixel
             # positions.
-            valid = (
-                (final_positions >= 0)
-                & (final_positions < signal.size)
-            )
+            valid = (final_positions >= 0) & (final_positions < signal.size)
 
             final_x = final_positions[valid]
 
@@ -473,17 +431,11 @@ class TickPositioning:
                 zorder=4,
             )
 
-        signal_ax.set_title(
-            "Tick signal"
-        )
+        signal_ax.set_title("Tick signal")
 
-        signal_ax.set_xlabel(
-            "x position [px]"
-        )
+        signal_ax.set_xlabel("x position [px]")
 
-        signal_ax.set_ylabel(
-            "signal strength"
-        )
+        signal_ax.set_ylabel("signal strength")
 
         signal_ax.set_xlim(
             0,
