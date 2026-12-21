@@ -3,7 +3,9 @@ revision = 5
 requires-python = "==3.12.*"
 resolution-markers = [
     "platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'",
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')",
+    "platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'",
+    "platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'",
+    "platform_machine != 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'",
     "sys_platform == 'darwin' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'",
     "sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'",
     "platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda'",
@@ -29,9 +31,9 @@ dependencies = [
     { name = "psutil" },
     { name = "pyyaml" },
     { name = "safetensors" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/62/dd/14c28a3918ae4d3e40d87e2edcb8737731e52c57f28f0980bb780f50dad6/accelerate-1.16.0.tar.gz", hash = "sha256:43c446b9affb145220946a63fe32e14e968fcfca645d25b5f1f3fdbc375657ae", size = 424969, upload-time = "2026-11-16T21:00:38.494Z" }
 wheels = [
@@ -196,28 +198,28 @@ dependencies = [
     { name = "scikit-image" },
     { name = "segment-anything" },
     { name = "timm" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torchvision", version = "0.29.2+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "torchvision", version = "0.29.2+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "transformers" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
 [package.optional-dependencies]
 cpu = [
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 cuda = [
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torchvision", version = "0.29.2+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "torchvision", version = "0.29.2+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 
 [package.dev-dependencies]
@@ -235,20 +237,20 @@ requires-dist = [
     { name = "opencv-python-headless", specifier = "==4.11.0.86" },
     { name = "pillow", specifier = "==10.4.0" },
     { name = "psutil" },
-    { name = "python-dotenv", specifier = "==1.0.1" },
+    { name = "python-dotenv", specifier = "==1.2.4" },
     { name = "python-multipart", specifier = ">=0.0.9" },
-    { name = "scikit-image", specifier = "==0.25.2" },
+    { name = "scikit-image", specifier = "==0.26.0" },
     { name = "segment-anything", specifier = ">=1.0" },
     { name = "timm", specifier = ">=0.9.2" },
     { name = "torch", specifier = ">=2.5.0" },
     { name = "torch", marker = "sys_platform == 'darwin' and extra == 'cpu'", specifier = ">=2.5.0" },
     { name = "torch", marker = "sys_platform != 'darwin' and extra == 'cpu'", specifier = ">=2.5.0", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "coral-companion-segmentation-worker", extra = "cpu" } },
-    { name = "torch", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'cuda'", specifier = ">=2.5.0", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "coral-companion-segmentation-worker", extra = "cuda" } },
+    { name = "torch", marker = "(sys_platform == 'linux' and extra == 'cuda') or (sys_platform == 'win32' and extra == 'cuda')", specifier = ">=2.5.0", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "coral-companion-segmentation-worker", extra = "cuda" } },
     { name = "torch", marker = "sys_platform != 'linux' and sys_platform != 'win32' and extra == 'cuda'", specifier = ">=2.5.0" },
     { name = "torchvision", specifier = ">=0.20.0" },
     { name = "torchvision", marker = "sys_platform == 'darwin' and extra == 'cpu'", specifier = ">=0.20.0" },
     { name = "torchvision", marker = "sys_platform != 'darwin' and extra == 'cpu'", specifier = ">=0.20.0", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "coral-companion-segmentation-worker", extra = "cpu" } },
-    { name = "torchvision", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'cuda'", specifier = ">=0.20.0", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "coral-companion-segmentation-worker", extra = "cuda" } },
+    { name = "torchvision", marker = "(sys_platform == 'linux' and extra == 'cuda') or (sys_platform == 'win32' and extra == 'cuda')", specifier = ">=0.20.0", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "coral-companion-segmentation-worker", extra = "cuda" } },
     { name = "torchvision", marker = "sys_platform != 'linux' and sys_platform != 'win32' and extra == 'cuda'", specifier = ">=0.20.0" },
     { name = "transformers", specifier = ">=4.40.0" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.28.0" },
@@ -267,7 +269,7 @@ name = "cuda-bindings"
 version = "13.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-pathfinder", marker = "sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda' or (sys_platform == 'linux' or sys_platform == 'win32') and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "cuda-pathfinder", marker = "(sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b9/a6/13d14600381bdbfe55dfc35564e4bf4a208f169ee9f6cbeb356564268aff/cuda_bindings-13.5.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:40eadfad6ae1554f8c1aa456620a85a49a275fc902f2c6dd93ee8c488b2c5e9f", size = 7354398, upload-time = "2026-11-05T12:06:03.542Z" },
@@ -294,45 +296,48 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 cufile = [
-    { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+]
+curand = [
+    { name = "nvidia-curand", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 cusolver = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cusolver", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 nvjitlink = [
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 
 [[package]]
 name = "fastapi"
-version = "0.165.0"
+version = "0.168.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-doc" },
@@ -343,9 +348,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "typing-inspection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/27/f9/e7820ef181026fea100bde02d811445bf8e883362d7092b6928767147056/fastapi-0.165.0.tar.gz", hash = "sha256:dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab", size = 557984, upload-time = "2026-11-18T19:15:37.076Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/10/90/26e35edac22d795c259f9c54dc97c28a08b53ec03c35225bfc5426974341/fastapi-0.168.3.tar.gz", hash = "sha256:cf94ae7ed632d1aefcd67c57367eef87550e553be913298775648f731fcc6c02", size = 569014, upload-time = "2026-12-17T21:44:07.009Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c4/c1/3b74c030262a1b38b1fee180f80b4007bbc11c9ac12028cb18c7bcecaec9/fastapi-0.165.0-py3-none-any.whl", hash = "sha256:896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b", size = 159475, upload-time = "2026-11-18T19:15:35.345Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/96/f77bb3a0a3fdaa6877bbe4cebf2b9792e495a267c3ded1483fe73f296b58/fastapi-0.168.3-py3-none-any.whl", hash = "sha256:8e53f25ff06f116f30b2478938bce798b8456b2c0ae0d3ef91939ae423226fcb", size = 165471, upload-time = "2026-12-17T21:44:05.508Z" },
 ]
 
 [[package]]
@@ -685,7 +690,7 @@ wheels = [
 
 [[package]]
 name = "modal"
-version = "1.7.0"
+version = "1.7.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -696,15 +701,13 @@ dependencies = [
     { name = "protobuf" },
     { name = "rich" },
     { name = "synchronicity" },
-    { name = "toml" },
     { name = "types-certifi" },
-    { name = "types-toml" },
     { name = "typing-extensions" },
     { name = "watchfiles" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fe/73/093f135f29c9e217c4abaefca8330d08302e4e26936d8e3f864f623b6ddb/modal-1.7.0.tar.gz", hash = "sha256:32f9ebb3b55ff10fca694dc10c5ebebbc83c2cac85248f6042f3987997762e66", size = 1044266, upload-time = "2026-12-01T04:40:38.092Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/61/5e/2bbf74d55f5c08e38209000b4104863dde3c179c640b4e2f907aa02a9b54/modal-1.7.1.tar.gz", hash = "sha256:2d696c92fba64c2fc4becc3bd22a7dcd984751723d1dc3574d81e1b46298856d", size = 1078270, upload-time = "2026-12-16T20:40:10.799Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/eb/1e/7f6b8a36058e57a1d831cf9557e55532509fe2187017c0cfae4ec913c4a1/modal-1.7.0-py3-none-any.whl", hash = "sha256:bdabc75f7946dbf0666f5f466cdda1c86878747856e4b807ac91abd44f1bd859", size = 1177777, upload-time = "2026-12-01T04:40:35.969Z" },
+    { url = "https://files.pythonhosted.org/packages/5a/fe/bcc411ecde2ce9bc21e313a30fbc6961ae74e5b72f098c9df771997933a1/modal-1.7.1-py3-none-any.whl", hash = "sha256:12e5827e87753722bae8bd8aa21f07ca1e39cadc07e06c37cf18baadf8ee2fc6", size = 1213221, upload-time = "2026-12-16T20:40:06.097Z" },
 ]
 
 [[package]]
@@ -774,13 +777,34 @@ wheels = [
 name = "nvidia-cublas"
 version = "13.4.1.3"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "platform_machine == 'AMD64' and sys_platform == 'win32'",
+]
 dependencies = [
-    { name = "nvidia-cuda-nvrtc", marker = "sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda' or (sys_platform == 'linux' or sys_platform == 'win32') and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d0/a0/5cd9d4b08a8320f7ca150ee0d66c97e98092922e338336cb4b62da7500c3/nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:4eb1472bf92b741e7cf24da7978dde251b58ddec2092d9f6a04f3623eb4e9a15", size = 513048232, upload-time = "2026-07-16T09:45:07.751Z" },
     { url = "https://files.pythonhosted.org/packages/e1/97/d483a41da34df5c88727c57319576967f6d7befba5028d70928d2999635e/nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:a5917cb642cfb07f4a0231ee16aec7e2e0357d8cb8b1b78a0c9c68dba3e6afc7", size = 404870805, upload-time = "2026-07-16T09:46:05.62Z" },
     { url = "https://files.pythonhosted.org/packages/bc/0f/8982a363ab246d22876f3eb8baccce81f0da6304d39f86d63b67389c5457/nvidia_cublas-13.4.1.3-py3-none-win_amd64.whl", hash = "sha256:7e7f780caf07bde7b36b0d25bdad29e8ccbacfc4b75066907bdb601af1e6d4aa", size = 388920654, upload-time = "2026-07-16T10:05:36.737Z" },
+]
+
+[[package]]
+name = "nvidia-cublas"
+version = "13.4.3.11"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'",
+    "platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'",
+    "platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda')",
+]
+dependencies = [
+    { name = "nvidia-cuda-nvrtc", marker = "(sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/87/a1/539b16c54e3f0d15e4739ac4e2855fe022b370d963dd1e3264992353e5d9/nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:6dcd22a3f6e7feaef1a22bfa98faa101c85673b4986926064f1c220437ea038e", size = 513053856, upload-time = "2026-10-28T16:04:38.534Z" },
+    { url = "https://files.pythonhosted.org/packages/42/4c/88be5ab23a60197dce6c4af7098be80fde0bbd146186d4908e50cc5823ab/nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:56682374ec2a1c386b20308a834ebb346c438db29db143e6e75b70b1b0009eea", size = 404880902, upload-time = "2026-10-28T16:05:56.301Z" },
 ]
 
 [[package]]
@@ -826,15 +850,17 @@ wheels = [
 
 [[package]]
 name = "nvidia-cudnn-cu13"
-version = "9.26.0.51"
+version = "9.28.1.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda' or (sys_platform == 'linux' or sys_platform == 'win32') and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cublas", version = "13.4.3.11", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c5/1c/01e1dd3dec6ffe0baaff7e722b8946d867353d05a01301f128f1730fde0b/nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8e5b4f5eccff721416f70ecf4353172fc4d5cdd8ca869fe6f983a4a5b0147b20", size = 595329497, upload-time = "2026-09-10T16:45:39.945Z" },
-    { url = "https://files.pythonhosted.org/packages/ac/1b/ea72dd62f26ce3e0a7870b85148b75a5987507629b712deebeb87f7cce9a/nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:9c976d539786698c71d6bcdbe2053b7485fae062ff7e1215d2f2ff67b1a2149a", size = 519150073, upload-time = "2026-09-10T16:47:58.332Z" },
-    { url = "https://files.pythonhosted.org/packages/d6/1f/9c5d7ed254d7040192b4bb4eef669ba3ed66a3c4576c50f7d2385b255c8e/nvidia_cudnn_cu13-9.26.0.51-py3-none-win_amd64.whl", hash = "sha256:8e37a83d7dd7c2663afcae38b1c95c5e9e7c9754f313800da95ca81439fa37f9", size = 419603885, upload-time = "2026-09-10T16:51:07.436Z" },
+    { url = "https://files.pythonhosted.org/packages/08/b2/e50ec98e7d746d194aafab84dfb5a49b29ba1934441ddc613833ea0bdac7/nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:759b6a4919951ed8ec603dec97b96f6a6396c8269b95b3d345526e2471fb433d", size = 597008823, upload-time = "2026-11-06T21:49:26.555Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/6f/94535c450d44a68ef0b43d7a5e54c0e5ecda2ca3db7daec5d54c8d94e0d8/nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:a54f205b1db1f2895d99f398754db1369816f0569dd459731f925635cf7b65ec", size = 516817937, upload-time = "2026-11-06T21:52:16.695Z" },
+    { url = "https://files.pythonhosted.org/packages/48/9c/26e6bdd31c97c389aa565b49c916be0dec17dd61dad6cd33fee286d1b946/nvidia_cudnn_cu13-9.28.1.4-py3-none-win_amd64.whl", hash = "sha256:73d874c6bd8a1c75ca040228f77c4e163efe9bab3b65bd85914e2b7334ac68ee", size = 407065099, upload-time = "2026-11-06T21:55:30.291Z" },
+    { url = "https://files.pythonhosted.org/packages/de/d9/54af2f4d84ce20ff563851ecb27ea36eadc911f7b9b6f624c4f9f05eb67c/nvidia_cudnn_cu13-9.28.1.4-py3-none-win_arm64.whl", hash = "sha256:2ad4c2092cc6c2069986898a2758f5501a2ad77ba6142f7c236fb8d765a6d6cf", size = 258520920, upload-time = "2026-11-06T21:53:45.379Z" },
 ]
 
 [[package]]
@@ -842,7 +868,7 @@ name = "nvidia-cufft"
 version = "12.2.0.57"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda' or (sys_platform == 'linux' or sys_platform == 'win32') and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/8d/f650e6d527f9d22b5ded906c000eaebb037721c06d4ecd906df62f300979/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1ed438568ae1088ba2c25789d10205d4104b8b140b7bd942e39a787947a0fb74", size = 218244742, upload-time = "2026-07-16T09:47:08.76Z" },
@@ -860,13 +886,24 @@ wheels = [
 ]
 
 [[package]]
+name = "nvidia-curand"
+version = "10.4.2.66"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/18/d1/c34def6ae1bb7276cea19e2bcba8a0bb08db8ddbf4fa71f7fd30ab6442f4/nvidia_curand-10.4.2.66-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:cb61a0bb7e7a7446b25bf5ff93aa560009dd738b48ed52f57ae764a4cae37381", size = 62415161, upload-time = "2026-07-16T09:49:12.804Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/ca/9701cd19be422d6c1e1a1473c89b20c88c97a53be9cda3afd9627b482427/nvidia_curand-10.4.2.66-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:9bb3796a2f6223454b2e326e3d7572c1500cfa4d629de827676b4eeecd30ab0c", size = 59954122, upload-time = "2026-07-16T09:49:35.277Z" },
+    { url = "https://files.pythonhosted.org/packages/14/e4/523ea56942c34395f2bafea23c734785d7f7f52680e4fe6b0103404f09a5/nvidia_curand-10.4.2.66-py3-none-win_amd64.whl", hash = "sha256:d74b0afb1da0d78c777b11141d2d539dc224126eb6f5b2fe9c1746aa45630460", size = 55524944, upload-time = "2026-07-16T10:06:46.655Z" },
+]
+
+[[package]]
 name = "nvidia-cusolver"
 version = "12.2.0.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda' or (sys_platform == 'linux' or sys_platform == 'win32') and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-cusparse", marker = "sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda' or (sys_platform == 'linux' or sys_platform == 'win32') and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-nvjitlink", marker = "sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda' or (sys_platform == 'linux' or sys_platform == 'win32') and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cublas", version = "13.4.3.11", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/df/9e6b603f1d64040ce3e076e9bce1b78e2d588d0aabc9783f351cecd861ab/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8be097fca28de6be0990ab216ee9b804dd51077e1d1d83acf6c9850650bdc64d", size = 250383075, upload-time = "2026-07-16T09:50:16.355Z" },
@@ -879,7 +916,7 @@ name = "nvidia-cusparse"
 version = "12.7.10.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda' or (sys_platform == 'linux' or sys_platform == 'win32') and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (sys_platform == 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/35/abbd278fb6d039fcfb5175efa10a21007a11878bec59920d84854b47d766/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:597eff2cd83e3ab1d1e3a0dce9c9c879d77cf64ec2659bfdb5af6a5d02e7aaa9", size = 169043093, upload-time = "2026-07-16T09:51:37.058Z" },
@@ -889,21 +926,21 @@ wheels = [
 
 [[package]]
 name = "nvidia-cusparselt-cu13"
-version = "0.8.1"
+version = "0.8.1.post1"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/46/e1/cdc1797eadf82d3a9a575a19b33fdc871a97edbec42c00b5b5e914f4aff4/nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_aarch64.whl", hash = "sha256:4dca476c50bf4780d46cd0bfbd82e2bc10a08e4fef7950917ce8d7578d22a23f", size = 221051344, upload-time = "2025-09-05T18:49:51.289Z" },
-    { url = "https://files.pythonhosted.org/packages/34/7d/2661f2fb3ac4302f3a246f5fc030213ac60c1fe0bce84f9783dbd831dbb7/nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:786ce87568c303fadb5afcc7102d454cd3040d75f6f8626f5db460d1871f4dd0", size = 170148586, upload-time = "2025-09-05T18:50:50.248Z" },
-    { url = "https://files.pythonhosted.org/packages/31/83/f3647ce26916c94a6ca4ff1810623e2c405cff2dea6e78d29516b2514df9/nvidia_cusparselt_cu13-0.8.1-py3-none-win_amd64.whl", hash = "sha256:dccbd362f91a7b9024d1f55ee9f548ac065027ff15d8c8b0db889ab3a8f31215", size = 156885108, upload-time = "2025-09-05T18:51:35.958Z" },
+    { url = "https://files.pythonhosted.org/packages/06/e8/ac5f838daf0c563a1ee988a76f0184cf91c87f89fe41de4de297379e8e16/nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_aarch64.whl", hash = "sha256:a09083b10c1290385107431c834d623580ff53df7dd5acd9b25f724e67fba8bf", size = 221051407, upload-time = "2026-10-21T18:26:07.391Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/4d/84149aecfc0cc3c448e09494ba1a71b1667f3dc4179c79834a3c708046aa/nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:0dd8522d704f8181f5fa60b14e350495096bc53990749b7685e82262ac53b48c", size = 170148641, upload-time = "2026-10-21T18:26:41.087Z" },
+    { url = "https://files.pythonhosted.org/packages/b9/bd/c0841080fff5a356a16b553c3c2db2db50e69573add84ddf2f6bfccc1536/nvidia_cusparselt_cu13-0.8.1.post1-py3-none-win_amd64.whl", hash = "sha256:5b226f9048b1c3c0c91f11fb7733721b611ff5c4d77b7ee6c578ec12a238cfd9", size = 156885164, upload-time = "2026-10-21T18:27:12.665Z" },
 ]
 
 [[package]]
 name = "nvidia-nccl-cu13"
-version = "2.30.7"
+version = "2.32.3"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d1/21/a73174c6157101bdf1ffc22b517f76ff0082613989dd9bc8f43e8034caac/nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_aarch64.whl", hash = "sha256:ca786ffa5a647c75d4d1f5cc72a6c4f537947e2ba8823d7c8aaf768e7a7b9f77", size = 215983881, upload-time = "2026-06-09T03:23:15.633Z" },
-    { url = "https://files.pythonhosted.org/packages/3f/34/c500f90c7ae641b8e0f98965b36b8a7ac79cc8b296e8d251fe3eb592ee54/nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl", hash = "sha256:cefa7fdb9710efd0f39c5f1be1d61ff6fc9a996c451265bd7fbdcf9455ed4b50", size = 215965170, upload-time = "2026-06-09T03:23:39.73Z" },
+    { url = "https://files.pythonhosted.org/packages/58/0a/c29c302036a06d27dd732588f3fd8ee89b1f7b0087e38c668ae7be8ff7b2/nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:a5bee92b2f4af218c109f8d221c3c9adcc752b94ae0ffcb0ed5abf9341a7724c", size = 305107282, upload-time = "2026-09-22T08:30:28.048Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/29/6b277e63c92d91f9cb4d1a3a554e148983de39d54baa652bb52c798af78e/nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:1459723080ac889d73a26edfa3e04383a7928ab31ac8f0ec43b3ea9548b04ff3", size = 305100071, upload-time = "2026-09-22T08:30:53.705Z" },
 ]
 
 [[package]]
@@ -919,14 +956,14 @@ wheels = [
 
 [[package]]
 name = "nvidia-nvshmem-cu13"
-version = "3.7.2"
+version = "3.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-cccl", marker = "sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda' or (sys_platform == 'linux' or sys_platform == 'win32') and extra != 'extra-35-coral-companion-segmentation-worker-cpu' or extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "nvidia-cuda-cccl", marker = "(sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/81/11/1767ef120299972822a43aceffbc81ac813aad2089d817e36e4e12aa4c9c/nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0e748308b9e0a8a8d81859353f3e6c98fbe85a85f652a915a2ba60149a0bd124", size = 135174619, upload-time = "2026-07-17T19:24:15.404Z" },
-    { url = "https://files.pythonhosted.org/packages/4f/4a/037dfbbafc96ad1828ef62326f27970cae2c0eb271cf5b8e6922f32a7427/nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b9a4f843c62b5dded8ad33fd6d220e007dcd39f06cee549292f5ba14ce4c235c", size = 135397797, upload-time = "2026-07-17T19:25:26.4Z" },
+    { url = "https://files.pythonhosted.org/packages/49/a3/a17ee2e50d4cdf0a18716d8ded8be8248430f768c87f6807d431681645c2/nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:8120175024f52a64323cfc5d645e95ac7345f1ee243a998d140ce19163285294", size = 181881399, upload-time = "2026-09-22T19:28:14.298Z" },
+    { url = "https://files.pythonhosted.org/packages/74/5d/674525ba89232e9f7ae71f393ee97a7855e82728099ebda4c377901300e2/nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:81a4d1f666543e6d34df6d2ff940c7da1435e34e186aab6f3c2b48861b64ef38", size = 182092449, upload-time = "2026-09-22T19:29:13.847Z" },
 ]
 
 [[package]]
@@ -1133,20 +1170,20 @@ wheels = [
 
 [[package]]
 name = "python-dotenv"
-version = "1.0.1"
+version = "1.2.4"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/bc/57/e84d88dfe0aec03b7a2d4327012c1627ab5f03652216c63d49846d7a6c58/python-dotenv-1.0.1.tar.gz", hash = "sha256:e324ee90a023d808f1959c46bcbc04446a10ced277783dc6ee09987c37ec10ca", size = 39115, upload-time = "2024-01-23T06:33:00.505Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz", hash = "sha256:f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0", size = 60824, upload-time = "2026-10-01T05:36:10Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6a/3e/b68c118422ec867fa7ab88444e1274aa40681c606d59ac27de5a5588f082/python_dotenv-1.0.1-py3-none-any.whl", hash = "sha256:f7b63ef50f1b690dddf550d03497b66d609393b40b564ed0d674909a68ebf16a", size = 19863, upload-time = "2024-01-23T06:32:58.246Z" },
+    { url = "https://files.pythonhosted.org/packages/60/d1/38f3a3405989a89ac18390803e70c6ad7c7760da4f9b83cbeca0c44a0c72/python_dotenv-1.2.4-py3-none-any.whl", hash = "sha256:42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc", size = 23266, upload-time = "2026-10-01T05:36:08.633Z" },
 ]
 
 [[package]]
 name = "python-multipart"
-version = "0.0.34"
+version = "0.0.37"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/7e/c0/c753d487a83d873f6946cee6cbc26cea3fe59a476ad0de99a14938a2fbd8/python_multipart-0.0.34.tar.gz", hash = "sha256:b998ae90ca6e1e363261ce2e0e230281b8af53867b757970abd69ee9edcd843a", size = 52456, upload-time = "2026-11-16T10:40:38.261Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fa/17/7e96d50b03f937bdd5702269da3c680d4fcd483f29d7caa6a38696332743/python_multipart-0.0.37.tar.gz", hash = "sha256:fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808", size = 57044, upload-time = "2026-12-18T14:58:26.201Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f5/0e/090c52b122d8ec5fa37942c1410fea9cf04ce98bca0c84dde7f0aa11594d/python_multipart-0.0.34-py3-none-any.whl", hash = "sha256:ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91", size = 32585, upload-time = "2026-11-16T10:40:37.119Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/0c/7cac656d268ae5b1c7626759d5481e1235656c6dfd21db32d0c8cdd9f066/python_multipart-0.0.37-py3-none-any.whl", hash = "sha256:d5b93904aa435d764f9fe8136daf870671aeaba51655be8c1112131bfe8369cd", size = 33830, upload-time = "2026-12-18T14:58:25Z" },
 ]
 
 [[package]]
@@ -1206,27 +1243,27 @@ wheels = [
 
 [[package]]
 name = "ruff"
-version = "0.17.6"
+version = "0.17.8"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/df/8e/6929d337aa5380aafc7355f3149f3ccfe55cba5fdd34a045697ebaceb5a0/ruff-0.17.6.tar.gz", hash = "sha256:2b04276561331300325040bdca21460770029ec574d4c479099e39e8ad1ed43c", size = 5374388, upload-time = "2026-11-19T15:56:27.106Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b5/fc/9faf7712666969381e815e9925bd8dccb8b21e81c1f8281de3c3ac0ad1dd/ruff-0.17.8.tar.gz", hash = "sha256:8e95a0096bebf3ac5d6eb70e10ec8c72be80d33591d6edd1c5c6bc999650f248", size = 6151529, upload-time = "2026-12-17T17:07:24.408Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/12/5d/38ef6310c22cacb094e9ae0ff7964062e04ffeecb45ee296894c2b1acc54/ruff-0.17.6-py3-none-linux_armv6l.whl", hash = "sha256:084d9c8f5ec718e7eba007dba339e7cb4f7571d2f267558ae080bf428fb6a69b", size = 10174693, upload-time = "2026-11-19T15:55:52.414Z" },
-    { url = "https://files.pythonhosted.org/packages/a2/ed/fd35261049920a4888ef7c787a5c27089502077a4910f6ca8f1213157d6d/ruff-0.17.6-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:9d44ef2140402043fd6f689ef541858b80883a8b0a02e38539ef0614ebe57d0c", size = 10221650, upload-time = "2026-11-19T15:55:54.962Z" },
-    { url = "https://files.pythonhosted.org/packages/ba/d4/c31391b36c729cd9fafa65b7a52a58850b99afb2b65da6be4263a53302f2/ruff-0.17.6-py3-none-macosx_11_0_arm64.whl", hash = "sha256:9fbddc08577592e283c265d865e0182de6e33db185494db7b06290d989d888e5", size = 9580986, upload-time = "2026-11-19T15:55:57.391Z" },
-    { url = "https://files.pythonhosted.org/packages/eb/11/f3032684dcb3a676d7924545153d76fb56f76753e038f2ea650b99c71bdf/ruff-0.17.6-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:435241c61af5909a022f76219d3d1bf24730dc1bf0acabb5ddf4b569ab3cbb30", size = 10271368, upload-time = "2026-11-19T15:55:59.654Z" },
-    { url = "https://files.pythonhosted.org/packages/08/30/c1e024eeb5bae99ae78c6b896ed108f64c9c845a03b56eaeff098e99b6e6/ruff-0.17.6-py3-none-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:d006bbb2945edb17b0ce6a0c1b5f5a8d81ba11dbac294a0a925effa22ce34feb", size = 9981564, upload-time = "2026-11-19T15:56:01.807Z" },
-    { url = "https://files.pythonhosted.org/packages/7d/a5/da3e0c2d4bf02b3ca6c1d7fa4bb04d0081e340b1dd03c4f83b1bec3e15c1/ruff-0.17.6-py3-none-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:fd661702202a89c00a4c9d0339008805fa5876bfa1c57e165495c2e62230dfbf", size = 10641991, upload-time = "2026-11-19T15:56:03.981Z" },
-    { url = "https://files.pythonhosted.org/packages/4d/c1/6d7f981e86201c9db457cca99fd2c09b77574ebab37dff3e9239b218603c/ruff-0.17.6-py3-none-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:6a12c50a33936dc00db2be21ba25fb168a8b95c55eda2a3ac85005af69885e4b", size = 11403484, upload-time = "2026-11-19T15:56:05.778Z" },
-    { url = "https://files.pythonhosted.org/packages/c3/92/8182f07b94998541d5f8f38f53da465aa28062afce24ecc398f45bfc62f1/ruff-0.17.6-py3-none-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:b5aba93b3db4b70c5697e4fee6e0d5b9c8452a9a3a03679611cadc25915a2173", size = 10892316, upload-time = "2026-11-19T15:56:08.016Z" },
-    { url = "https://files.pythonhosted.org/packages/be/48/3df7d81249fd69ee6a49519b149fb5d11e13118fd7d0e8d65329a237087b/ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4", size = 10645279, upload-time = "2026-11-19T15:56:09.785Z" },
-    { url = "https://files.pythonhosted.org/packages/71/80/4d232281544345d7beb98d1d32c24dae804ed360780a6f7753738b81225e/ruff-0.17.6-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:0692088e6b33455572fb18465e891b443f196e98dc1986825685c77ff6f4c5ac", size = 10534501, upload-time = "2026-11-19T15:56:11.718Z" },
-    { url = "https://files.pythonhosted.org/packages/98/0a/b477f075a4a94eb541bf1c759a3e72b2a3d6390af7a13a5be0887229f67c/ruff-0.17.6-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:fb589e032806bb942e4fb526f30b80a1a64112147ed9f1d38cc3de2e255b6f45", size = 10136036, upload-time = "2026-11-19T15:56:13.779Z" },
-    { url = "https://files.pythonhosted.org/packages/f1/d8/cf32fbfeb1fcda1470fb5c3bee50c69ee6bca257d487ec1eb17a0387edb4/ruff-0.17.6-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:1939b3d701c7b6981b7cf93473de5bf88b129b9ba84efaed5154cc517c44634d", size = 9969640, upload-time = "2026-11-19T15:56:15.738Z" },
-    { url = "https://files.pythonhosted.org/packages/a7/22/bb9f9752f7fcdfdc8b9c51576cc142bb377ade745290e35085173963c7be/ruff-0.17.6-py3-none-musllinux_1_2_i686.whl", hash = "sha256:1a0bea6aa1216e0ec4cd35d3dbccec0d772a7c2aad28ec9c6e82571dff2c20b0", size = 10389427, upload-time = "2026-11-19T15:56:17.617Z" },
-    { url = "https://files.pythonhosted.org/packages/81/c7/e09d220818ab146b736d62e0676dad215215d7de0884bbdad9fa075dc7d2/ruff-0.17.6-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:3db61f5015600543a581b07fa7f6f64afa0eeedefe16034cadd88c4074087582", size = 10760296, upload-time = "2026-11-19T15:56:19.463Z" },
-    { url = "https://files.pythonhosted.org/packages/2e/09/28329441dfa2c463e2d377a69d4ebbe4d51665e9dbd49fb421f3bc80d775/ruff-0.17.6-py3-none-win32.whl", hash = "sha256:c2f4af6670b7a0501904e881bb3f1f24bd0d964dec1eedbd85f0eb73786e1128", size = 9966266, upload-time = "2026-11-19T15:56:21.581Z" },
-    { url = "https://files.pythonhosted.org/packages/4b/9d/18ba9730addfc7554c70d6f171fb8dc2c08e774d9fb2b98e7946ef845c59/ruff-0.17.6-py3-none-win_amd64.whl", hash = "sha256:9cd2fd9923e9806b8b6b67a3469e2258e84bd4d21e45d5a1a690afdfb9c8e57d", size = 10365847, upload-time = "2026-11-19T15:56:23.582Z" },
-    { url = "https://files.pythonhosted.org/packages/70/8a/59c33e2a64a4f9672f7f842a0dc522915cfbbaffd13d37d0cec57d1c5c5d/ruff-0.17.6-py3-none-win_arm64.whl", hash = "sha256:d8b14e1473dc86ab9069cf7a2ba5041dc012f59110201844ed04cfddf07055a0", size = 9926224, upload-time = "2026-11-19T15:56:25.269Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/f4/dae170a67eed8bf2d648b3ee130493893d8ff85c60c6700202cabbeb679e/ruff-0.17.8-py3-none-linux_armv6l.whl", hash = "sha256:94fd372d8e90cb23893354cc2225efcc36620659b7ecbb3c993d16c1ef1c0dae", size = 10252424, upload-time = "2026-12-17T17:06:41.509Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/83/dc09cabe6994b22747a7e67063c1e169fe02a65497eeec8fa428e1d21038/ruff-0.17.8-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:2d0b10cb54b8b27767f1d1e4380be7073e35782706b8558b647f06d81769182b", size = 10275008, upload-time = "2026-12-17T17:06:44.581Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/f0/e498d2182839a4dbc3559c74d4b962500bb6475382ae0e9a7c716b2aa689/ruff-0.17.8-py3-none-macosx_11_0_arm64.whl", hash = "sha256:c868910abb6414d441e2fd2107c26ab535f54989c9801db3779b15a4a35f92df", size = 9587024, upload-time = "2026-12-17T17:06:47.077Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/5b/398c0cdbd63b9e1d61993a83554e5026e3190a4337c03fc05642a0115dfc/ruff-0.17.8-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:587f1062e2ad0edcee1531ec91658b4fc2380c3773c7ea94db4a4d9348002efe", size = 10246648, upload-time = "2026-12-17T17:06:49.76Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/7b/7224b34ff4be8e39c15409c648e421bd4bae91ed1737b8e7e86dec29a9d1/ruff-0.17.8-py3-none-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:5f911a0f292b81f9c22c5f1631e8aae7eca27a504297a49215af2eb42282bfbd", size = 10054638, upload-time = "2026-12-17T17:06:51.976Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/56/3a3b1e5a0e7bbe030196ce56c809ab16e60b5e2044d48b1770e5f22ccec2/ruff-0.17.8-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:a075991ca59c12f20d78c89e4e461449ef91e5eb723d62aa8a471caaa753c35c", size = 10742942, upload-time = "2026-12-17T17:06:54.48Z" },
+    { url = "https://files.pythonhosted.org/packages/aa/d2/0130e37cbe532285274e3f129adb50f32d7af96d5c84a9fbc9ac6ab60e18/ruff-0.17.8-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:4df43606bfb61b83e832f78b561b77b9906e4204699ed55e56b0c5ad1fa7fb4b", size = 11429441, upload-time = "2026-12-17T17:06:56.918Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/89/bd0a3ac14be58eb68932a4bb1ad9d32fcde83918b5dff07dc389e9ab4984/ruff-0.17.8-py3-none-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:e38042321446dd24bd5204cab6aac498f01565ee4710d84c0ffaa1bc092a8a24", size = 10960225, upload-time = "2026-12-17T17:06:59.342Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/b2/8c90754ea9ee2adb2b91b2fcf9f38f5e2ca85b8f71c9dbc41f0c01c2fccb/ruff-0.17.8-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c7bd5ecaa7d7546b337e0219be60a935b1bb9ef390fa337c7879b691bc022824", size = 10681754, upload-time = "2026-12-17T17:07:01.744Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/25/5104994b8668f2197b5e1623d52250abf1618b539296989c134cd7248241/ruff-0.17.8-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:32e7799f9786c9247209890d60192fb13a79dba6fbf3563b4fa36e045e46ec4e", size = 10551372, upload-time = "2026-12-17T17:07:04.04Z" },
+    { url = "https://files.pythonhosted.org/packages/5f/dd/7b48ab53918b518877ad77b75a73f83f6444bd70bd0e65d57852b27afc02/ruff-0.17.8-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:fa99ad7d33d49ef792889959f9916ca37cf4ad87f5b796a36ab0dbd3c31c1e40", size = 10169002, upload-time = "2026-12-17T17:07:06.556Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/10/65045cb229cfc77d8c893aa8526a384b8317f68d68a3e17cbd0ce00db7fc/ruff-0.17.8-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:9c84f91cdd882f8ac036c1fb18f9db3dd22f4dd7c8bb3cb293269a2c11aca71c", size = 10040538, upload-time = "2026-12-17T17:07:09.152Z" },
+    { url = "https://files.pythonhosted.org/packages/a3/70/af91ddb685fc5622c05cbbfeb7147cec9fae4d46ea9f85fbb9874f46dded/ruff-0.17.8-py3-none-musllinux_1_2_i686.whl", hash = "sha256:6dc7334818f4479f68919e4e18ecc4c17915738c738b7d3124724b64356213f0", size = 10468314, upload-time = "2026-12-17T17:07:11.579Z" },
+    { url = "https://files.pythonhosted.org/packages/20/d7/a88b7bcc8c0c7420f5c024711ecab5069c48dedecb0c285da002afed4f3e/ruff-0.17.8-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:7e7c2dfccb55165da4030be2bef959aaf5e5d80aa8b4e47c6d37089ef3fcf909", size = 10852978, upload-time = "2026-12-17T17:07:14.307Z" },
+    { url = "https://files.pythonhosted.org/packages/68/99/0965ccbdb7243221b33c89b9a7a4fbe58b3097794eeef86bd38afd405b47/ruff-0.17.8-py3-none-win32.whl", hash = "sha256:50575bffb2dca4d030675804713f9530aa96d5051af66311d42e5d791c80fdbe", size = 10031236, upload-time = "2026-12-17T17:07:16.763Z" },
+    { url = "https://files.pythonhosted.org/packages/78/5d/dea1523ad4c93242561f12253f1abf8007da8f065670190e1262fc6144a5/ruff-0.17.8-py3-none-win_amd64.whl", hash = "sha256:8113402adfdac5d658656755bc8c56f457d28a9396aa6668c97d14df7f6a46d2", size = 10492674, upload-time = "2026-12-17T17:07:19.532Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/96/70da578a24876784bc3f79f4b7a1fa1b62e223d5583df41edd8794b23929/ruff-0.17.8-py3-none-win_arm64.whl", hash = "sha256:905fbc444636ab1625d9344b7a73053224a1012d18341d589cdce69b8f924c04", size = 9975276, upload-time = "2026-12-17T17:07:22.226Z" },
 ]
 
 [[package]]
@@ -1255,7 +1292,7 @@ wheels = [
 
 [[package]]
 name = "scikit-image"
-version = "0.25.2"
+version = "0.26.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "imageio" },
@@ -1267,13 +1304,16 @@ dependencies = [
     { name = "scipy" },
     { name = "tifffile" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c7/a8/3c0f256012b93dd2cb6fda9245e9f4bff7dc0486880b248005f15ea2255e/scikit_image-0.25.2.tar.gz", hash = "sha256:e5a37e6cd4d0c018a7a55b9d601357e3382826d3888c10d0213fc63bff977dde", size = 22693594, upload-time = "2025-02-18T18:05:24.538Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a1/b4/2528bb43c67d48053a7a649a9666432dc307d66ba02e3a6d5c40f46655df/scikit_image-0.26.0.tar.gz", hash = "sha256:f5f970ab04efad85c24714321fcc91613fcb64ef2a892a13167df2f3e59199fa", size = 22729739, upload-time = "2025-12-20T17:12:21.824Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/35/8c/5df82881284459f6eec796a5ac2a0a304bb3384eec2e73f35cfdfcfbf20c/scikit_image-0.25.2-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:8db8dd03663112783221bf01ccfc9512d1cc50ac9b5b0fe8f4023967564719fb", size = 13986000, upload-time = "2025-02-18T18:04:47.156Z" },
-    { url = "https://files.pythonhosted.org/packages/ce/e6/93bebe1abcdce9513ffec01d8af02528b4c41fb3c1e46336d70b9ed4ef0d/scikit_image-0.25.2-cp312-cp312-macosx_12_0_arm64.whl", hash = "sha256:483bd8cc10c3d8a7a37fae36dfa5b21e239bd4ee121d91cad1f81bba10cfb0ed", size = 13235893, upload-time = "2025-02-18T18:04:51.049Z" },
-    { url = "https://files.pythonhosted.org/packages/53/4b/eda616e33f67129e5979a9eb33c710013caa3aa8a921991e6cc0b22cea33/scikit_image-0.25.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:9d1e80107bcf2bf1291acfc0bf0425dceb8890abe9f38d8e94e23497cbf7ee0d", size = 14178389, upload-time = "2025-02-18T18:04:54.245Z" },
-    { url = "https://files.pythonhosted.org/packages/6b/b5/b75527c0f9532dd8a93e8e7cd8e62e547b9f207d4c11e24f0006e8646b36/scikit_image-0.25.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:a17e17eb8562660cc0d31bb55643a4da996a81944b82c54805c91b3fe66f4824", size = 15003435, upload-time = "2025-02-18T18:04:57.586Z" },
-    { url = "https://files.pythonhosted.org/packages/34/e3/49beb08ebccda3c21e871b607c1cb2f258c3fa0d2f609fed0a5ba741b92d/scikit_image-0.25.2-cp312-cp312-win_amd64.whl", hash = "sha256:bdd2b8c1de0849964dbc54037f36b4e9420157e67e45a8709a80d727f52c7da2", size = 12899474, upload-time = "2025-02-18T18:05:01.166Z" },
+    { url = "https://files.pythonhosted.org/packages/99/e8/e13757982264b33a1621628f86b587e9a73a13f5256dad49b19ba7dc9083/scikit_image-0.26.0-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:d454b93a6fa770ac5ae2d33570f8e7a321bb80d29511ce4b6b78058ebe176e8c", size = 12376452, upload-time = "2025-12-20T17:10:52.796Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/be/f8dd17d0510f9911f9f17ba301f7455328bf13dae416560126d428de9568/scikit_image-0.26.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:3409e89d66eff5734cd2b672d1c48d2759360057e714e1d92a11df82c87cba37", size = 12061567, upload-time = "2025-12-20T17:10:55.207Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/2b/c70120a6880579fb42b91567ad79feb4772f7be72e8d52fec403a3dde0c6/scikit_image-0.26.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:4c717490cec9e276afb0438dd165b7c3072d6c416709cc0f9f5a4c1070d23a44", size = 13084214, upload-time = "2025-12-20T17:10:57.468Z" },
+    { url = "https://files.pythonhosted.org/packages/f4/a2/70401a107d6d7466d64b466927e6b96fcefa99d57494b972608e2f8be50f/scikit_image-0.26.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:7df650e79031634ac90b11e64a9eedaf5a5e06fcd09bcd03a34be01745744466", size = 13561683, upload-time = "2025-12-20T17:10:59.49Z" },
+    { url = "https://files.pythonhosted.org/packages/13/a5/48bdfd92794c5002d664e0910a349d0a1504671ef5ad358150f21643c79a/scikit_image-0.26.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:cefd85033e66d4ea35b525bb0937d7f42d4cdcfed2d1888e1570d5ce450d3932", size = 14112147, upload-time = "2025-12-20T17:11:02.083Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/b5/ac71694da92f5def5953ca99f18a10fe98eac2dd0a34079389b70b4d0394/scikit_image-0.26.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:3f5bf622d7c0435884e1e141ebbe4b2804e16b2dd23ae4c6183e2ea99233be70", size = 14661625, upload-time = "2025-12-20T17:11:04.528Z" },
+    { url = "https://files.pythonhosted.org/packages/23/4d/a3cc1e96f080e253dad2251bfae7587cf2b7912bcd76fd43fd366ff35a87/scikit_image-0.26.0-cp312-cp312-win_amd64.whl", hash = "sha256:abed017474593cd3056ae0fe948d07d0747b27a085e92df5474f4955dd65aec0", size = 11911059, upload-time = "2025-12-20T17:11:06.61Z" },
+    { url = "https://files.pythonhosted.org/packages/35/8a/d1b8055f584acc937478abf4550d122936f420352422a1a625eef2c605d8/scikit_image-0.26.0-cp312-cp312-win_arm64.whl", hash = "sha256:4d57e39ef67a95d26860c8caf9b14b8fb130f83b34c6656a77f191fa6d1d04d8", size = 11348740, upload-time = "2025-12-20T17:11:09.118Z" },
 ]
 
 [[package]]
@@ -1375,22 +1415,22 @@ wheels = [
 
 [[package]]
 name = "timm"
-version = "1.0.31"
+version = "1.0.32"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "huggingface-hub" },
     { name = "pyyaml" },
     { name = "safetensors" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torchvision", version = "0.29.2+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "torchvision", version = "0.29.2+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d8/f0/ef613e01647ba8e39d073df11bfe157ea16d0280a9b4a973f1caf0601856/timm-1.0.31.tar.gz", hash = "sha256:baa0b333339c46d3d6d4965d99b69f5053afed71210e8f433d7ea5ee6a18f0ec", size = 2737241, upload-time = "2026-11-03T19:24:56.491Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/18/e7/e69a5f5baa5d01d75ae060c96a3ec331b9b18fc6c60fa1e4da50ed9701ee/timm-1.0.32.tar.gz", hash = "sha256:f9d2e6f7132250779967ffbe79bfd9502aa45f10ea69eb1b4c73e9840cfd2041", size = 2755756, upload-time = "2026-12-08T19:31:24.22Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/aa/bb/b909b8f0517a8fa00ffb3a9a0ddb20da9dbe3554eb68dfc3c9a2db99db76/timm-1.0.31-py3-none-any.whl", hash = "sha256:5bd50f7d0fe6d09bf9285ac2523234a1b7e6bf075c0be3e7aed09139fcb617c7", size = 2798714, upload-time = "2026-11-03T19:24:54.508Z" },
+    { url = "https://files.pythonhosted.org/packages/d2/f7/de5b8fb7ec8c0594dc1424e81941e597d511473edcd68417fd5ba406a9db/timm-1.0.32-py3-none-any.whl", hash = "sha256:62ed7f30d6826e4eef86d47e9d3f922282547343924dfd0e3d39467572a6d123", size = 2814562, upload-time = "2026-12-08T19:31:22.164Z" },
 ]
 
 [[package]]
@@ -1421,15 +1461,6 @@ wheels = [
 ]
 
 [[package]]
-name = "toml"
-version = "0.10.2"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/be/ba/1f744cdc819428fc6b5084ec34d9b30660f6f9daaf70eead706e3203ec3c/toml-0.10.2.tar.gz", hash = "sha256:b3bda1d108d5dd99f4a20d24d9c348e91c4db7ab1b749200bded2f839ccbe68f", size = 22253, upload-time = "2020-11-01T01:40:22.204Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/44/6f/7120676b6d73228c96e17f1f794d8ab046fc910d781c8d151120c3f1569e/toml-0.10.2-py2.py3-none-any.whl", hash = "sha256:806143ae5bfb6a3c6e736a764057db0e6a0e05e338b5630894a5f779cabb4f9b", size = 16588, upload-time = "2020-11-01T01:40:20.672Z" },
-]
-
-[[package]]
 name = "tomlkit"
 version = "0.15.3"
 source = { registry = "https://pypi.org/simple" }
@@ -1440,7 +1471,7 @@ wheels = [
 
 [[package]]
 name = "torch"
-version = "2.15.0"
+version = "2.16.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "sys_platform == 'darwin' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda'",
@@ -1452,12 +1483,14 @@ resolution-markers = [
 ]
 dependencies = [
     { name = "cuda-bindings", marker = "(sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "filelock", marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "fsspec", marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "jinja2", marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "networkx", marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cublas", version = "13.4.3.11", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "nvidia-cudnn-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cusolver", marker = "(sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "nvidia-cusparselt-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "nvidia-nccl-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "nvidia-nvshmem-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
@@ -1467,15 +1500,15 @@ dependencies = [
     { name = "typing-extensions", marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/17/24/7b9b755e8c4dd2395c6a94bab6a4ed8aded1735ff2538bc63cbba8abeddd/torch-2.15.0-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:593e5fd0c204284890d1c3dff643be34e549e1d24523e13402510f960d4da438", size = 138558517, upload-time = "2026-10-28T15:16:35.918Z" },
-    { url = "https://files.pythonhosted.org/packages/56/c9/ac253c63f13212393483bfa6c180b684c8e5437960c06ec9292797e09357/torch-2.15.0-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:9e51cf9460c5441dcd2a4f31ece207e35ea7c3d2535be0f929cca4944e2eeb18", size = 483664949, upload-time = "2026-10-28T15:17:27.418Z" },
-    { url = "https://files.pythonhosted.org/packages/42/43/612036bf387d34afff1ec77d3aabe0d16776f1727b00b8bc4540fe5472b1/torch-2.15.0-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:6d8c86f4e33a9f12a58149bd9b0d64351632b8eb44479be8ff85e5389932dd79", size = 539172785, upload-time = "2026-10-28T15:17:47.95Z" },
-    { url = "https://files.pythonhosted.org/packages/74/0b/a57c0b58a64b7a197dc40fc464bb96c0de867f95a2b1cbb3ec9e54414fde/torch-2.15.0-cp312-cp312-win_amd64.whl", hash = "sha256:f2bd0a3709a7493a6ef2ac5a654111242a854439f7558f910b6b653b56f7504d", size = 126738207, upload-time = "2026-10-28T15:16:40.586Z" },
+    { url = "https://files.pythonhosted.org/packages/49/6e/76d72087c67ba996c31e90b29ddeed563a29e9b334c4eccaeed9e3ccd227/torch-2.16.0-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:c37a42e09e3cf742c4c17f7dd55bee2165025c4bc57162112e200f9dfa3f5af2", size = 125016191, upload-time = "2026-12-17T15:29:57.607Z" },
+    { url = "https://files.pythonhosted.org/packages/11/93/6c351580efba96016f8016c56428f7b2cc3437ebb3a2c8e1a3ee21d227d6/torch-2.16.0-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:6f072f0e05a62d210adfe544369ffc66ab0cf4cd5e00511ff8f53fd8170ad603", size = 490829632, upload-time = "2026-12-17T15:30:10.079Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/1a/932e9bdc4189c0546dd320f43c389e302da61e1432f63e138e03993397a9/torch-2.16.0-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:a65d916fa7979bbd29200201754b53eeda68d6028b3ba93cff1efb6aea5ac56d", size = 547194962, upload-time = "2026-12-17T15:30:30.79Z" },
+    { url = "https://files.pythonhosted.org/packages/42/8d/a341a018b7f9d8ec5b67ae629936ace318968cd58b7cd0687388ca8adec0/torch-2.16.0-cp312-cp312-win_amd64.whl", hash = "sha256:72066914976cd55cb3a56e4f82674f01683fcfb1e53d3403565ee5720b93d893", size = 132153894, upload-time = "2026-12-17T15:30:42.172Z" },
 ]
 
 [[package]]
 name = "torch"
-version = "2.15.0+cpu"
+version = "2.16.0+cpu"
 source = { registry = "https://download.pytorch.org/whl/cpu" }
 resolution-markers = [
     "platform_machine == 'aarch64' and sys_platform == 'linux'",
@@ -1491,41 +1524,47 @@ dependencies = [
     { name = "typing-extensions", marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-linux_s390x.whl", hash = "sha256:29c74659a82483d9a9c5d7f9e1112973dfa2dce5b3956dba5d1b97381b94cfae", upload-time = "2026-10-28T13:18:25Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:75941d429aaf4450bcd364345d7677e2d54aad45b38fbfcb1c0552450a6e9c40", upload-time = "2026-10-28T13:18:32Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:0955c7e3446326293f48af18fad67872fa31dee5a36a87690eb9e5be8b465be3", upload-time = "2026-10-28T13:18:39Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-win_amd64.whl", hash = "sha256:5af9fb357790db09e62484b12032304f046c22c4b1895ca88c4cf5987ea369ca", upload-time = "2026-10-28T13:18:45Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-win_arm64.whl", hash = "sha256:fe17318e964a6eb4b1380fd6dcd5405264af3e54b10bce7abcce5fa701a3f049", upload-time = "2026-10-28T13:18:48Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-linux_s390x.whl", hash = "sha256:1fc98ebc51a092c211d41a18f2913fa19cf1aa6daf93780f4bdff0065ed8c18f", upload-time = "2026-12-16T14:41:15Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:674cea895e38e9fe44baeb95554083576266e5a3aaa8edf67d2b1d89439dc03e", upload-time = "2026-12-16T14:41:26Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:3fbb45061f100b1ecc181ae0f4cae84f485569b51b59d069dff1127e2afb199e", upload-time = "2026-12-16T14:42:17Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-win_amd64.whl", hash = "sha256:3ad05a0f6755d26f741ef6433f69e3ce22a7ccb8e2a8a9ec96d1900fa0c49be8", upload-time = "2026-12-16T14:42:30Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-win_arm64.whl", hash = "sha256:b6bf5b80933e089eef8bdf0c4bb6b1163fcc0346606d9d95d76ddc17def96073", upload-time = "2026-12-16T14:42:35Z" },
 ]
 
 [[package]]
 name = "torch"
-version = "2.15.0+cu132"
+version = "2.16.0+cu132"
 source = { registry = "https://download.pytorch.org/whl/cu132" }
 resolution-markers = [
     "platform_machine == 'aarch64' and sys_platform == 'linux'",
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or sys_platform == 'win32'",
+    "platform_machine != 'aarch64' and sys_platform == 'linux'",
+    "platform_machine == 'AMD64' and sys_platform == 'win32'",
+    "platform_machine != 'AMD64' and sys_platform == 'win32'",
 ]
 dependencies = [
-    { name = "cuda-bindings", marker = "(sys_platform == 'linux' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "filelock", marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "fsspec", marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "jinja2", marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "networkx", marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-cudnn-cu13", marker = "(sys_platform == 'linux' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-cusparselt-cu13", marker = "(sys_platform == 'linux' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-nccl-cu13", marker = "(sys_platform == 'linux' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "nvidia-nvshmem-cu13", marker = "(sys_platform == 'linux' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "setuptools", marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "sympy", marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "triton", marker = "(sys_platform == 'linux' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "typing-extensions", marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "cuda-bindings", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "cuda-pathfinder", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "cuda-toolkit", extra = ["cublas", "curand", "cusolver"], marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "filelock", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "fsspec", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "jinja2", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "networkx", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cublas", version = "13.4.3.11", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cudnn-cu13", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cusolver", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-cusparselt-cu13", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-nccl-cu13", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "nvidia-nvshmem-cu13", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "setuptools", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "sympy", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "triton", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "typing-extensions", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
-    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:b72cf81b4700684763b9439416b6cb70c0c1f1ded371a16add93349e45d81019", upload-time = "2026-10-28T13:23:00Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:84936484ed0a2e55fc89f29c7e580be2eff4fb4c9c2c46c88849cf8062281f96", upload-time = "2026-10-28T13:23:20Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp312-cp312-win_amd64.whl", hash = "sha256:14424b1514fc10a8a2352710234869c9af86a9223b582c3767b7512ec038f979", upload-time = "2026-10-28T13:24:14Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:54003f491127c642254e48121105d53402568b42e5755718124ae8b687cc2072", upload-time = "2026-12-16T14:46:32Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:1c5c9113f63258c0924db0dddaae8086df8e1bccfbec0bb1b8e67d14641f4872", upload-time = "2026-12-16T14:46:56Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp312-cp312-win_amd64.whl", hash = "sha256:ef6e00db6d3577e5c32850276f3317aeeeb18a90bc6c7f150b9deb974c8e8bb7", upload-time = "2026-12-16T14:47:23Z" },
 ]
 
 [[package]]
@@ -1543,7 +1582,7 @@ resolution-markers = [
 dependencies = [
     { name = "numpy", marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "pillow", marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra != 'extra-35-coral-companion-segmentation-worker-cpu' and extra != 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/ec/ce97c46e5322b588b95be388f2c21878d014ca20838478e7aab59edd128a/torchvision-0.29.2-py3-none-macosx_14_0_arm64.whl", hash = "sha256:d412494ff011f24c884a3cffd33eba1cb45a0299d4e26c1e175113f9d3b3ebc7", size = 1823414, upload-time = "2026-10-28T15:21:31.892Z" },
@@ -1563,7 +1602,7 @@ resolution-markers = [
 dependencies = [
     { name = "numpy", marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
     { name = "pillow", marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-35-coral-companion-segmentation-worker-cpu') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torchvision-0.29.2%2Bcpu-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:0be2f85933012cb487f844c7483665191653ee8684da89d6d0e34fd63c3a0a88", upload-time = "2026-10-28T14:18:50Z" },
@@ -1577,12 +1616,14 @@ version = "0.29.2+cu132"
 source = { registry = "https://download.pytorch.org/whl/cu132" }
 resolution-markers = [
     "platform_machine == 'aarch64' and sys_platform == 'linux'",
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or sys_platform == 'win32'",
+    "platform_machine != 'aarch64' and sys_platform == 'linux'",
+    "platform_machine == 'AMD64' and sys_platform == 'win32'",
+    "platform_machine != 'AMD64' and sys_platform == 'win32'",
 ]
 dependencies = [
-    { name = "numpy", marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "pillow", marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'extra-35-coral-companion-segmentation-worker-cpu') and extra == 'extra-35-coral-companion-segmentation-worker-cuda'" },
+    { name = "numpy", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "pillow", marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
+    { name = "torch", version = "2.16.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (sys_platform == 'win32' and extra == 'extra-35-coral-companion-segmentation-worker-cuda') or (extra == 'extra-35-coral-companion-segmentation-worker-cpu' and extra == 'extra-35-coral-companion-segmentation-worker-cuda')" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cu132/torchvision-0.29.2%2Bcu132-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:1467eb5b8395d363d4b1e860ff852df79dcbf824b2684a66b9a4d2202e931a94", upload-time = "2026-10-28T14:19:01Z" },
@@ -1604,7 +1645,7 @@ wheels = [
 
 [[package]]
 name = "transformers"
-version = "5.25.0"
+version = "5.27.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "huggingface-hub" },
@@ -1618,9 +1659,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/49/2b/9f972080c2987e490e60d3b00003e88114e4950e905cff83a53c8b0ea51d/transformers-5.25.0.tar.gz", hash = "sha256:9120226c6bf170d69abc3029036799bb5d48e552f7127646a529a5c9309812e2", size = 10913968, upload-time = "2026-12-01T18:03:55.151Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ff/fd/cdf354c9faffe2f2f1b5b3bc083dd489131472918d5c3a9cca695429ef45/transformers-5.27.1.tar.gz", hash = "sha256:856be8089a0902c0f5e4fdeadd1b45ce214d91b1a4ade4fb7ad99d262e4e0c4f", size = 11146646, upload-time = "2026-12-11T15:38:14.535Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dd/e3/4dcdf5799f37a81fc147cf12ff520321132abb4aa7b682d75151fcbe6e47/transformers-5.25.0-py3-none-any.whl", hash = "sha256:8ca7a96cc329e5a053c9e770711e73d7bd9d77240ff62049fca6d253965cda52", size = 13761841, upload-time = "2026-12-01T18:03:52.131Z" },
+    { url = "https://files.pythonhosted.org/packages/07/b3/ddfec4c96dec0665e71b5d3df9137959e934888d392fa491532b90e8ba12/transformers-5.27.1-py3-none-any.whl", hash = "sha256:fa82934c056b7cbec8f5db14b2a9ed6ea80ca9e61594f35e434ce208ed5f3ca8", size = 14024846, upload-time = "2026-12-11T15:38:10.458Z" },
 ]
 
 [[package]]
@@ -1664,15 +1705,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/52/68/943c3aeaf14624712a0357c4a67814dba5cea36d194f5c764dad7959a00c/types-certifi-2021.10.8.3.tar.gz", hash = "sha256:72cf7798d165bc0b76e1c10dd1ea3097c7063c42c21d664523b928e88b554a4f", size = 2095, upload-time = "2022-06-09T15:19:05.244Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b5/63/2463d89481e811f007b0e1cd0a91e52e141b47f9de724d20db7b861dcfec/types_certifi-2021.10.8.3-py3-none-any.whl", hash = "sha256:b2d1e325e69f71f7c78e5943d410e650b4707bb0ef32e4ddf3da37f54176e88a", size = 2136, upload-time = "2022-06-09T15:19:03.127Z" },
-]
-
-[[package]]
-name = "types-toml"
-version = "0.10.8.20260518"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/4b/11/6ece999e91f2ccb848ab4420f3f4816e78ac0541f739e6864affdaaa5737/types_toml-0.10.8.20260518.tar.gz", hash = "sha256:80e10facd24fdeda9d5c672187d72be3ac284843788d67f5aae59e3e016db6fe", size = 9419, upload-time = "2026-05-18T06:02:16.719Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/91/25/489751806bf5c95e4007f8e17409199c54d31e49ffbea07c5729b1286c8e/types_toml-0.10.8.20260518-py3-none-any.whl", hash = "sha256:0e564ab05f6fde62a315b3b5a9b6624fda569399795d30a37e64705a70459303", size = 9669, upload-time = "2026-05-18T06:02:15.86Z" },
 ]
 
 [[package]]
