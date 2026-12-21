@@ -19,6 +19,7 @@ Domain vocabulary (use these terms consistently in code, UI and commits):
 
 | Path | What | Stack | Docs |
 |---|---|---|---|
+| `backend/` | Python conventions shared by both backend services | | [backend/AGENTS.md](backend/AGENTS.md) |
 | `backend/core/` | Main API: persistence, matching, measurement, analysis | Python 3.12, FastAPI, SQLModel, Alembic, Postgres (Supabase), Cloudflare R2 | [backend/README.md](backend/README.md), [backend/core/AGENTS.md](backend/core/AGENTS.md) |
 | `backend/segmentation-worker/` | GPU segmentation service (CoralSCOP), deployed on Modal | Python, PyTorch | [README](backend/segmentation-worker/README.md) |
 | `frontend/` | Practitioner UI | Vue 3, TypeScript, Vite, Pinia, Tailwind, ECharts | [README](frontend/README.md) |
@@ -92,4 +93,5 @@ Work is tracked in Jira Cloud, project **`COCO`**: https://coral-companion.atlas
 
 - Commit messages: short, imperative, lowercase, optionally prefixed with a [gitmoji](https://gitmoji.dev) (`✨` feature, `🐛` fix, `🧹` cleanup, `🚚` move/rename, `🖊️` docs, `🚀` deploy).
 - Keep changes focused; don't mix refactors with feature work.
+- Python code follows [backend/AGENTS.md](backend/AGENTS.md) (typing, logging, config, errors, tests).
 - Prefer updating the existing component README over adding new docs files.

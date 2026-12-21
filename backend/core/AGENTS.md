@@ -1,6 +1,6 @@
 # AGENTS.md — backend/core
 
-Extends the root [AGENTS.md](../../AGENTS.md). Run all commands from `backend/core/` (imports are rooted at `app.`, `pytest.ini` sets `pythonpath = .`).
+Extends the root [AGENTS.md](../../AGENTS.md) and the Python conventions in [backend/AGENTS.md](../AGENTS.md). Run all commands from `backend/core/` (imports are rooted at `app.`, `pytest.ini` sets `pythonpath = .`).
 
 ## Architecture
 
