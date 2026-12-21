@@ -70,3 +70,25 @@ select = ["E4", "E7", "E9", "F"]
 # load_dotenv() must run before these modules import app code.
 "app/api/main.py" = ["E402"]
 "app/persistence/database.py" = ["E402"]
+
+# Type checking with ty (https://docs.astral.sh/ty/), run in CI next to the tests:
+#   uvx ty@1.5.0 check        (keep the version in sync with .github/workflows/ci.yml)
+# Lean start: the rules below currently fire on existing code (mostly SQLModel
+# column expressions, which ty sees as plain Python types), so they only warn.
+# Every other rule fails the build. Work upwards by fixing a rule's warnings
+# and deleting its line here.
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.ty.src]
+exclude = ["migrations/versions", "dev_fixtures"]
+
+[tool.ty.rules]
+invalid-argument-type = "warn"
+invalid-assignment = "warn"
+invalid-explicit-return = "warn"
+invalid-implicit-return = "warn"
+invalid-parameter-default = "warn"
+missing-argument = "warn"
+missing-attribute = "warn"
+no-matching-overload = "warn"
