@@ -11,7 +11,7 @@
         "vue.volar",
         "bradlc.vscode-tailwindcss",
 
-        // Config files (wrangler.jsonc, workflows, environment.yaml)
+        // Config files (wrangler.jsonc, workflows, dependabot)
         "redhat.vscode-yaml",
         "github.vscode-github-actions",
 

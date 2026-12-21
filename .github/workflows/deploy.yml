@@ -54,7 +54,7 @@ jobs:
         if: steps.filter.outputs.segmentation-changed == 'true'
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
       - name: Install AWS CLI
         if: steps.filter.outputs.segmentation-changed == 'true'
@@ -86,9 +86,18 @@ jobs:
           echo "Checkpoint downloaded successfully."
           ls -lh "$CHECKPOINT"
 
-      - name: Install Modal
+      - name: Set up uv
         if: steps.filter.outputs.segmentation-changed == 'true'
-        run: python -m pip install --upgrade modal
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install Modal CLI (version pinned in segmentation-worker uv.lock)
+        if: steps.filter.outputs.segmentation-changed == 'true'
+        working-directory: backend/segmentation-worker
+        run: |
+          MODAL_REQ=$(uv export --frozen --only-dev --no-hashes --no-annotate --no-header | grep -E '^modal==' | cut -d' ' -f1)
+          test -n "$MODAL_REQ"
+          uv tool install "$MODAL_REQ"
+          echo "$(uv tool dir --bin)" >> "$GITHUB_PATH"
 
       - name: Deploy segmentation worker
         if: steps.filter.outputs.segmentation-changed == 'true'
