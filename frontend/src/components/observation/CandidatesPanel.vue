@@ -171,6 +171,10 @@ const confirm = () => {
         notificationStore.error("Coral name must not be empty");
         return;
     }
+    if (!props.selectedSurvey) {
+        notificationStore.error("Select a survey first");
+        return;
+    }
     emit("confirm", {
         selectedCandidateId: activeId.value || null,
         diveSite: props.selectedSurvey.diveSite,
