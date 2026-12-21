@@ -5,6 +5,9 @@ on:
   push:
     branches-ignore:
       - main
+      # Dependabot runs don't get the Actions secrets this workflow needs.
+      # To preview a dependency update, run "Create Preview Environment" by hand.
+      - 'dependabot/**'
 
 jobs:
   redeploy:
