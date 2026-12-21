@@ -2,8 +2,8 @@ import os
 from functools import cache
 
 import cv2
-import torch
 import numpy as np
+import torch
 import torchvision.models as models
 import torchvision.transforms as transforms
 

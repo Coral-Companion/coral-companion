@@ -1,7 +1,8 @@
-from pathlib import Path
-import modal
 import logging
 import sys
+from pathlib import Path
+
+import modal
 
 ROOT = Path(__file__).resolve().parent
 APP_DIR = ROOT / "app"

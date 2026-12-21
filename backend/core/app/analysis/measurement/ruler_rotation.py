@@ -226,6 +226,6 @@ class RulerRotation:
             str(output_path),
             debug,
         ):
-            raise IOError(
+            raise OSError(
                 f"Failed to write ruler rotation debug image: {output_path}"
             )

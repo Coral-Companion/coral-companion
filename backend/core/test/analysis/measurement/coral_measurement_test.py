@@ -1,9 +1,10 @@
 from datetime import datetime
 from pathlib import Path
 
-import app.utils.fixtures as fixtures
 import cv2
 import pytest
+
+import app.utils.fixtures as fixtures
 from app.analysis.measurement.coral_measurement_service import CoralMeasurementService
 from app.analysis.measurement.models import CoralMeasurement
 from app.segmentation.fixture_provider import FixtureProvider

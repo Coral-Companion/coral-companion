@@ -1,7 +1,9 @@
 
+from enum import Enum
+
 import cv2
 import numpy as np
-from enum import Enum
+
 
 class Metric(Enum):
     AREA_PIXELS = "Pixel Area"

@@ -1,6 +1,6 @@
 from io import BytesIO
 from unittest.mock import MagicMock
-from uuid import uuid4, UUID
+from uuid import UUID, uuid4
 
 import cv2
 import numpy as np
@@ -9,10 +9,10 @@ from fastapi.testclient import TestClient
 
 import app.api.main as api_main
 from app.api.main import app
-from app.domain.models import Segment, BoundingBox, Point, ObservationCandidate
+from app.domain.models import BoundingBox, ObservationCandidate, Point, Segment
 from app.domain.survey import Survey
-from app.segmentation.models import SegmentationResult
 from app.orchestration.models import ConfirmResult
+from app.segmentation.models import SegmentationResult
 
 
 def _encode_jpeg(image_array: np.ndarray) -> bytes:

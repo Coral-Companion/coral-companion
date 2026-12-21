@@ -1,9 +1,9 @@
+import json
 import pickle
 from pathlib import Path
 from typing import TypeVar
-import json
 
-from app.domain.models import Segment, Point, BoundingBox
+from app.domain.models import BoundingBox, Point, Segment
 
 T = TypeVar("T")
 

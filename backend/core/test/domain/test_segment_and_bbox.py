@@ -5,8 +5,7 @@ Covers average, edge, and error cases with no external dependencies.
 
 import pytest
 
-from app.domain.models import Segment, BoundingBox, Point
-
+from app.domain.models import BoundingBox, Point, Segment
 
 # ---------------------------------------------------------------------------
 # Segment.score()

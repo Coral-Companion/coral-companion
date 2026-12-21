@@ -3,9 +3,9 @@ from __future__ import annotations
 import logging
 import os
 
+from app.segmentation.coralscop_provider import CoralScopProvider
 from app.segmentation.fixture_provider import FixtureProvider
 from app.segmentation.segmentation_provider import SegmentationProvider
-from app.segmentation.coralscop_provider import CoralScopProvider
 
 logger = logging.getLogger(__name__)
 

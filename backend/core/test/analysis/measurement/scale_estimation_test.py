@@ -1,5 +1,6 @@
-import app.utils.fixtures as fixtures
 import pytest
+
+import app.utils.fixtures as fixtures
 from app.analysis.measurement.models import RulerScale
 from app.analysis.measurement.scale_estimation import ScaleEstimation
 

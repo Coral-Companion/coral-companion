@@ -1,11 +1,13 @@
-import numpy as np
-import cv2
-from pathlib import Path
 import logging
+from pathlib import Path
+
+import cv2
+import numpy as np
 
 from .models import RulerGeometry
 from .zero_shot_ruler_segmentation_service import ZeroShotRulerSegmentationService
-    
+
+
 class RulerDetection:
     """
     <h3>Stage 1 of measurement pipeline</h3>
@@ -210,7 +212,7 @@ class RulerDetection:
         )
 
         if not cv2.imwrite(str(output_path), debug):
-            raise IOError(
+            raise OSError(
                 f"Failed to write ruler detection debug image: {output_path}"
             )
 

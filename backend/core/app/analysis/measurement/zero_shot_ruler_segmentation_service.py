@@ -1,10 +1,15 @@
 import logging
 
-import torch
-import numpy as np
-from PIL import Image
 import cv2
-from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection, SamModel, SamProcessor
+import numpy as np
+import torch
+from PIL import Image
+from transformers import (
+    AutoModelForZeroShotObjectDetection,
+    AutoProcessor,
+    SamModel,
+    SamProcessor,
+)
 
 logger = logging.getLogger(__name__)
 

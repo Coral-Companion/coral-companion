@@ -2,8 +2,8 @@ from pathlib import Path
 
 import cv2
 import matplotlib.pyplot as plt
-from matplotlib.figure import Figure
 import numpy as np
+from matplotlib.figure import Figure
 
 from .metrics import (
     brightness_histogram,

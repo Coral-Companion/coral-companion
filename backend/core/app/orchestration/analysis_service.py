@@ -1,16 +1,17 @@
 from __future__ import annotations
-from uuid import UUID
-import logging
+
 import base64
 import io
-from matplotlib.figure import Figure
+import logging
+from uuid import UUID
+
 import matplotlib.pyplot as plt
+from matplotlib.figure import Figure
 
-
+from app.analysis.visualization import laplacian, sobel
 from app.persistence.observation_repository import ObservationRepository
-from app.persistence.storage import load_image, get_url_from_key
+from app.persistence.storage import get_url_from_key, load_image
 
-from app.analysis.visualization import sobel, laplacian
 
 class AnalysisService:
     """

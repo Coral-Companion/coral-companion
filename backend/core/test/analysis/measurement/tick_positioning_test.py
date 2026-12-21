@@ -1,6 +1,6 @@
+import app.utils.fixtures as fixtures
 from app.analysis.measurement.models import TickPositions
 from app.analysis.measurement.tick_positioning import TickPositioning
-import app.utils.fixtures as fixtures
 
 tick_positioning = TickPositioning()
 save_pickles = True

@@ -1,9 +1,11 @@
-import cv2
 from pathlib import Path
-from app.analysis.measurement.tick_detection import TickDetection
-from app.analysis.measurement.models import TickSignals
-import app.utils.fixtures as fixtures
+
+import cv2
 import numpy as np
+
+import app.utils.fixtures as fixtures
+from app.analysis.measurement.models import TickSignals
+from app.analysis.measurement.tick_detection import TickDetection
 
 FIXTURES_DIR = Path("dev_fixtures")
 

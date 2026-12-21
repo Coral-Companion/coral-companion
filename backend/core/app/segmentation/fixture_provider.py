@@ -4,10 +4,8 @@ import json
 import logging
 import os
 from pathlib import Path
-from typing import List
 
 from app.domain.models import BoundingBox, Point, Segment
-
 from app.segmentation.models import SegmentationResult
 from app.segmentation.segmentation_provider import SegmentationProvider
 
@@ -60,7 +58,7 @@ class FixtureProvider(SegmentationProvider):
             payload = json.load(handle)
 
         segments_payload = payload.get("segments", [])
-        segments: List[Segment] = []
+        segments: list[Segment] = []
 
         for segment_payload in segments_payload:
             polygon = [

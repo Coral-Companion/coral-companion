@@ -1,5 +1,7 @@
 import numpy as np
+
 from app.embedding.embedding import EmbeddingService
+
 
 def test_resnet_feature_vector_dimensions():
     """

@@ -2,8 +2,8 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
-from .metrics import compute_metrics
-from .metrics import Metric
+from .metrics import Metric, compute_metrics
+
 
 def metric_table(metrics_a: dict, metrics_b: dict):
 

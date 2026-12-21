@@ -1,12 +1,13 @@
 from __future__ import annotations
-from uuid import UUID
-import logging
 
+import logging
+from uuid import UUID
+
+from app.analysis.metrics import compute_metrics
+from app.domain.models import Metric
 from app.domain.observation_comparison import ObservationComparison
 from app.persistence.observation_repository import ObservationRepository
-from app.analysis.metrics import compute_metrics
 from app.persistence.storage import load_image
-from app.domain.models import Metric
 
 
 class ComparisonService:

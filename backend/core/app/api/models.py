@@ -1,9 +1,11 @@
+from datetime import datetime
+from uuid import UUID
+
 from pydantic import ConfigDict, Field, computed_field
 from sqlmodel import SQLModel
-from uuid import UUID
-from datetime import datetime
 
 from app.persistence.storage import get_url_from_key
+
 
 class SurveyResponse(SQLModel):
     model_config = ConfigDict(

@@ -1,7 +1,8 @@
 from sqlmodel import SQLModel
 
-from app.domain.models import Metric
 from app.api.models import ObservationSummary
+from app.domain.models import Metric
+
 
 class ObservationComparison(SQLModel):
     

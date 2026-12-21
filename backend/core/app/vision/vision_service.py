@@ -1,8 +1,9 @@
-import numpy as np
 import cv2
+import numpy as np
 
 from app.domain.models import Segment
 from app.vision.models import MaskResult
+
 
 class VisionService:
     """

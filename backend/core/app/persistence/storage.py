@@ -1,13 +1,14 @@
-import os
-import cv2
-import numpy as np
-import httpx
-from PIL import Image
-from io import BytesIO
-from botocore.client import BaseClient
-import boto3
 import logging
+import os
+from io import BytesIO
 from urllib.parse import quote
+
+import boto3
+import cv2
+import httpx
+import numpy as np
+from botocore.client import BaseClient
+from PIL import Image
 
 BUCKET_NAME = os.environ.get("BUCKET_NAME", "coral-companion-media")
 R2_ACCOUNT_ID = os.environ.get("R2_ACCOUNT_ID", "")

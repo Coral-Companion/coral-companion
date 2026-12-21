@@ -1,8 +1,10 @@
-import cv2
 from pathlib import Path
-from app.analysis.measurement.ruler_rotation import RulerRotation
-from app.analysis.measurement.models import RotatedRuler
+
+import cv2
+
 import app.utils.fixtures as fixtures
+from app.analysis.measurement.models import RotatedRuler
+from app.analysis.measurement.ruler_rotation import RulerRotation
 
 FIXTURES_DIR = Path("dev_fixtures")
 
