@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import os
 from typing import Optional
 
@@ -9,6 +10,8 @@ from sqlmodel import create_engine, Session
 import psycopg
 
 load_dotenv()
+
+logger = logging.getLogger(__name__)
 
 # Imports necessary for sqlmodel model registration.
 from app.domain.survey import Survey  # noqa: F401
@@ -66,7 +69,7 @@ class Database:
                     "DATABASE_URL is not set. Configure it in your environment "
                     "or .env file, e.g. postgresql+psycopg://user:pass@host:5432/db"
                 )
-            print("Database driver:", make_url(url).drivername)
+            logger.info("Database driver: %s", make_url(url).drivername)
             self._engine = create_engine(url, echo=True, module=psycopg)
         return self._engine
 

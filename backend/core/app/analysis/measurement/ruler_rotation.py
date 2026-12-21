@@ -1,7 +1,13 @@
-from .models import RotatedRuler, RulerGeometry
-import numpy as np
-import cv2
+import logging
 from pathlib import Path
+
+import cv2
+import numpy as np
+
+from .models import RotatedRuler, RulerGeometry
+
+logger = logging.getLogger(__name__)
+
 
 class RulerRotation:
     """
@@ -82,11 +88,14 @@ class RulerRotation:
 
             (_, _), (w, h), angle = cv2.minAreaRect(rotated_contour)
 
-            print(
-                f"[RULER ROTATION] "
-                f"input_angle={geometry.angle_degrees:.2f}° "
-                f"rotation={rotation_angle:.2f}° "
-                f"rotated_rect=(w={w:.1f}, h={h:.1f}, angle={angle:.2f}°)"
+            logger.debug(
+                "Ruler rotation: input_angle=%.2f° rotation=%.2f° "
+                "rotated_rect=(w=%.1f, h=%.1f, angle=%.2f°)",
+                geometry.angle_degrees,
+                rotation_angle,
+                w,
+                h,
+                angle,
             )
 
         crop = self._calculate_crop(rotated_mask)

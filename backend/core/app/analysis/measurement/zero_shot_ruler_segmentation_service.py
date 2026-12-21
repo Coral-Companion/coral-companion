@@ -1,14 +1,19 @@
+import logging
+
 import torch
 import numpy as np
 from PIL import Image
 import cv2
 from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection, SamModel, SamProcessor
 
+logger = logging.getLogger(__name__)
+
+
 class ZeroShotRulerSegmentationService:
     
     def __init__(self, device: str = None):
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        print(f"Loading Zero-Shot Models on {self.device}...")
+        logger.info("Loading zero-shot models on %s", self.device)
 
         # 1. Load Grounding DINO for text-prompted detection
         dino_id = "IDEA-Research/grounding-dino-tiny"
@@ -40,7 +45,7 @@ class ZeroShotRulerSegmentationService:
 
         boxes = results["boxes"]
         if len(boxes) == 0:
-            print("WARNING: Zero-shot detector found no ruler bounding boxes.")
+            logger.warning("Zero-shot detector found no ruler bounding boxes.")
             return np.zeros((h, w), dtype=np.uint8)
 
         # Select box with highest confidence score
