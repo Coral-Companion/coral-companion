@@ -24,7 +24,7 @@ Domain vocabulary (use these terms consistently in code, UI and commits):
 | `backend/segmentation-worker/` | GPU segmentation service (CoralSCOP), deployed on Modal | Python, PyTorch | [README](backend/segmentation-worker/README.md) |
 | `frontend/` | Practitioner UI | Vue 3, TypeScript, Vite, Pinia, Tailwind, ECharts | [README](frontend/README.md) |
 | `api-router/` | Cloudflare Worker: serves the frontend, routes `/api/*` to the core container, injects env/secrets | TypeScript, Wrangler | `wrangler.jsonc` |
-| `.github/workflows/deploy.yml` | Build & deploy on push (no tests/lint in CI yet) | GitHub Actions | |
+| `.github/workflows/` | `ci.yml`: lint, tests, frontend type-check/build on every push & PR. `deploy.yml`: build & deploy on push to `main` | GitHub Actions | |
 
 ## Commands
 
@@ -58,11 +58,11 @@ cd api-router && npm ci && npx wrangler dev
 
 Recommended tool: the [GitHub CLI](https://cli.github.com) (`gh`) for PRs, issues and checking workflow runs (`gh pr create`, `gh run list`). Run `gh auth login` once.
 
-There is no linter/formatter config committed yet (ruff is installed as a dev dependency, `uv run ruff`, but not configured or enforced). Until then, match the surrounding style; VS Code is set up to format Python with ruff and organize imports on save.
+Linting: [ruff](https://docs.astral.sh/ruff/), configured under `[tool.ruff]` in each backend `pyproject.toml` (`uv run ruff check`, `uv run ruff check --fix`). The rule set is a deliberately small baseline (pyflakes + basic pycodestyle errors); `ruff format` is not enforced yet, so match the surrounding style. CI enforces lint and tests; a pre-commit hook gives the same lint feedback locally (`uvx pre-commit install`, once). VS Code is set up to format Python with ruff and organize imports on save.
 
 ## Before you call a change done
 
-- Backend core change → `uv run pytest` in `backend/core` passes.
+- Backend change → `uv run ruff check` passes in the changed service; for `backend/core` also `uv run pytest`.
 - Python dependency change → made via `uv add`/`uv remove`/`uv lock`, with `uv.lock` committed; Dockerfiles and Modal install with `--frozen`, so an out-of-date lock breaks the build.
 - Frontend change → `npm run type-check` and `npm run build` in `frontend` pass.
 - DB model change → an Alembic migration is included (see `backend/core/AGENTS.md`).

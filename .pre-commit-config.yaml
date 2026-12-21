@@ -1,0 +1,15 @@
+# Fast local feedback before each commit. CI (.github/workflows/ci.yml) runs the same checks.
+# Install once:  uvx pre-commit install
+# Run manually:  uvx pre-commit run --all-files
+#
+# Ruff picks up the [tool.ruff] config from the nearest pyproject.toml
+# (backend/core, backend/segmentation-worker). Keep `rev` in sync with the ruff
+# version in their uv.lock files.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        files: ^backend/
+        exclude: ^backend/segmentation-worker/third_party/
