@@ -2,7 +2,7 @@ from sqlmodel import Session, select
 import uuid
 
 from app.domain.survey import Survey
-from .database import Database, get_engine
+from .database import Database
 
 
 class SurveyRepository:

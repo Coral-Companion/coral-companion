@@ -5,7 +5,7 @@ from app.domain.observation import Observation
 from app.domain.models import ObservationCandidate
 from app.api.models import ObservationSummary
 from app.domain.survey import Survey
-from .database import Database, get_engine
+from .database import Database
 
 
 class ObservationRepository:

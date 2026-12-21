@@ -15,7 +15,6 @@ from third_party.coralscop.segment_anything import (
     SamAutomaticMaskGenerator,
     sam_model_registry,
 )
-from app.utils.performance_profiler import performance_stage
 from .models import BoundingBox, Point, Segment, SegmentationResult
 
 

@@ -1,5 +1,4 @@
 import app.utils.fixtures as fixtures
-import numpy as np
 import pytest
 from app.analysis.measurement.models import RulerScale
 from app.analysis.measurement.scale_estimation import ScaleEstimation
@@ -115,7 +114,8 @@ def estimate_ruler_scale_for(coral_name: str, instance: str):
     
     ruler_scale = scale_estimation.estimate_ruler_scale(tick_positions=tick_positions, name_for_debug=debug_name, rotated_ruler=rotated_ruler)
     
-    if save_pickles: fixtures.save_pickle(coral_name, f"scale_estimation_{instance}", ruler_scale)
+    if save_pickles:
+        fixtures.save_pickle(coral_name, f"scale_estimation_{instance}", ruler_scale)
     
     debug_outputs(ruler_scale)
 

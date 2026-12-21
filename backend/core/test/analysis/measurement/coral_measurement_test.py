@@ -3,11 +3,9 @@ from pathlib import Path
 
 import app.utils.fixtures as fixtures
 import cv2
-import numpy as np
 import pytest
 from app.analysis.measurement.coral_measurement_service import CoralMeasurementService
 from app.analysis.measurement.models import CoralMeasurement
-from app.segmentation.coralscop_provider import CoralScopProvider
 from app.segmentation.fixture_provider import FixtureProvider
 
 FIXTURES_DIR = Path("dev_fixtures")
@@ -75,7 +73,7 @@ def test_measure_bright_pavona_ruler_hardly_visible_and_readable():
     instance_name = "20260821_1605_hd"
 
     with pytest.raises(ValueError, match="Could not find a sufficiently large cluster of regularly spaced ticks"):
-        measurement = run_measurement_for(coral_name, instance_name)
+        run_measurement_for(coral_name, instance_name)
         # 0-1cm: 273px, 1-2cm: , 2-3cm: , 3-4cm: , 4-5cm: , 5-6cm: , 6-7cm: 
         #assert_results(measurement, 273, 8.8)
 

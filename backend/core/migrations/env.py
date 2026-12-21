@@ -11,8 +11,8 @@ from sqlmodel import SQLModel
 from app.persistence.database import DATABASE_URL
 
 
-from app.domain.survey import Survey
-from app.domain.observation import Observation
+from app.domain.survey import Survey  # noqa: F401 (registers model metadata)
+from app.domain.observation import Observation  # noqa: F401 (registers model metadata)
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

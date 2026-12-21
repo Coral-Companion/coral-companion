@@ -4,7 +4,6 @@ import json
 import re
 from pathlib import Path
 from typing import Any
-import cv2
 from datetime import datetime
 import numpy as np
 from app.persistence.storage import save_debug_image
@@ -23,7 +22,7 @@ def export_segmentation_fixture(image: np.ndarray, image_filename: str, masks: l
     
     coral_directory = output_dir / fixture_coral_id
     coral_directory.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M");
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M")
     
     target_image_path = coral_directory / f"{timestamp}.jpg"
     target_json_path = coral_directory / f"{timestamp}.json"

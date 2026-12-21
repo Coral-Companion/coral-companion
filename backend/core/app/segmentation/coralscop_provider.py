@@ -9,7 +9,6 @@ import logging
 import httpx
 from fastapi import HTTPException, status
 from pydantic import ValidationError
-import numpy as np
 from app.persistence.storage import decode_image_bytes
 from app.utils.env import env_bool
 

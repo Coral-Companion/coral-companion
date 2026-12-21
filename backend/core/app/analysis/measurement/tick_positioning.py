@@ -1,8 +1,5 @@
 from .models import TickSignals, TickPositions, RotatedRuler
-from dataclasses import dataclass
-from collections.abc import Sequence
 
-import cv2
 import numpy as np
 from pathlib import Path
 import matplotlib.pyplot as plt

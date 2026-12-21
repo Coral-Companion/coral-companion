@@ -62,3 +62,14 @@ explicit = true
 name = "pytorch-cuda"
 url = "https://download.pytorch.org/whl/cu132"
 explicit = true
+
+# Linting & formatting. Enforced in CI (.github/workflows/ci.yml) and via pre-commit.
+# Baseline rule set for now; to be widened (I, UP, B, format) in a follow-up.
+[tool.ruff]
+target-version = "py312"
+extend-exclude = [
+    "third_party", # vendored CoralSCOP, do not modify
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

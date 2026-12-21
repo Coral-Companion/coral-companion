@@ -3,7 +3,6 @@ from pathlib import Path
 from app.analysis.measurement.tick_detection import TickDetection
 from app.analysis.measurement.models import TickSignals
 import app.utils.fixtures as fixtures
-from functools import partial
 import numpy as np
 
 FIXTURES_DIR = Path("dev_fixtures")
@@ -126,7 +125,8 @@ def detect_ticks_for(coral_name: str, instance: str):
     results = tick_detection.detect_ticks(rotated_ruler=rotation, name_for_debug=debug_name)
     
     debug_outputs(results)
-    if save_pickles: fixtures.save_pickle(coral_name, f"tick_detection_{instance}", results)
+    if save_pickles:
+        fixtures.save_pickle(coral_name, f"tick_detection_{instance}", results)
 
 def load_image(coral_name: str, image_name: str | None = None):
     base_dir = Path(__file__).parents[3]

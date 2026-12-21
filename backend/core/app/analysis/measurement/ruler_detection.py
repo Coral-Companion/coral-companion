@@ -1,7 +1,6 @@
 import numpy as np
 import cv2
 from pathlib import Path
-from functools import reduce
 import logging
 
 from .models import RulerGeometry
