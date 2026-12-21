@@ -19,3 +19,13 @@ When you create a preview environment via the manual gate
 4. A Cloudflare Worker `coral-companion-router-preview-<slug>` is deployed, serving the frontend + backend core
 
 When the branch is deleted (or you run the manual teardown), all four resources are cleaned up.
+
+Long branch names are shortened and end in a hash, so the preview name fits R2's bucket name limit.
+The workflow log shows the final name and URL.
+
+### Previews for Dependabot branches
+
+Dependabot branches don't redeploy automatically, because their runs don't get the Actions secrets.
+For a bigger upgrade, review the update first, then run "Create Preview Environment" with the branch name.
+Run it again to update the preview after Dependabot changes the branch, and run
+"Sunset Preview Environment" before the branch is deleted.

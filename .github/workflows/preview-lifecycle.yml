@@ -60,7 +60,9 @@ jobs:
           #   - drop a leading feature/ or bugfix/ prefix
           #   - drop a leading coco-<digits> issue prefix (any number of digits)
           #   - replace non-alphanumerics with dashes, collapse, trim
-          #   - cap at 60 chars, cutting at the last full word
+          #   - cap at 49 chars: "media-preview-<slug>" must fit R2's 63-char bucket name limit.
+          #     Longer slugs are cut at a full word and get a hash of the branch name,
+          #     so branches that share a long prefix don't end up with the same preview.
           SLUG=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]')
           # strip leading feature/ or bugfix/ prefix
           SLUG="${SLUG#feature/}"
@@ -69,8 +71,9 @@ jobs:
           SLUG=$(echo "$SLUG" | sed -E 's/coco-[0-9]+//g')
           # replace non-alphanumerics with dashes, collapse, trim
           SLUG=$(echo "$SLUG" | sed 's/[^a-z0-9]/-/g' | sed 's/-\+/-/g' | sed 's/^-//;s/-$//')
-          if [ "${#SLUG}" -gt 60 ]; then
-            SLUG=$(echo "$SLUG" | cut -c1-60 | sed 's/-[^-]*$//;s/-$//')
+          if [ "${#SLUG}" -gt 49 ]; then
+            HASH=$(printf '%s' "$BRANCH" | sha256sum | cut -c1-8)
+            SLUG="$(echo "$SLUG" | cut -c1-40 | sed 's/-[^-]*$//;s/-$//')-${HASH}"
           fi
           PREVIEW_NAME="preview-${SLUG}"
           echo "Preview: $PREVIEW_NAME"
@@ -84,9 +87,17 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-            PREVIEW_EXISTS=$(curl -s https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/workers/coral-companion-router/previews \
-            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-            | jq '[.result[].name] | any(. == "${{ steps.slug.outputs.preview_name }}")')
+            if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+              echo "::error::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is empty. Runs triggered by Dependabot don't get Actions secrets."
+              exit 1
+            fi
+            RESPONSE=$(curl -sS https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/workers/coral-companion-router/previews \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+            if ! echo "$RESPONSE" | jq -e '.result | type == "array"' > /dev/null; then
+              echo "::error::Could not list Cloudflare previews: $(echo "$RESPONSE" | jq -c '.errors')"
+              exit 1
+            fi
+            PREVIEW_EXISTS=$(echo "$RESPONSE" | jq '[.result[].name] | any(. == "${{ steps.slug.outputs.preview_name }}")')
             echo "Preview ${{ steps.slug.outputs.preview_name }} exists check: $PREVIEW_EXISTS"
             echo "preview_exists=$PREVIEW_EXISTS" >> $GITHUB_OUTPUT
 
@@ -203,11 +214,28 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           BUCKET_NAME: ${{ steps.r2-bucket-name.outputs.bucket_name }}
         run: |
-          npx wrangler r2 bucket create "${BUCKET_NAME}"
-          npx wrangler r2 bucket domain add ${BUCKET_NAME} \
-            --domain ${BUCKET_NAME}.coralcompanion.earth \
-            --zone-id b34670ee78cc1b2ec61e495900378606 \
-            -y
+          # Skip what already exists, so "create" can be re-run to update a preview
+          BUCKET_URL="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/r2/buckets/${BUCKET_NAME}"
+          DOMAIN="${BUCKET_NAME}.coralcompanion.earth"
+
+          STATUS=$(curl -sS -o /dev/null -w '%{http_code}' "$BUCKET_URL" \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}")
+          if [ "$STATUS" = "200" ]; then
+            echo "Bucket ${BUCKET_NAME} already exists, reusing it"
+          else
+            npx wrangler r2 bucket create "${BUCKET_NAME}"
+          fi
+
+          DOMAINS=$(curl -sS "${BUCKET_URL}/domains/custom" \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}")
+          if echo "$DOMAINS" | jq -e --arg domain "$DOMAIN" 'any(.result.domains[]?; .domain == $domain)' > /dev/null; then
+            echo "Domain ${DOMAIN} is already connected"
+          else
+            npx wrangler r2 bucket domain add "${BUCKET_NAME}" \
+              --domain "${DOMAIN}" \
+              --zone-id b34670ee78cc1b2ec61e495900378606 \
+              -y
+          fi
 
       - name: Upload R2 seed objects
         if: inputs.action == 'create'
