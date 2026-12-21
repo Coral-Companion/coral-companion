@@ -1,4 +1,6 @@
 import os
+from functools import cache
+
 import cv2
 import torch
 import numpy as np
@@ -7,15 +9,7 @@ import torchvision.transforms as transforms
 
 EMBEDDING_DIMENSION = 512
 
-# Re-direct the framework to point inside our local packaged directory path
-local_weights_dir = os.path.join(os.getcwd(), "weights")
-os.environ["TORCH_HOME"] = local_weights_dir
-
 device = torch.device("cpu")
-
-resnet_model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
-resnet_model = torch.nn.Sequential(*list(resnet_model.children())[:-1])
-resnet_model.eval()
 
 transform_pipeline = transforms.Compose([
     transforms.ToPILImage(),
@@ -23,6 +17,21 @@ transform_pipeline = transforms.Compose([
     transforms.ToTensor(),
     transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
 ])
+
+
+@cache
+def _get_resnet_model() -> torch.nn.Module:
+    """Load ResNet-18 (without its classification head) on first use.
+
+    Loading lazily keeps importing this module (e.g. for EMBEDDING_DIMENSION)
+    free of network access and model loading.
+    """
+    # Re-direct the framework to point inside our local packaged directory path
+    os.environ["TORCH_HOME"] = os.path.join(os.getcwd(), "weights")
+    resnet_model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
+    resnet_model = torch.nn.Sequential(*list(resnet_model.children())[:-1])
+    resnet_model.eval()
+    return resnet_model
 
 class EmbeddingService:
     """
@@ -44,7 +53,7 @@ class EmbeddingService:
         tensor_img = transform_pipeline(rgb_img).unsqueeze(0).to(device)
         
         with torch.inference_mode():
-            embedding_tensor = torch.squeeze(resnet_model(tensor_img))
+            embedding_tensor = torch.squeeze(_get_resnet_model()(tensor_img))
             embedding = embedding_tensor.cpu().numpy()
             
             # Normalizing is not _really_ necessary but it will standarize the length of all vectors to 1

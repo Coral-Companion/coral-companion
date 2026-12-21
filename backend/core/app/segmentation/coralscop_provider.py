@@ -11,11 +11,12 @@ from fastapi import HTTPException, status
 from pydantic import ValidationError
 import numpy as np
 from app.persistence.storage import decode_image_bytes
+from app.utils.env import env_bool
 
 SEGMENTATION_WORKER_URL = os.getenv("SEGMENTATION_WORKER_URL", "http://localhost:8001")
 MODAL_KEY = os.getenv("MODAL_KEY", "")
 MODAL_SECRET = os.getenv("MODAL_SECRET", "")
-PRODUCE_FIXTURES = os.getenv("PRODUCE_FIXTURES", False)
+PRODUCE_FIXTURES = env_bool("PRODUCE_FIXTURES")
 
 class CoralScopProvider(SegmentationProvider):
     """Calls segmentation service."""
